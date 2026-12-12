@@ -16,13 +16,13 @@ The set $\Omega$ is called the \emph{sample space}. An \emph{event} is a subset 
 
 The symbols $\Omega$ and $\omega$ are the capital and lowercase Greek letter omega. As in Section~\ref{ch07:sec:double}, $\sum_{\omega\in A}$ means that we add one term for each member $\omega$ of $A$. A sum with no terms is $0$ (Section~\ref{ch05:sec:first-induction}), so $\Prob(\varnothing)=0$, and the sample space cannot be empty, since the probabilities add up to $1$.
 
-Think of the experiment as producing exactly one outcome; an event $A$ \emph{occurs} when that outcome belongs to $A$. So $\Omega$ always occurs, and $\Prob(\Omega)=1$, while $\varnothing$ never occurs.
+Think of the experiment as producing exactly one outcome. An event $A$ \emph{occurs} when that outcome belongs to $A$. So $\Omega$ always occurs, and $\Prob(\Omega)=1$, while $\varnothing$ never occurs.
 
-In the simplest models, called \emph{uniform}, every outcome has the same probability. These $|\Omega|$ equal probabilities add up to $1$, so each is $1/|\Omega|$, and for every event $A$
+The definition lets the weights differ from one outcome to the next. In the simplest models, called \emph{uniform}, they do not: every outcome has the same probability. These $|\Omega|$ equal probabilities add up to $1$, so each is $1/|\Omega|$, and for every event $A$
 \[
 \Prob(A)=\frac{|A|}{|\Omega|},
 \]
-because the sum defining $\Prob(A)$ has $|A|$ terms, each equal to $1/|\Omega|$. A member of a finite set is chosen \emph{uniformly at random} when that set is the sample space and the model is uniform; for example, if one student is chosen uniformly at random from a class of $30$, each student is chosen with probability $1/30$.
+because the sum defining $\Prob(A)$ has $|A|$ terms, each equal to $1/|\Omega|$. A member of a finite set is chosen \emph{uniformly at random} when that set is the sample space and the model is uniform. For example, if one student is chosen uniformly at random from a class of $30$, each student is chosen with probability $1/30$.
 
 \subsection*{Two coins}
 Toss two fair coins independently and record each result as $1$ (heads) or $0$ (tails). Write an outcome as two digits, the result of the first coin followed by the result of the second. The sample space is
@@ -36,7 +36,7 @@ The outcomes $01$ and $10$ are different. It is tempting to merge them into ``on
 \[
 p(0)=\tfrac14,\qquad p(1)=\tfrac12,\qquad p(2)=\tfrac14,
 \]
-describes the same two tosses, and is a finite probability space that is not uniform. Giving each count the probability $1/3$ also produces a finite probability space, but not one that describes two independent fair coin tosses. A probability model is a piece of mathematics, and whether it fits a real experiment is a separate question, which no calculation inside the model can answer.
+describes the same two tosses, and is a finite probability space that is not uniform. Giving each count the probability $1/3$ also produces a finite probability space, and a perfectly lawful one. It simply describes some other experiment, not two independent fair coin tosses. A probability model is a piece of mathematics, and whether it fits a real experiment is a separate question, which no calculation inside the model can answer.
 
 \subsection*{Disjoint events and complements}
 Recall from Section~\ref{ch03:sec:sets} that two sets are \emph{disjoint} when they have no member in common. If two events $A$ and $B$ are disjoint, every outcome of $A\cup B$ lies in exactly one of them, so the sum defining $\Prob(A\cup B)$ splits into a sum over $A$ and a sum over $B$:
@@ -44,7 +44,7 @@ Recall from Section~\ref{ch03:sec:sets} that two sets are \emph{disjoint} when t
 \Prob(A\cup B)=\Prob(A)+\Prob(B).
 \]
 
-The \emph{complement} of an event $A$ is the event $\Omega\setminus A$ of the outcomes not in $A$; it occurs exactly when $A$ does not. Since $A$ and $\Omega\setminus A$ are disjoint and their union is $\Omega$,
+The \emph{complement} of an event $A$ is the event $\Omega\setminus A$ of the outcomes not in $A$, so it occurs exactly when $A$ does not. Since $A$ and $\Omega\setminus A$ are disjoint and their union is $\Omega$,
 \[
 \Prob(A)+\Prob(\Omega\setminus A)=\Prob(\Omega)=1.
 \]

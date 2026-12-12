@@ -1,5 +1,5 @@
 \section{Expectation is a weighted average}\label{ch13:sec:expectation}
-Often we care about a number computed from the outcome: how many coins show $1$, the score of the student who was picked, how many edges of a graph have some property.
+Often we care less about the outcome itself than about a number computed from it: how many coins show $1$, the score of the student who was picked, how many edges of a graph have some property. Such a number is a function of the outcome, and the natural way to summarize it is by its average, with each outcome counted according to its weight.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Random variable and expectation]\label{ch13:def:expectation}
@@ -10,7 +10,7 @@ A \emph{random variable} on a finite probability space is a function $X:\Omega\t
 \end{definition}
 \end{minipage}\par
 
-Despite its name, a random variable is an ordinary function, in the sense of Chapter~\ref{ch:maps}; the word ``random'' refers to the way its input is chosen. The expectation is a \emph{weighted average} of the values of $X$, in which the probabilities act as \emph{weights}: they are nonnegative and add up to $1$, and a more likely outcome counts for more. In a uniform model every weight is $1/|\Omega|$, so
+Despite its name, a random variable is neither random nor a variable. It is an ordinary function, in the sense of Chapter~\ref{ch:maps}, and the word ``random'' refers only to the way its input is chosen. The expectation is a \emph{weighted average} of the values of $X$, in which the probabilities act as \emph{weights}: they are nonnegative and add up to $1$, and a more likely outcome counts for more. In a uniform model every weight is $1/|\Omega|$, so
 \[
 \E X=\frac1{|\Omega|}\sum_{\omega\in\Omega}X(\omega),
 \]
@@ -24,9 +24,9 @@ The two middle terms could have been combined into $\tfrac12\cdot1$, and this wo
 \[
 \E X=\sum_{i=1}^{k}x_i\,\Prob(X=x_i).
 \]
-For two coins this is $0\cdot\tfrac14+1\cdot\tfrac12+2\cdot\tfrac14=1$, the calculation we would make in the space $\{0,1,2\}$ of Section~\ref{ch13:sec:model}. Because of this formula, a random variable is often described just by listing its values and their probabilities; any finite probability space that produces these values with these probabilities gives the same expectation.
+For two coins this is $0\cdot\tfrac14+1\cdot\tfrac12+2\cdot\tfrac14=1$, the calculation we would make in the space $\{0,1,2\}$ of Section~\ref{ch13:sec:model}. Because of this formula, a random variable is often described just by listing its values and their probabilities. Any finite probability space that produces these values with these probabilities gives the same expectation.
 
-The expectation need not be a value of the variable. Toss one fair coin, and let $Z$ be $0$ if the coin shows $0$ and $2$ if it shows $1$. Then $\E Z=\tfrac12\cdot0+\tfrac12\cdot2=1$, but $Z$ never equals $1$: the expectation summarizes the values, but does not predict the one you will see.
+The expectation need not be a value of the variable. Toss one fair coin, and let $Z$ be $0$ if the coin shows $0$ and $2$ if it shows $1$. Then $\E Z=\tfrac12\cdot0+\tfrac12\cdot2=1$, but $Z$ never equals $1$. Anyone who expects the expected value here will be wrong every single time: the expectation summarizes the values, but does not predict the one you will see.
 
 \subsection*{Linearity}
 Random variables on the same space are added, and multiplied by numbers, one outcome at a time: $X+Y$ has the value $X(\omega)+Y(\omega)$ at $\omega$, and for a real number $c$, $cX$ has the value $cX(\omega)$.
@@ -61,6 +61,8 @@ For example, the results $X_1$ and $X_2$ of two coins each equal $1$ at two of t
 The proof never asked how $X$ and $Y$ are related, so linearity holds even when they are closely linked. Toss one fair coin, let $X$ be its result, and let $Y=1-X$, so that $X$ determines $Y$. Still, $X+Y$ is the constant $1$, so $\E(X+Y)=1=\tfrac12+\tfrac12=\E X+\E Y$. This is what makes linearity so useful: to find the expectation of a complicated count, split it into simple pieces and add their expectations, without working out how the pieces affect one another.
 
 \subsection*{Comparing expectations}
+Linearity turns an equation between random variables into an equation between their expectations. The next fact does the same for an inequality.
+
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}[Monotonicity of expectation]\label{ch13:prop:monotone}
 Let $X$ and $Y$ be random variables on the same finite probability space. If $X(\omega)\le Y(\omega)$ for every outcome $\omega$, then $\E X\le\E Y$.
@@ -71,7 +73,7 @@ Let $X$ and $Y$ be random variables on the same finite probability space. If $X(
 For each outcome $\omega$, multiply the inequality $X(\omega)\le Y(\omega)$ by $p(\omega)$. Since $p(\omega)\ge0$, the inequality keeps its direction: $p(\omega)X(\omega)\le p(\omega)Y(\omega)$. Adding these inequalities over all outcomes gives $\E X\le\E Y$.
 \end{proof}
 
-An inequality that holds at every outcome, like the hypothesis $X(\omega)\le Y(\omega)$, is called \emph{pointwise}; this proposition is what justifies ``taking expectations of both sides'' of it. The reverse step is not allowed: $\E X\le\E Y$ does not make $X\le Y$ pointwise. In the one-coin example with $Y=1-X$, $\E X=\E Y=1/2$, but when the coin shows $1$ we have $X=1$ and $Y=0$.
+An inequality that holds at every outcome, like the hypothesis $X(\omega)\le Y(\omega)$, is called \emph{pointwise}, and this proposition is what justifies ``taking expectations of both sides'' of it. The reverse step is not allowed: $\E X\le\E Y$ does not make $X\le Y$ pointwise. In the one-coin example with $Y=1-X$, $\E X=\E Y=1/2$, but when the coin shows $1$ we have $X=1$ and $Y=0$.
 
 \subsection*{Some outcome is at least the average}
 By the averaging principle (Proposition~\ref{ch07:prop:average}), among $n\ge1$ real numbers at least one is at least their average and at least one is at most it. The same is true for a weighted average.
@@ -90,4 +92,4 @@ Suppose, for contradiction, that $X(\omega)<\E X$ for every outcome $\omega$ wit
 which is impossible. The second claim is proved in the same way, with every inequality reversed.
 \end{proof}
 
-The condition $p(\omega)>0$ makes sure that the outcome found can actually occur; an outcome of probability $0$ contributes nothing to $\E X$, so the expectation carries no information about it. For the variable $Z$ above, $\E Z=1$, and only the outcome where the coin shows $1$ has $Z\ge\E Z$: the proposition promises at least one such outcome and nothing more, and, like the pigeonhole principle, its proof does not tell us which.
+The condition $p(\omega)>0$ makes sure that the outcome found can actually occur. An outcome of probability $0$ contributes nothing to $\E X$, so the expectation carries no information about it. For the variable $Z$ above, $\E Z=1$, and only the outcome where the coin shows $1$ has $Z\ge\E Z$: the proposition promises at least one such outcome and nothing more, and, like the pigeonhole principle, its proof does not tell us which.
