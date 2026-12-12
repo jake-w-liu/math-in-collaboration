@@ -1,5 +1,5 @@
 \section{Three ways to use an equation}\label{ch15:sec:equality}
-The first way to use an equation is to apply the same function to both sides: if $x=y$, then $f(x)=f(y)$. In Lean, if \code{h} proves \code{x = y}, then \code{congrArg f h} proves \code{f x = f y}; the name is short for ``congruence in the argument,'' the \emph{argument} of a function being its input. This works for every function. Injectivity goes the other way, from $f(x)=f(y)$ to $x=y$, and holds only for some functions: squaring on $\RR$ sends $1$ and $-1$ to the same output (Section~\ref{ch03:sec:injsurj}).
+Most proofs do something with an equation sooner or later, and Lean offers three ways to do it. The first is to apply the same function to both sides: if $x=y$, then $f(x)=f(y)$. In Lean, if \code{h} proves \code{x = y}, then \code{congrArg f h} proves \code{f x = f y}. The name is short for ``congruence in the argument,'' the \emph{argument} of a function being its input. This works for every function. Injectivity goes the other way, from $f(x)=f(y)$ to $x=y$, and holds only for some functions: squaring on $\RR$ sends $1$ and $-1$ to the same output (Section~\ref{ch03:sec:injsurj}).
 
 The second way is to substitute. If \code{h : a = b}, the tactic \code{rw [h]} rewrites the goal, replacing every occurrence of the left side \code{a} by the right side \code{b}. Afterwards \code{rw} tries \code{rfl} by itself, so a goal that has become an equation with identical sides is closed at once:
 \par\noindent\begin{minipage}{\linewidth}
@@ -9,7 +9,7 @@ theorem add_one_of_eq (a b : Nat) (h : a = b) :
   rw [h]
 \end{lstlisting}
 \end{minipage}\par
-The rewrite turns the goal \code{a + 1 = b + 1} into \code{b + 1 = b + 1}, which \code{rw} then closes; on paper, ``since $a=b$, substitute $b$ for $a$.'' The brackets may also hold several equations, separated by commas, which \code{rw} uses one after another.
+The rewrite turns the goal \code{a + 1 = b + 1} into \code{b + 1 = b + 1}, which \code{rw} then closes. On paper we would write ``since $a=b$, substitute $b$ for $a$.'' The brackets may also hold several equations, separated by commas, which \code{rw} uses one after another.
 
 The third way, for a chain of equalities, is Lean's \code{calc} block~\cite{leanquant}. Each line states one link of the chain, with its justification after \code{:=}, and Lean combines the links by transitivity: if $a=b$ and $b=c$, then $a=c$. Here is the first half of Exercise~\ref{ex:3.5}: a function with a left inverse is injective.
 \par\noindent\begin{minipage}{\linewidth}
@@ -35,3 +35,4 @@ where the underscore at the start of a line stands for the right side of the lin
 \item The second link is \code{congrArg g hxy}: apply $g$ to both sides of $f(x)=f(y)$.
 \item The third link, \code{g (f y) = y}, is \code{h y}.
 \end{itemize}
+Because each link carries its own justification, Lean's complaint about a faulty chain points at the one link that fails. Few chains of equalities on a blackboard offer the same service.

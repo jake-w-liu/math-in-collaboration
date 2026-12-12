@@ -1,5 +1,5 @@
 \section{An implication as a change of goal}\label{ch15:sec:implication}
-Our first proof with more than one step proves an implication. Suppose $P$, $Q$ and $R$ are propositions such that $P\Rightarrow Q$ and $Q\Rightarrow R$; we want to prove $P\Rightarrow R$. On paper: assume $P$; then $Q$ holds, because $P\Rightarrow Q$; then $R$ holds, because $Q\Rightarrow R$. In Lean:
+Our first proof with more than one step proves an implication. Suppose $P$, $Q$ and $R$ are propositions such that $P\Rightarrow Q$ and $Q\Rightarrow R$, and we want to prove $P\Rightarrow R$. The paper proof has three short steps. Assume $P$. Then $Q$ holds, because $P\Rightarrow Q$. Then $R$ holds, because $Q\Rightarrow R$. Here is the same proof in Lean:
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 theorem implication_chain (P Q R : Prop)
@@ -10,9 +10,9 @@ theorem implication_chain (P Q R : Prop)
 \end{lstlisting}
 \end{minipage}\par
 
-Read the statement first. Several names before one colon, as in \code{(P Q R : Prop)}, are declared at once, so the parameters are three propositions and two hypotheses, \code{hpq} and \code{hqr}, and the claim is \code{P -> R}. Like the results of Section~\ref{ch04:sec:promises}, the theorem is a promise: supply three propositions and proofs of the two implications, and it delivers a proof of \code{P -> R}.
+Read the statement first. Several names before one colon, as in \code{(P Q R : Prop)}, are declared at once. So the parameters are three propositions and two hypotheses, \code{hpq} and \code{hqr}, and the claim is \code{P -> R}. Like the results of Section~\ref{ch04:sec:promises}, the theorem is a promise: supply three propositions and proofs of the two implications, and it delivers a proof of \code{P -> R}.
 
-The statement that remains to be proved is called the \emph{goal}, the ``still to show'' entry of Section~\ref{ch04:sec:directions}. At the start, it is the claim \code{P -> R}.
+Now for the proof. The statement that remains to be proved is called the \emph{goal}, the ``still to show'' entry of Section~\ref{ch04:sec:directions}. At the start, it is the claim \code{P -> R}, and each of the three tactics changes the state.
 \begin{itemize}
 \item \code{intro hp} does what ``assume $P$'' does on paper: it adds a proof \code{hp} of $P$ to the available facts and leaves the goal \code{R}.
 \item \code{have hq : Q := hpq hp} records an intermediate fact: its name, its type, and, after \code{:=}, its proof, the rule \code{hpq} applied to \code{hp}.
@@ -41,4 +41,4 @@ $\vdash$\ \code{R}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Each line above the symbol $\vdash$, called the \emph{turnstile}, lists something available: one or more names, a colon, and a type. The line that begins with $\vdash$ shows the goal. This is the proof state of Section~\ref{ch04:sec:directions}, with the ``known'' list above the ``still to show'' list. Lean prints \code{->} as $\to$; in the editor you may type either, and \code{\textbackslash to} followed by a space produces $\to$. If you have Lean installed, place the cursor at the end of each line of the proof in turn and compare the infoview with the matching row of the table.
+Each line above the symbol $\vdash$, called the \emph{turnstile}, lists something available: one or more names, a colon, and a type. The line that begins with $\vdash$ shows the goal. This is the proof state of Section~\ref{ch04:sec:directions}, with the ``known'' list above the ``still to show'' list. Lean prints \code{->} as $\to$. In the editor you may type either, and \code{\textbackslash to} followed by a space produces $\to$. If you have Lean installed, place the cursor at the end of each line of the proof in turn and compare the infoview with the matching row of the table.
