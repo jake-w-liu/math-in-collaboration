@@ -1,5 +1,5 @@
 \section{A quadratic example, worked by hand}\label{ch12:sec:example}
-For $T(x)=(x+1)/2$ we knew the fixed point from the start. Now we do not, and the theorem tells us about it before we have found it. Let
+For $T(x)=(x+1)/2$ we knew the fixed point from the start, so we never really needed the estimates. Now we do not know it, and the theorem tells us about it before we have found it. Let
 \[
 T(x)=\frac{x^2+1}{3}\qquad\text{on }X=[0,1],
 \]
@@ -30,7 +30,7 @@ Since $1/(1-q)=1/(1-2/3)=3$, the residual estimate \eqref{eq:residual} gives the
 \[
 d(x_2,x_*)\le3\cdot\frac{19}{2187}=\frac{19}{729}=0.02606\ldots.
 \]
-A certificate rounded to a decimal must be rounded up, never down; otherwise it is no longer a guarantee. Rounded up, the certificate says that $x_2=10/27\approx0.370$ lies within $0.027$ of the fixed point, although we do not yet know where the fixed point is.
+A certificate rounded to a decimal must be rounded up, never down, or it is no longer a guarantee. Rounded up, the certificate says that $x_2=10/27\approx0.370$ lies within $0.027$ of the fixed point, although we do not yet know where the fixed point is.
 
 The other two estimates of Section~\ref{ch12:sec:estimates} give weaker bounds. The a priori estimate, with $D=d(x_1,x_0)=1/3$ and $n=2$, uses only the first step:
 \[
@@ -39,7 +39,7 @@ d(x_2,x_*)\le\frac{(2/3)^2}{1-2/3}\cdot\frac13=\frac49=0.444\ldots.
 The a posteriori estimate uses the step from $x_1=9/27$ to $x_2=10/27$ and gives $d(x_2,x_*)\le\frac{2/3}{1/3}\cdot\frac1{27}=\frac2{27}=0.0740\ldots$. The residual estimate is the sharpest, because it uses the extra information in $x_3$.
 
 \subsection*{Checking against the exact solution}
-Here we can also find $x_*$ exactly. The fixed-point equation $(x^2+1)/3=x$ becomes $x^2+1=3x$, that is, $x^2-3x+1=0$. Multiply by $4$ and add $5$ to both sides to complete the square:
+This example was chosen with care, as textbook examples are, so here we can also find $x_*$ exactly. The fixed-point equation $(x^2+1)/3=x$ becomes $x^2+1=3x$, that is, $x^2-3x+1=0$. Multiply by $4$ and add $5$ to both sides to complete the square:
 \[
 4x^2-12x+9=5,\qquad\text{that is,}\qquad(2x-3)^2=5.
 \]
@@ -49,4 +49,4 @@ x_*=\frac{3-\sqrt5}{2}\approx0.382.
 \]
 The true error of $x_2$ is $x_*-10/27\approx0.0116$, comfortably below the certificate.
 
-On all of $\RR$, the same formula has the two fixed points $(3\pm\sqrt5)/2$. This does not contradict uniqueness: Step~5 shows that a contraction never has two different fixed points, so $T$ is not a contraction of $\RR$. The uniqueness in Theorem~\ref{thm:banach} is about fixed points that lie in $X$.
+One loose end remains. On all of $\RR$, the same formula has the two fixed points $(3\pm\sqrt5)/2$. This does not contradict uniqueness: Step~5 shows that a contraction never has two different fixed points, so $T$ is not a contraction of $\RR$. The uniqueness in Theorem~\ref{thm:banach} is about fixed points that lie in $X$.

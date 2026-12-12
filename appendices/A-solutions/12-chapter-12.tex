@@ -18,7 +18,7 @@ which is the formula for $n+1$.}
  d(z,x_*)\le\frac{d(z,Tz)}{1-q}
  \le\frac{0.002}{1-3/4}=4\cdot0.002=0.008.
 \]
-The residual bound $0.002$ is not always an upper bound on the error. For example, $T(x)=3x/4$ is a contraction of the nonempty complete space $\RR$ with factor $3/4$ and fixed point $0$. The point $z=0.008$ has $Tz=0.006$, so its residual is exactly $0.002$, while its distance to the fixed point is $0.008$, four times larger.}
+The residual bound $0.002$ is not always an upper bound on the error. For example, $T(x)=3x/4$ is a contraction of the nonempty complete space $\RR$ with factor $3/4$ and fixed point $0$. The point $z=0.008$ has $Tz=0.006$, so its residual is exactly $0.002$, while its distance to the fixed point is $0.008$, four times larger. So the factor of four in the estimate is not excess caution: this example uses all of it.}
 \sol{12.3}{\emph{Self-map.} Let $1/3\le x\le2/3$. Squaring nonnegative numbers preserves their order, so $1/9\le x^2\le4/9$. Hence $10/9\le x^2+1\le13/9$ and $10/27\le T(x)\le13/27$. Since $1/3=9/27$ and $2/3=18/27$, the output $T(x)$ lies in $[1/3,2/3]$.
 
 \emph{Contraction factor.} For $x,y\in[1/3,2/3]$ we have $0\le x+y\le4/3$, so
@@ -33,7 +33,7 @@ The residual bound $0.002$ is not always an upper bound on the error. For exampl
 \[
  d(x_2,x_*)\le\frac95\cdot\frac{19}{2187}=\frac{19}{5\cdot243}=\frac{19}{1215}=0.01563\ldots,
 \]
-which improves the earlier certificate $19/729=0.02606\ldots$; the true error is about $0.0116$.}
+which improves the earlier certificate $19/729=0.02606\ldots$. The true error is about $0.0116$, so the new certificate is closer to the truth and still on the safe side of it.}
 \sol{12.4}{\emph{The map $x\mapsto x/2$ on $(0,1)$: completeness fails.} The space is nonempty, since it contains $1/2$. It is a self-map, because $0<x<1$ gives $0<x/2<1/2$. The contraction inequality holds with factor $1/2$, because $|x/2-y/2|=|x-y|/2$. Completeness fails: by Section~\ref{ch11:sec:complete}, the sequence $2^{-(n+1)}$ is a Cauchy sequence in $(0,1)$ whose only possible limit, $0$, does not belong to $(0,1)$.
 
 \emph{The maps $x\mapsto x$ and $x\mapsto x+1$ on $\RR$: no factor below one.} The space $\RR$ is nonempty and complete (Section~\ref{ch11:sec:complete}), and both maps send real numbers to real numbers. For both, $|T(x)-T(y)|=|x-y|$, so the inequality holds with $q=1$ but with no $q<1$: for $x=1$ and $y=0$ we would need $1\le q$.

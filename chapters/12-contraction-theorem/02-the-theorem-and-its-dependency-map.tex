@@ -17,31 +17,31 @@ d(z,x_*)\le\frac{d(z,Tz)}{1-q}.
 \end{theorem}
 \end{minipage}\par
 
-Section~\ref{ch01:sec:algebra} agreed that $a^0=1$ for every nonzero number $a$; in this chapter we read $q^0$ as $1$ even when $q=0$, so that \eqref{eq:apriori} makes sense for $n=0$.
+One convention first. Section~\ref{ch01:sec:algebra} agreed that $a^0=1$ for every nonzero number $a$. In this chapter we read $q^0$ as $1$ even when $q=0$, so that \eqref{eq:apriori} makes sense for $n=0$.
 
 \subsection*{Four separate promises}
-The theorem makes four promises, each needing its own argument.
+The theorem makes four promises, and each needs its own argument.
 \begin{itemize}
 \item \emph{Existence}: some point of $X$ is left unchanged by $T$.
 \item \emph{Uniqueness}: no two different points are left unchanged by $T$.
 \item \emph{Convergence}: from every starting point, the iterates approach the fixed point.
 \item \emph{Error bounds}: after finitely many steps, we can say how far we still are from the fixed point, even though we do not know where it is.
 \end{itemize}
-For a general map, the first two promises do not follow from each other, and even together they do not give the third. The examples of Section~\ref{ch12:sec:iteration} show this: $x\mapsto x^2$ on $[0,1]$ has fixed points, but more than one; $x\mapsto x/2$ on $(0,1)$ has at most one, but only because it has none; and $x\mapsto1-x$ on $\RR$ has exactly one, yet its iterates from $x_0=0$ never approach it.
+For a general map, the first two promises do not follow from each other, and even together they do not give the third. The examples of Section~\ref{ch12:sec:iteration} show this. The map $x\mapsto x^2$ on $[0,1]$ has fixed points, but more than one. The map $x\mapsto x/2$ on $(0,1)$ has at most one, but only because it has none, which is uniqueness in its least useful form. And $x\mapsto1-x$ on $\RR$ has exactly one, yet its iterates from $x_0=0$ never approach it.
 
 \pauseq{The map $T(x)=1-x$ on $\RR$ has a fixed point, but its iterates from $x_0=0$ do not converge. Which hypothesis of Theorem~\ref{thm:banach} does it fail?}{The space $\RR$ is nonempty and complete, and $T$ maps $\RR$ to itself. The contraction inequality is what fails: $|T(x)-T(y)|=|(1-x)-(1-y)|=|x-y|$, so $T$ never shrinks a distance, and no factor $q<1$ works.}
 
 \subsection*{Two ways to measure the error}
-The \emph{error} of a point $z\in X$ is its distance $d(z,x_*)$ from the fixed point. Parts~2 and~3 of the theorem bound it in two ways.
+The fourth promise needs a word for the quantity it bounds. The \emph{error} of a point $z\in X$ is its distance $d(z,x_*)$ from the fixed point. Parts~2 and~3 of the theorem bound it in two ways.
 
 The bound \eqref{eq:apriori} is called the \emph{a priori estimate}, from the Latin for ``from what comes before.'' It uses only $q$ and the length $d(x_1,x_0)$ of the first step, so after a single step it tells us how many steps will be enough for a desired accuracy.
 
-The bound \eqref{eq:residual} is called the \emph{residual estimate}. The number $d(z,Tz)$ is the \emph{residual} of $z$: it measures how far $z$ is from satisfying $Tz=z$, and it is zero exactly when $z$ is a fixed point. The point $z$ may be an iterate, a guess, or the output of any other method; one evaluation of $T$ gives a guaranteed upper bound on its error. A guaranteed bound of this kind, computed from known quantities, is called an \emph{error certificate}.
+The bound \eqref{eq:residual} is called the \emph{residual estimate}. The number $d(z,Tz)$ is the \emph{residual} of $z$: it measures how far $z$ is from satisfying $Tz=z$, and it is zero exactly when $z$ is a fixed point. The point $z$ may be an iterate, a guess, or the output of any other method. The estimate does not ask where the point came from: one evaluation of $T$ gives a guaranteed upper bound on its error. A guaranteed bound of this kind, computed from known quantities, is called an \emph{error certificate}.
 
-Both bounds divide by $1-q$, which is positive because $q<1$; when $q$ is close to $1$, the factor $1/(1-q)$ is large and the bounds are weak.
+Both bounds divide by $1-q$, which is positive because $q<1$. The division has a price: when $q$ is close to $1$, the factor $1/(1-q)$ is large and the bounds are weak.
 
 \subsection*{The plan of the proof}
-Here is the proof in outline, with the earlier facts that each step uses.
+The proof has six steps. Here it is in outline, with the earlier facts that each step uses.
 \begin{enumerate}
 \item \emph{The steps shrink geometrically.} Nonemptiness gives a starting point, and the self-map condition lets us form all the iterates. The contraction inequality and induction (Chapter~\ref{ch:induction}) show that the step from $x_n$ to $x_{n+1}$ is at most $q^n$ times as long as the first step.
 \item \emph{The iterates form a Cauchy sequence,} by Proposition~\ref{ch11:prop:geometric-cauchy}, which rests on the triangle inequality and the geometric sum.
@@ -50,4 +50,4 @@ Here is the proof in outline, with the earlier facts that each step uses.
 \item \emph{There is only one fixed point.} The contraction inequality, applied to two fixed points, shows that they coincide: the comparison argument of Section~\ref{ch04:sec:unique} in a new setting.
 \item \emph{The error bounds hold.} The triangle inequality, the contraction inequality and $Tx_*=x_*$ give \eqref{eq:residual}; applied to $x_n$, together with Step~1, it gives \eqref{eq:apriori}.
 \end{enumerate}
-A list like this, which records what each step of a proof depends on, is a \emph{dependency map} of the proof. It tells you what you need to know before reading the proof, and where each hypothesis is used. Here everything comes from Chapters~\ref{ch:induction} and~\ref{ch:limits}; no calculus is needed. Chapter~\ref{ch:bridge} uses dependency maps to approach a proof whose ingredients are not all familiar yet.
+A list like this, which records what each step of a proof depends on, is a \emph{dependency map} of the proof. It tells you what you need to know before reading the proof, and where each hypothesis is used. Here everything comes from Chapters~\ref{ch:induction} and~\ref{ch:limits}, and no calculus is needed. Chapter~\ref{ch:bridge} uses dependency maps to approach a proof whose ingredients are not all familiar yet.

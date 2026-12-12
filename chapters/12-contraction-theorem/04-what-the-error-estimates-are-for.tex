@@ -1,13 +1,15 @@
 \section{What the error estimates are for}\label{ch12:sec:estimates}
+The theorem came with two error bounds and no instructions. This section supplies them, and adds a third bound.
+
 \subsection*{Predicting how many steps are enough}
 Take $T(x)=(x+1)/2$ on $\RR$, a contraction with factor $q=1/2$, and start from $x_0=0$. Then $x_1=1/2$, so $D=d(x_1,x_0)=1/2$, and the a priori estimate \eqref{eq:apriori} becomes
 \[
 |x_n-1|\le\frac{(1/2)^n}{1-1/2}\cdot\frac12=2^{-n}.
 \]
-Suppose we want an error below $0.001=1/1000$. Since $2^9=512$ and $2^{10}=1024$, the bound $2^{-n}$ is still larger than $1/1000$ at $n=9$ but equals $1/1024$ at $n=10$. So ten steps are guaranteed to be enough. Here the estimate cannot be improved: by the formula $x_n=1-2^{-n}$, the error is exactly $2^{-n}$, so nine steps really are too few. Usually, though, the true error is smaller than this worst-case bound, so the estimate may ask for more steps than necessary.
+Suppose we want an error below $0.001=1/1000$. Since $2^9=512$ and $2^{10}=1024$, the bound $2^{-n}$ is still larger than $1/1000$ at $n=9$ but equals $1/1024$ at $n=10$. So ten steps are guaranteed to be enough. Here the estimate cannot be improved: by the formula $x_n=1-2^{-n}$, the error is exactly $2^{-n}$, so nine steps really are too few. Usually, though, the true error is smaller than this worst-case bound, so the estimate may ask for more steps than necessary. A guarantee may be pessimistic, but it may not be wrong.
 
 \subsection*{Certifying an approximation found by any method}
-To certify a point $z$, the residual estimate \eqref{eq:residual} multiplies its residual by $1/(1-q)$, which can be large; the residual by itself is not a bound on the error. For example, $T(x)=0.99x+0.01$ is a contraction of $\RR$ with factor $q=0.99$, since $|T(x)-T(y)|=0.99\,|x-y|$, and its fixed point is $1$. The point $z=0$ has the small residual $|0-T(0)|=0.01$, yet its error is $|0-1|=1$, a hundred times larger. The residual estimate gives the bound $0.01/(1-0.99)=1$, exactly the true error. So a small residual guarantees a small error only when $q$ is not too close to $1$.
+To certify a point $z$, the residual estimate \eqref{eq:residual} multiplies its residual by $1/(1-q)$, which can be large. The factor cannot be skipped: the residual by itself is not a bound on the error. For example, $T(x)=0.99x+0.01$ is a contraction of $\RR$ with factor $q=0.99$, since $|T(x)-T(y)|=0.99\,|x-y|$, and its fixed point is $1$. The point $z=0$ has the small residual $|0-T(0)|=0.01$, yet its error is $|0-1|=1$, a hundred times larger. The residual estimate gives the bound $0.01/(1-0.99)=1$, exactly the true error. So a small residual guarantees a small error only when $q$ is not too close to $1$.
 
 \subsection*{Using the length of the latest step}
 For an iterate $x_n$ with $n\ge1$, there is a third bound, which uses the step just taken:
