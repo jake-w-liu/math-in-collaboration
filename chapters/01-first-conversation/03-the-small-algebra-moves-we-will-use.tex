@@ -1,13 +1,13 @@
 \section{The small algebra moves we will use}\label{ch01:sec:algebra}
-To evaluate an expression such as $2k+1$ at $k=3$, replace every occurrence of $k$ by $3$, getting $2\cdot3+1=7$. This is called \emph{substitution}.
+Proofs in this book lean on a handful of small algebra moves, collected here so that none arrives as a surprise in the middle of an argument. To evaluate an expression such as $2k+1$ at $k=3$, replace every occurrence of $k$ by $3$, getting $2\cdot3+1=7$. This is called \emph{substitution}.
 
 Writing $f(n)=n+1$ names a rule $f$ that adds one to its input, so $f(3)=4$. Read $f(n)$ as ``the output of $f$ at the input $n$,'' not as $f$ times $n$. Such a rule is called a \emph{function}; Chapter~\ref{ch:maps} studies functions.
 
-To rewrite an expression without changing its value, we may read any arithmetic rule from Section~\ref{ch01:sec:letters} in either direction. Reading the distributive rule from left to right, as in $2(k+1)=2k+2$, is called \emph{expanding} or \emph{multiplying out}. Reading it from right to left, as in $2k+2=2(k+1)$, is called \emph{factoring}; in a proof, factoring is often useful because it brings a common factor, here $2$, into the open.
+To rewrite an expression without changing its value, we may read any arithmetic rule from Section~\ref{ch01:sec:letters} in either direction. Reading the distributive rule from left to right, as in $2(k+1)=2k+2$, is called \emph{expanding} or \emph{multiplying out}. Reading it from right to left, as in $2k+2=2(k+1)$, is called \emph{factoring}. In a proof, factoring is often the more useful direction, because it brings a common factor, here $2$, into the open.
 
 An equality that holds for every allowed value of its letters, such as $2(k+1)=2k+2$, is called an \emph{identity}. An equation to be solved is different: $2k+1=7$ asks which values of $k$ make it true, and subtracting one and then dividing by two gives $k=3$.
 
-For a longer example of multiplying out, take the product $(2k+1)(2\ell+1)$. The letter $\ell$ is a curly lowercase L, read ``ell,'' so that it is not mistaken for the digit $1$. Two different letters can stand for different numbers; Section~\ref{ch01:sec:dependence} explains why that matters. We multiply out one bracket at a time:
+For a longer example of multiplying out, take the product $(2k+1)(2\ell+1)$. The letter $\ell$ is a lowercase L, read ``ell'' and written with a curl so that it is not mistaken for the digit $1$. Two different letters can stand for different numbers, and Section~\ref{ch01:sec:dependence} explains why that matters. We multiply out one bracket at a time:
 \begin{align*}
  (2k+1)(2\ell+1)
  &=2k(2\ell+1)+1\cdot(2\ell+1)\\
@@ -22,6 +22,6 @@ A \emph{power} records repeated multiplication: $2^3=2\cdot2\cdot2=8$. The \emph
 \]
 In general, if $n>m$, the $m$ factors below the line cancel $m$ of the $n$ factors above it, so $a^n/a^m=a^{n-m}$. Cancelling a factor $a$ means dividing by $a$, so this rule requires $a\ne0$.
 
-We extend the notation to zero and negative exponents in the only way that keeps these rules working. Dividing $a^n$ by itself gives $1$, while the subtraction rule would give $a^0$; so we agree that $a^0=1$ whenever $a\ne0$. Similarly, the subtraction rule would turn $1/a^n=a^0/a^n$ into $a^{0-n}=a^{-n}$; so we agree that $a^{-n}=1/a^n$ for each positive integer $n$ and $a\ne0$. For example, $2^{-3}=1/8$. With these agreements, both rules hold for all integers $n$ and $m$, as long as $a\ne0$; for instance, $2^3\cdot2^{-1}=8\cdot\tfrac12=4=2^2$. We skip the routine check, which sorts the signs of $n$ and $m$ into cases, and use both rules freely.
+We extend the notation to zero and negative exponents in the only way that keeps these rules working. Dividing $a^n$ by itself gives $1$, while the subtraction rule would give $a^0$; so we agree that $a^0=1$ whenever $a\ne0$. Similarly, the subtraction rule would turn $1/a^n=a^0/a^n$ into $a^{0-n}=a^{-n}$; so we agree that $a^{-n}=1/a^n$ for each positive integer $n$ and $a\ne0$. For example, $2^{-3}=1/8$. With these agreements, both rules hold for all integers $n$ and $m$, as long as $a\ne0$; for instance, $2^3\cdot2^{-1}=8\cdot\tfrac12=4=2^2$. We skip the routine check, which sorts the signs of $n$ and $m$ into cases and is exactly as exciting as that sounds, and use both rules freely.
 
 \pauseq{Why is $(a+b)^2$ not in general equal to $a^2+b^2$?}{Multiplying out $(a+b)(a+b)$ one bracket at a time gives $a^2+ab+ba+b^2=a^2+2ab+b^2$. The extra term $2ab$ is not zero in general: for $a=1$ and $b=2$, $(1+2)^2=9$ but $1^2+2^2=5$, and the difference $4$ is exactly $2ab$.}
