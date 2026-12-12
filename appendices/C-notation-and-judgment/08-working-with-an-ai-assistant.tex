@@ -17,12 +17,12 @@ Compress & A one-sentence mechanism, a short dependency outline, the verified co
 \end{tabularx}
 \end{center}
 
-The passes are deliberately separate. A single prompt such as ``Is this proof correct?'' invites a verdict without an argument. A request to expand one transition, followed by an independent check of that expansion, produces something a reader can audit.
+The passes are deliberately separate. A single prompt such as ``Is this proof correct?'' invites a verdict without an argument, whereas a request to expand one transition, followed by an independent check of that expansion, produces something a reader can audit.
 
 \subsection*{What tends to go wrong}
 AI output fails in recurring ways. A definition may be plausible but nonstandard, or may change midway. A variable may silently move from the integers to the reals, or a real square root may be taken of a negative number. Quantifiers may be reversed: ``for every input there is a solution'' is not ``there is one solution that works for every input.'' A proof may reach a true conclusion through an invalid step, or may prove a weaker statement than the one requested. A finite computation may be presented as evidence for an infinite claim. A limiting operation may be interchanged with an integral, a derivative, a maximum, or an expectation without its hypotheses. A citation may be invented, or may support a different statement from the one attached to it.
 
-These failures are not a reason to reject AI output. They are a list of checks. The first response to a suspicious step is to ask for the definition, the exact theorem, its hypotheses, and a counterexample search, not to ask for a more confident restatement.
+These failures are not a reason to reject AI output; they are a list of checks. The first response to a suspicious step is to ask for the definition, the exact theorem, its hypotheses, and a counterexample search, not to ask for a more confident restatement. Confidence was never the part in short supply.
 
 \needspace{10\baselineskip}
 \subsection*{What different checks establish}
@@ -64,7 +64,7 @@ A good request names the object, the allowed background, the desired granularity
 A citation is part of an argument, not a decoration. Locate the source independently by title, author, DOI, arXiv identifier, or official page. Confirm that it contains the claimed statement, with the same hypotheses and conclusion. Distinguish a primary source from a survey or a secondary summary. Record the version and the date when the source can change. A citation supports only the sentence it actually supports; a paper's presence in a repository does not vouch for every claim in it.
 
 \subsection*{What Lean and computation certify}
-Lean checks that a proof term has the type of the stated proposition, using the stated imports and axioms. It does not check that the proposition is the one you meant. A numerical computation checks finitely many cases, with the arithmetic and the program that were actually used. It does not establish untested cases. An exhaustive exact computation can establish a claim over a finite domain when the program's correctness and complete coverage are justified. Both are valuable when their scope is stated. Neither replaces the human decisions about the intended statement, the model, and the meaning of the result.
+Lean checks that a proof term has the type of the stated proposition, using the stated imports and axioms, but it does not check that the proposition is the one you meant. A numerical computation checks finitely many cases, with the arithmetic and the program that were actually used, and it establishes nothing about the cases it did not test. An exhaustive exact computation can establish a claim over a finite domain when the program's correctness and complete coverage are justified. Both are valuable when their scope is stated, and neither replaces the human decisions about the intended statement, the model, and the meaning of the result.
 
 \subsection*{A record worth keeping}
 For each substantial AI-assisted claim, keep a short record: the claim, the prompt, the output retained, the independent check, the corrections made, and the remaining uncertainty. The record need not preserve the whole conversation. It should preserve enough that another reader can see what was assumed, what was checked, and what was not. In a course or a publication, disclose AI use at the level required by the institution or venue, and do not upload confidential material without permission.

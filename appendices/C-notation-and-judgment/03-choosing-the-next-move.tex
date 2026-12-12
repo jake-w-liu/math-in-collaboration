@@ -2,7 +2,7 @@
 Mathematics can look like a long list of tricks to memorize, but it helps far more to recognize the kind of situation you are in. Four situations recur in this book, and each suggests a natural next move.
 
 \subsection*{When a general claim looks doubtful}
-Look for a counterexample before you try to prove the claim. Start with small and boundary cases: zero, the empty set, the smallest allowed input, two objects that happen to be equal. A useful counterexample is rarely found by trying cases at random; it is built to break the step that the claim seems to need.
+Look for a counterexample before you try to prove the claim, since false claims are notoriously hard to prove. Start with small and boundary cases: zero, the empty set, the smallest allowed input, two objects that happen to be equal. A useful counterexample is rarely found by trying cases at random; it is built to break the step that the claim seems to need.
 \begin{itemize}
 \item Proposition~\ref{thm:compconverse} shows that $g\circ f$ can be injective although $g$ is not. There $f$ maps $\{0,1\}$ into $\{0,1,2\}$ and never reaches $2$, while $g$ sends $2$ to the same output as $1$. The composition applies $g$ only to outputs of $f$, so it never meets this collision.
 \item In Section~\ref{ch18:sec:guess}, the guess that small update errors still give convergence to the fixed point fails for a constant bias: the map $x\mapsto qx$ on $\RR$, with $0<q<1$, has the fixed point $0$, but adding the same $\eta>0$ at every update moves the limit to $\eta/(1-q)$, however small $\eta$ is.
@@ -16,7 +16,7 @@ When a direct construction is out of reach, ask what a failure would force. The 
 \item \emph{An extremal choice.} Choose an object that is as large or as small as possible, and show that it already has the property you want. A longest directed path in a nonempty finite acyclic oriented graph ends at a sink, because an arrow leaving its last vertex would give either a longer path or a directed cycle (Theorem~\ref{thm:sink}). Similarly, if a statement about natural numbers fails somewhere, choose the smallest number at which it fails: the statement holds at every smaller number, and this often leads to a contradiction (Section~\ref{ch05:sec:not-circular}).
 \item \emph{An average.} A random variable $X$ on a finite probability space satisfies $X(\omega)\ge\E X$ at some outcome $\omega$ of positive probability, since outcomes of probability zero contribute nothing to $\E X$ and a weighted average cannot exceed all the values it averages (Proposition~\ref{ch13:prop:above-average}). Theorem~\ref{thm:cut} uses this: labeling the vertices of a graph with $m$ edges at random gives a cut of expected size $m/2$, so some labeling gives a cut of size at least $m/2$, although the proof never says which. Habit~8 (Section~\ref{ch13:sec:markov}) describes this approach.
 \end{itemize}
-To choose among them, ask: Can a partial solution be repaired one step at a time? Is there a natural quantity to make as large or as small as possible? Is there an average you can compute exactly?
+To choose among them, ask three questions. Can a partial solution be repaired one step at a time? Is there a natural quantity to make as large or as small as possible? Is there an average you can compute exactly?
 
 \subsection*{When the full answer is out of reach}
 Ask what you really need to know. Often it is much less than the full answer.
