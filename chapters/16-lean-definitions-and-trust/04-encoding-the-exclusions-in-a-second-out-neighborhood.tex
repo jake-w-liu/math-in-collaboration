@@ -1,5 +1,5 @@
 \section{Encoding the exclusions in a second out-neighborhood}\label{ch16:sec:second}
-A directed graph whose vertices form a type \code{V} can be described in Lean by its edge relation \code{r : V -> V -> Prop}, a function of two inputs (Section~\ref{ch15:sec:injcomp}): it takes vertices \code{v} and \code{w} and returns the proposition \code{r v w}, read as $v\to w$. Nothing in such a relation rules out a loop $v\to v$, which Definition~\ref{ch07:def:directed} forbids, or opposite edges $v\to w$ and $w\to v$, which an oriented graph forbids, so a statement that needs to exclude them must say so in extra hypotheses.
+We can now return to the example that opened the chapter and write the second out-neighborhood in Lean, exclusions included. A directed graph whose vertices form a type \code{V} can be described in Lean by its edge relation \code{r : V -> V -> Prop}, a function of two inputs (Section~\ref{ch15:sec:injcomp}): it takes vertices \code{v} and \code{w} and returns the proposition \code{r v w}, read as $v\to w$. Nothing in such a relation rules out a loop $v\to v$, which Definition~\ref{ch07:def:directed} forbids, or opposite edges $v\to w$ and $w\to v$, which an oriented graph forbids. A statement that needs to exclude them must therefore say so in extra hypotheses.
 
 Recall from Section~\ref{ch07:sec:seymour} that $w$ belongs to $N_2^+(v)$ when three conditions hold: $w\ne v$; $w$ is not an out-neighbor of $v$; and $v\to u\to w$ for some vertex $u$. In Lean they become a definition:
 \par\noindent\begin{minipage}{\linewidth}
@@ -10,7 +10,7 @@ def Second {V : Type} (r : V -> V -> Prop)
     (Exists (fun u : V => And (r v u) (r u w))))
 \end{lstlisting}
 \end{minipage}\par
-Here \code{Not P} is the negation of \code{P}, so \code{Not (w = v)} expresses $w\ne v$ and \code{Not (r v w)} says that there is no edge $v\to w$; the last part asks for at least one route $v\to u\to w$, not a unique one.
+Here \code{Not P} is the negation of \code{P}, so \code{Not (w = v)} expresses $w\ne v$ and \code{Not (r v w)} says that there is no edge $v\to w$. The last part asks for at least one route $v\to u\to w$, not a unique one.
 
 When the definition is unfolded, for instance with the tactic \code{unfold Second}, the infoview displays the body with the usual symbols:
 \begin{center}
@@ -36,6 +36,6 @@ theorem second_not_first {V : Type}
   exact h.right.left
 \end{lstlisting}
 \end{minipage}\par
-The proof is the projection \code{h.right.left}, which extracts the proof of $Q$, exactly the claim \code{Not (r v w)}. Exercise~\ref{ex:16.3} asks you to extract the other two conditions.
+The proof is the projection \code{h.right.left}, which extracts the proof of $Q$, exactly the claim \code{Not (r v w)}. The theorem holds by definition, and here, for once, that phrase is the entire proof. Exercise~\ref{ex:16.3} asks you to extract the other two conditions.
 
-Besides a type \code{V} of vertices and an edge relation \code{r}, the formal statement of Seymour's conjecture in the repository of Section~\ref{ch07:sec:seymour}~\cite{oai173} has hypotheses saying that there are finitely many vertices, that there is at least one, and that \code{r} is oriented. Its condition for second out-neighbors is exactly the one above; its statement file~\cite{oaistatement}, named in the repository's configuration~\cite{oaiconfig}, even joins the three conditions by $\land$ in the same order. So the piece of the statement that the shortcut gets wrong can be checked on its own, before anyone studies the long proof (Section~\ref{ch17:sec:research} reads the full statement).
+Besides a type \code{V} of vertices and an edge relation \code{r}, the formal statement of Seymour's conjecture in the repository of Section~\ref{ch07:sec:seymour}~\cite{oai173} has hypotheses saying that there are finitely many vertices, that there is at least one, and that \code{r} is oriented. Its condition for second out-neighbors is exactly the one above, and its statement file~\cite{oaistatement}, named in the repository's configuration~\cite{oaiconfig}, even joins the three conditions by $\land$ in the same order. So the piece of the statement that the shortcut gets wrong can be checked on its own, before anyone studies the long proof (Section~\ref{ch17:sec:research} reads the full statement).

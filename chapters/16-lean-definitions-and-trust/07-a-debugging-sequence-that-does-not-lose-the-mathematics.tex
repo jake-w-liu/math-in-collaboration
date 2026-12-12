@@ -1,5 +1,5 @@
 \section{A debugging sequence that does not lose the mathematics}\label{ch16:sec:debugging}
-When Lean rejects a line, it is tempting to try one tactic after another, or to ask an assistant for anything that Lean will accept. Either habit can end with a file that Lean accepts and a statement that nobody wanted. Finding and removing the cause of an error is called \emph{debugging}; the following sequence keeps the mathematics in view while you do it.
+When Lean rejects a line, it is tempting to try one tactic after another, or to ask an assistant for anything that Lean will accept. Either habit can end with a file that Lean accepts and a statement that nobody wanted. Finding and removing the cause of an error is called \emph{debugging}, and the following sequence keeps the mathematics in view while you do it.
 \begin{enumerate}
 \item \emph{Keep the statement fixed.} Do not edit the theorem's statement while you look for the problem.
 \item \emph{Read the proof state.} Look at the goal, the available facts, and the error message.
@@ -14,13 +14,15 @@ When Lean rejects a line, it is tempting to try one tactic after another, or to 
 \end{enumerate}
 
 \subsection*{Two worked examples}
+The sequence is easier to remember once you have seen it at work, first on a harmless error and then on a serious one.
+
 \emph{A difference of form.} Leave out the line \code{show g (f a) = c} in the proof of \code{surj\_comp}, keeping the statement (step~1). The proof state (step~2) shows that \code{rw} did not find \code{f a} in the goal \code{(fun x => g (f x)) a = c}. Translated (step~3), this goal says $(g\circ f)(a)=c$, which follows from $f(a)=b$ and $g(b)=c$. So the diagnosis (step~4) is a difference of form, and the response is the \code{show} line, which changes the form of the goal but not its meaning (Section~\ref{ch16:sec:surj}).
 
 \emph{A false statement.} Suppose we set out to prove \code{Surj (fun n : Nat => n + 1)}, that $n\mapsto n+1$ is surjective on the natural numbers. After \code{intro y}, the goal is
 \begin{center}
 $\exists$\,\code{x, (fun n => n + 1) x = y}
 \end{center}
-that is, for this arbitrary $y$ we must find a natural number $x$ with $x+1=y$. Suppose that every tactic we try fails. Instead of trying more, translate the goal and test a small case: for $y=0$ we would need $x+1=0$, which no natural number satisfies. Since \code{intro y} only named an arbitrary target, the problem cannot come from an earlier step: the statement itself is false, with the counterexample $y=0$, and no tactic will ever close this goal. An assistant asked only to make Lean accept the file could succeed only by changing the statement (Section~\ref{ch16:sec:irrelevant}) or by leaving a \code{sorry} (Section~\ref{ch16:sec:axioms}).
+that is, for this arbitrary $y$ we must find a natural number $x$ with $x+1=y$. Suppose that every tactic we try fails. Instead of trying more, translate the goal and test a small case: for $y=0$ we would need $x+1=0$, which no natural number satisfies. Since \code{intro y} only named an arbitrary target, the problem cannot come from an earlier step: the statement itself is false, with the counterexample $y=0$, and no tactic will ever close this goal. Lean was not being stubborn; it was being right. An assistant asked only to make Lean accept the file could succeed only by changing the statement (Section~\ref{ch16:sec:irrelevant}) or by leaving a \code{sorry} (Section~\ref{ch16:sec:axioms}).
 
 What should happen next depends on what was intended, which only a person can decide. If the claim was meant to be about natural numbers, it is false, and Lean can prove that it is false:
 \par\noindent\begin{minipage}{\linewidth}
@@ -33,7 +35,7 @@ theorem not_surj_succ :
     exact Nat.succ_ne_zero n hn
 \end{lstlisting}
 \end{minipage}\par
-In Lean, \code{Not P} is defined to mean \code{P -> False}, so \code{intro h} assumes that the map is surjective and leaves the goal \code{False}. Applying \code{h} to the target \code{0} and unpacking gives a natural number \code{n} and a proof \code{hn} that $n+1=0$; the infoview shows it unreduced, as \code{(fun n => n + 1) n = 0}, which Lean treats as the same proposition. The last step uses the library lemma \code{Nat.succ\_ne\_zero}, whose exact statement step~4 tells us to read first. To see the statement of any named theorem or lemma, put \code{\#check} followed by its name on a line of its own, outside every proof; like \code{\#eval} (Section~\ref{ch15:sec:exists}), it shows its output in the infoview. Here \code{\#check Nat.succ\_ne\_zero} prints
+In Lean, \code{Not P} is defined to mean \code{P -> False}, so \code{intro h} assumes that the map is surjective and leaves the goal \code{False}. Applying \code{h} to the target \code{0} and unpacking gives a natural number \code{n} and a proof \code{hn} that $n+1=0$. The infoview shows it unreduced, as \code{(fun n => n + 1) n = 0}, which Lean treats as the same proposition. The last step uses the library lemma \code{Nat.succ\_ne\_zero}, whose exact statement step~4 tells us to read first. To see the statement of any named theorem or lemma, put \code{\#check} followed by its name on a line of its own, outside every proof. Like \code{\#eval} (Section~\ref{ch15:sec:exists}), it shows its output in the infoview. Here \code{\#check Nat.succ\_ne\_zero} prints
 \begin{center}
 \code{Nat.succ\_ne\_zero (n : Nat) : n.succ} $\ne$ \code{0}
 \end{center}
@@ -50,6 +52,6 @@ theorem succ_surj_int : Surj (fun n : Int => n + 1) := by
   exact Int.sub_add_cancel y 1
 \end{lstlisting}
 \end{minipage}\par
-As in \code{surj\_comp}, we introduce a target, propose a witness, restate the goal in reduced form, and prove it. The library lemma \code{Int.sub\_add\_cancel a b} proves $(a-b)+b=a$ for all integers $a$ and $b$; with $a=y$ and $b=1$ it is exactly the goal. The same step would fail for natural numbers: with truncated subtraction (Section~\ref{ch15:sec:exists}), the witness for the target $0$ would be $0-1=0$, and $(0-1)+1=1\ne0$.
+As in \code{surj\_comp}, we introduce a target, propose a witness, restate the goal in reduced form, and prove it. The library lemma \code{Int.sub\_add\_cancel a b} proves $(a-b)+b=a$ for all integers $a$ and $b$. With $a=y$ and $b=1$ it is exactly the goal. The same step would fail for natural numbers: with truncated subtraction (Section~\ref{ch15:sec:exists}), the witness for the target $0$ would be $0-1=0$, and $(0-1)+1=1\ne0$.
 
-For these two theorems, \code{\#print axioms} lists \code{propext}, which the library lemmas \code{Nat.succ\_ne\_zero} and \code{Int.sub\_add\_cancel} use; as Section~\ref{ch16:sec:axioms} explained, this standard axiom is no cause for concern.
+For these two theorems, \code{\#print axioms} lists \code{propext}, which the library lemmas \code{Nat.succ\_ne\_zero} and \code{Int.sub\_add\_cancel} use. As Section~\ref{ch16:sec:axioms} explained, this standard axiom is no cause for concern.

@@ -1,5 +1,5 @@
 \section{Placeholders and axiom dependencies}\label{ch16:sec:axioms}
-While a proof is being developed, a gap can be filled temporarily with the word \code{sorry}. Lean then accepts the declaration with the warning \code{declaration uses 'sorry'}, treating the missing step as if it had been assumed; the proof is not complete. In fact \code{sorry} closes any goal, even a false one: Lean accepts \code{theorem bad : (0 : Nat) = 1 := by sorry}, with the same warning.
+A statement can hide an unwanted assumption, as we have just seen, and so can a proof. While a proof is being developed, a gap can be filled temporarily with the word \code{sorry}. The word is well chosen, since it is an apology and not an argument. Lean then accepts the declaration with the warning \code{declaration uses 'sorry'}, treating the missing step as if it had been assumed. The proof is not complete. In fact \code{sorry} closes any goal, even a false one: Lean accepts \code{theorem bad : (0 : Nat) = 1 := by sorry}, with the same warning.
 
 The warning appears only at the declaration that contains \code{sorry}. If the last line of \code{surj\_comp} is replaced by \code{sorry}, Lean warns at \code{surj\_comp}, but a later theorem whose proof applies \code{surj\_comp} gets no warning of its own, although it rests on the same gap. To find out whether a theorem depends on a gap anywhere, directly or through other theorems, use the command
 \par\noindent\begin{minipage}{\linewidth}
@@ -9,7 +9,7 @@ The warning appears only at the declaration that contains \code{sorry}. If the l
 \end{minipage}\par
 with the theorem's name in place of \code{theoremName}. It lists every \emph{axiom}, that is, every statement accepted without proof, on which the theorem's proof ultimately relies. A \code{sorry} anywhere among its dependencies shows up as the axiom \code{sorryAx}.
 
-Not every axiom signals a problem. Lean's foundations include three standard axioms that ordinary mathematics uses all the time:
+An unfamiliar name in that list is not automatically bad news, because not every axiom signals a problem. Lean's foundations include three standard axioms that ordinary mathematics uses all the time:
 \begin{itemize}
 \item \code{propext}, short for \emph{propositional extensionality}: two propositions that are logically equivalent are equal, so that if $P\Leftrightarrow Q$, then $P$ may be replaced by $Q$ anywhere;
 \item \code{Quot.sound}: in a quotient, the set of equivalence classes of Section~\ref{ch06:sec:residues}, two related elements have the same class, as in $[1]_4=[5]_4$, since $4$ divides $5-1$;
@@ -17,7 +17,7 @@ Not every axiom signals a problem. Lean's foundations include three standard axi
 \end{itemize}
 Seeing these in the list is normal. What matters is to know what each listed axiom says~\cite{leanaxioms}, and to notice one that does not belong, such as \code{sorryAx}.
 
-For three of the examples in Chapters~\ref{ch:lean1} and~\ref{ch:lean2}, the commands
+Often the list is empty. For three of the examples in Chapters~\ref{ch:lean1} and~\ref{ch:lean2}, the commands
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 #print axioms MathCourse.inj_comp
@@ -37,10 +37,10 @@ So these proofs use only the rules of Lean's logic and our own definitions. (App
 
 An axiom list is no substitute for reading the statement. The two theorems of Section~\ref{ch16:sec:irrelevant} that we just examined depend on no axioms at all, yet the first assumes \code{False} and the second its own conclusion. To trust a theorem, you need to know both the assumptions in its statement and the axioms its proof depends on.
 
-When you check a file, read everything Lean reports, warnings included, and the output of any \code{\#print axioms} commands; and wait until Lean has finished the whole file, since a line it has not yet reached shows no error. Proofs from sources you do not trust call for the stronger procedures in the official documentation~\cite{leanvalidate}; Section~\ref{ch17:sec:research} describes the check used for Seymour's conjecture.
+When you check a file, read everything Lean reports, warnings included, and the output of any \code{\#print axioms} commands. Wait, too, until Lean has finished the whole file, since a line it has not yet reached shows no error. Proofs from sources you do not trust call for the stronger procedures in the official documentation~\cite{leanvalidate}, and Section~\ref{ch17:sec:research} describes the check used for Seymour's conjecture.
 
 \subsection*{How far a check reaches}
-A different question is how many cases a check covers, even when it finishes without any problem. Compare three kinds of check.
+Warnings and axioms tell us whether a check is complete. A different question is how many cases a check covers, even when it finishes without any problem. Compare three kinds of check.
 \begin{itemize}
 \item A Python program, such as the one in Section~\ref{appB:sec:experiments}, can run through all $2^4=16$ sign sequences of length $4$ and report that exactly $8$ of them have $C_1=C_2=C_3=0$ (Section~\ref{ch14:sec:experiment}). This covers $16$ cases and says nothing about other lengths, and no checker compares the code with the definition of $C_s$.
 \item A Lean proof about specific objects, such as \code{twice\_two} in Section~\ref{ch15:sec:symbols}, is checked step by step, but it covers only the case it states: \code{twice 2 = 4}, and nothing about \code{twice 3}.

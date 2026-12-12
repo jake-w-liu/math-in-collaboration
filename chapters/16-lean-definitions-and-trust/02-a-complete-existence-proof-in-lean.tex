@@ -1,5 +1,5 @@
 \section{A complete existence proof in Lean}\label{ch16:sec:surj}
-In Section~\ref{ch15:sec:exists} the witness for an existence statement was easy to spot; often it has to be built from other information. Our example is Exercise~\ref{ex:3.2}: if $f:A\to B$ and $g:B\to C$ are surjective, then so is $g\circ f$. Recall from Section~\ref{ch03:sec:injsurj} that $f$ is surjective when every target has a preimage:
+In Section~\ref{ch15:sec:exists} the witness for an existence statement was easy to spot. Often it has to be built from other information, and then the proof must show how. Our example is Exercise~\ref{ex:3.2}: if $f:A\to B$ and $g:B\to C$ are surjective, then so is $g\circ f$. Recall from Section~\ref{ch03:sec:injsurj} that $f$ is surjective when every target has a preimage:
 \[
 \forall b\in B\ \exists a\in A:\qquad f(a)=b.
 \]
@@ -47,7 +47,7 @@ Because \code{Surj} is defined as a ``for all'' statement, \code{intro} can look
 \begin{center}
 $\exists$\,\code{x, (fun x => g (f x)) x = c}
 \end{center}
-As in Section~\ref{ch15:sec:injcomp}, the composition is shown applied to \code{x} but not evaluated: the goal asks for some $x$ in $A$ with $g(f(x))=c$. Our only sources of elements are the two hypotheses; we start with the one about $g$, because the outputs of $g$ lie in $C$, where $c$ lives.
+As in Section~\ref{ch15:sec:injcomp}, the composition is shown applied to \code{x} but not evaluated: the goal asks for some $x$ in $A$ with $g(f(x))=c$. Our only sources of elements are the two hypotheses. We start with the one about $g$, because the outputs of $g$ lie in $C$, where $c$ lives.
 
 Applied to \code{c}, the hypothesis \code{hg} gives \code{hg c}, a proof that some element of \code{B} is sent to \code{c} by \code{g}. Like all existence evidence, it consists of a witness and a proof that the witness has the property. The lines
 \par\noindent\begin{minipage}{\linewidth}
@@ -56,7 +56,7 @@ Applied to \code{c}, the hypothesis \code{hg} gives \code{hg c}, a proof that so
   | intro b hb =>
 \end{lstlisting}
 \end{minipage}\par
-use the tactic \code{cases}, which takes evidence apart. They say: unpack this evidence, call the witness \code{b} and the proof of its property \code{hb}, and continue with the indented lines below, which form a \emph{branch} of the proof. Inside this branch the facts \code{b : B} and \code{hb : g b = c} are available, and the goal is unchanged. The word \code{intro} after the vertical bar is not the tactic \code{intro}. It refers to \code{Exists.intro}, the only way to build existence evidence (Section~\ref{ch15:sec:exists}): \code{| intro b hb} says that the evidence was built as \code{Exists.intro b hb}, and takes it apart into those two pieces.
+use the tactic \code{cases}, which takes evidence apart. They say: unpack this evidence, call the witness \code{b} and the proof of its property \code{hb}, and continue with the indented lines below, which form a \emph{branch} of the proof. Inside this branch the facts \code{b : B} and \code{hb : g b = c} are available, and the goal is unchanged. The word \code{intro} after the vertical bar is not the tactic \code{intro}. Lean is being thrifty with names, and here the word refers to \code{Exists.intro}, the only way to build existence evidence (Section~\ref{ch15:sec:exists}): \code{| intro b hb} says that the evidence was built as \code{Exists.intro b hb}, and takes it apart into those two pieces.
 
 The second unpacking does the same with \code{hf b}: since $b$ lies in $B$, the surjectivity of $f$ supplies \code{a : A} and \code{ha : f a = b}. Inside this second branch we know
 \[
@@ -68,9 +68,9 @@ The line \code{refine Exists.intro a ?\_} proposes $a$ as the witness. The tacti
 (fun x => g (f x)) a = c
 \end{lstlisting}
 \end{minipage}\par
-The line \code{show g (f a) = c} replaces this goal by its beta-reduced form (Section~\ref{ch15:sec:injcomp}); \code{show} accepts a new form of the goal only when Lean can check, by reducing expressions, that it is the same proposition as the old one.
+The line \code{show g (f a) = c} replaces this goal by its beta-reduced form (Section~\ref{ch15:sec:injcomp}). It is not a way to change the subject: \code{show} accepts a new form of the goal only when Lean can check, by reducing expressions, that it is the same proposition as the old one.
 
-The \code{show} line is needed because \code{rw [ha, hb]} searches the goal for the written expression \code{f a}, the left side of \code{ha}, and \code{(fun x => g (f x)) a} contains only \code{f x}, with the variable \code{x}. Without the \code{show} line, Lean stops at the \code{rw} line with the error
+Why restate a goal that means the same thing? The \code{show} line is needed because \code{rw [ha, hb]} searches the goal for the written expression \code{f a}, the left side of \code{ha}, and \code{(fun x => g (f x)) a} contains only \code{f x}, with the variable \code{x}. Without the \code{show} line, Lean stops at the \code{rw} line with the error
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 tactic 'rewrite' failed, did not find instance of the pattern in the target expression
@@ -82,8 +82,8 @@ After \code{show}, rewriting with \code{ha : f a = b} turns the goal into \code{
 \pauseq{Could the proof begin by unpacking \code{hf} instead of \code{hg}?}{No. The hypothesis \code{hf} can only be applied to an element of \code{B}, and at the start the only element available is \code{c}, which lies in \code{C}. Lean rejects \code{hf c} with an ``application type mismatch'' error. An element of $B$ becomes available only when unpacking \code{hg c} supplies \code{b}. The types of the hypotheses force the order of the steps: the composition applies $f$ first, but the proof finds an input to $g$ first.}
 
 \subsection*{The ordinary proof beside the Lean proof}
-Here is the same argument written on paper, as in the solution of Exercise~\ref{ex:3.2}.
+Now that each line has been read, we can set the whole proof beside its original. Here is the same argument written on paper, as in the solution of Exercise~\ref{ex:3.2}.
 \begin{quote}
 Let $c\in C$. Since $g$ is surjective, there is $b\in B$ with $g(b)=c$. Since $f$ is surjective, there is $a\in A$ with $f(a)=b$. Then $(g\circ f)(a)=g(f(a))=g(b)=c$. Since $c$ was arbitrary, $g\circ f$ is surjective.
 \end{quote}
-``Let $c\in C$'' is \code{intro c}, the next two sentences are the two unpackings, and the chain of equalities is \code{refine}, \code{show}, and \code{rw}. The last sentence needs no line in Lean, because \code{c} was introduced as an arbitrary element. The indentation shows where each name may be used: \code{b} and \code{hb} exist only inside the branch that follows \code{| intro b hb =>}, and \code{a} and \code{ha} only inside the branch nested within it. In the written proof, too, ``there is $b\in B$ with $g(b)=c$'' introduces the name $b$ together with the one fact known about it. Since $c$ may have several preimages under $g$, the element $b$ need not be unique; the proof uses only $g(b)=c$, so it works whichever of them $b$ stands for. This is the care that Section~\ref{ch04:sec:unique} asked for when it distinguished ``suppose $x$ is a solution'' from ``let $x$ be the solution.''
+``Let $c\in C$'' is \code{intro c}, the next two sentences are the two unpackings, and the chain of equalities is \code{refine}, \code{show}, and \code{rw}. The last sentence needs no line in Lean, because \code{c} was introduced as an arbitrary element. The indentation shows where each name may be used: \code{b} and \code{hb} exist only inside the branch that follows \code{| intro b hb =>}, and \code{a} and \code{ha} only inside the branch nested within it. In the written proof, too, ``there is $b\in B$ with $g(b)=c$'' introduces the name $b$ together with the one fact known about it. Since $c$ may have several preimages under $g$, the element $b$ need not be unique. The proof uses only $g(b)=c$, so it works whichever of them $b$ stands for. This is the care that Section~\ref{ch04:sec:unique} asked for when it distinguished ``suppose $x$ is a solution'' from ``let $x$ be the solution.''
