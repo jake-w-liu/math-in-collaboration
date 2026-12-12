@@ -1,7 +1,7 @@
 \section{Why every part of the case split is needed}\label{ch09:sec:case-split}
-Each condition in the case split of the inductive proof has a job, and the way to see it is to drop the condition and watch the proof break.
+Each condition in the case split of the inductive proof has a job, and the way to see it is to drop the condition and watch the proof break. Breaking a proof on purpose is cheap, and it shows what each part was holding up.
 
-\emph{Why must $S$ be nonempty?} The empty group is always tight. If Case~1 allowed $S=\varnothing$, the first smaller problem would have no students, and the second would be the original problem again, because $L\setminus\varnothing=L$ and $R\setminus N(\varnothing)=R$. The induction hypothesis says nothing about a graph with $n$ students, so the proof would make no progress.
+\emph{Why must $S$ be nonempty?} The empty group is always tight. If Case~1 allowed $S=\varnothing$, the first smaller problem would have no students, and the second would be the original problem again, because $L\setminus\varnothing=L$ and $R\setminus N(\varnothing)=R$. The induction hypothesis says nothing about a graph with $n$ students, so the proof would make no progress: it would hand the original problem back to us unsolved.
 
 \emph{Why must $S$ be proper?} The whole class can be tight too: in the four-student example of Section~\ref{ch09:sec:inductive}, it accepts exactly the four tasks $1,2,3,4$. If Case~1 allowed $S=L$, the first smaller problem would again contain all $n$ students, and the induction hypothesis could not be applied to it.
 
@@ -20,4 +20,4 @@ Each time the proof applies the induction hypothesis, it must supply three thing
 \item a check that its left part has fewer than $n$ students;
 \item a check that it satisfies Hall's condition, that is, an inequality for every subset of its left part.
 \end{enumerate}
-The proof supplies all three for $G_1$ and $G_2$ in Case~1 and for $G'$ in Case~2. The third item is where the work lies, because deleting tasks can destroy Hall's condition: for each group of students in a smaller graph, the proof first works out exactly which tasks are joined to it there ($N(U)$, $N'(T)$ or $N(T)\setminus\{y\}$), and then counts them. In general, when a proof says ``by the induction hypothesis'' or ``by the theorem,'' write out the hypotheses and check each one for the object at hand (compare Section~\ref{ch02:sec:implication}).
+The proof supplies all three for $G_1$ and $G_2$ in Case~1 and for $G'$ in Case~2. The third item is where the work lies, because deleting tasks can destroy Hall's condition. For each group of students in a smaller graph, the proof first works out exactly which tasks are joined to it there ($N(U)$, $N'(T)$ or $N(T)\setminus\{y\}$), and then counts them. In general, when a proof says ``by the induction hypothesis'' or ``by the theorem,'' write out the hypotheses and check each one for the object at hand (compare Section~\ref{ch02:sec:implication}).
