@@ -1,9 +1,9 @@
 \section{Congruence and residue classes}\label{ch06:sec:residues}
-Fix a positive integer $m$. For integers $a$ and $b$, we write
+Our main example of an equivalence relation lives on the integers, and it ignores exactly one kind of difference: a multiple of a fixed number. Fix a positive integer $m$. For integers $a$ and $b$, we write
 \[
 a\equiv b\pmod m,
 \]
-and say that $a$ is \emph{congruent to $b$ modulo $m$}, when $m$ divides $a-b$ (Section~\ref{ch05:sec:euclid}), that is, when $a-b=mk$ for some integer $k$. A clock gives an everyday example with $m=12$: the times 15:00 and 3:00 put the hour hand in the same place, because $15-3=12$. For $m=4$, we have $1\equiv5$ and $1\equiv-3\pmod4$, since $1-5=4\cdot(-1)$ and $1-(-3)=4\cdot1$, but $1\not\equiv2\pmod4$, because $1-2=-1$ is not a multiple of four.
+and say that $a$ is \emph{congruent to $b$ modulo $m$}, when $m$ divides $a-b$ (Section~\ref{ch05:sec:euclid}), that is, when $a-b=mk$ for some integer $k$. A clock gives an everyday example with $m=12$: the times 15:00 and 3:00 put the hour hand in the same place, because $15-3=12$. The hour hand keeps no record of how many times it has gone around. For $m=4$, we have $1\equiv5$ and $1\equiv-3\pmod4$, since $1-5=4\cdot(-1)$ and $1-(-3)=4\cdot1$, but $1\not\equiv2\pmod4$, because $1-2=-1$ is not a multiple of four.
 
 Congruence modulo $m$ is an equivalence relation on $\ZZ$. We check the three properties of Definition~\ref{ch06:def:equivalence} for arbitrary integers $a$, $b$, $c$.
 \begin{itemize}
@@ -26,7 +26,7 @@ For modulus four, the class of $1$ is
 \[
 [1]_4=\{\ldots,-7,-3,1,5,9,\ldots\}:
 \]
-start at $1$ and move up or down in steps of four. Any member of a class can name it, and is then called a \emph{representative} of the class. Starting at $5$ and moving in steps of four reaches exactly the same integers, so $[5]_4=[1]_4$, even though $5\ne1$. Keep three levels apart here: the integer $1$; the set $[1]_4$ of all integers congruent to it; and the collection of all residue classes modulo four, described at the end of this section.
+start at $1$ and move up or down in steps of four. Any member of a class can name it, and is then called a \emph{representative} of the class. Starting at $5$ and moving in steps of four reaches exactly the same integers, so $[5]_4=[1]_4$, even though $5\ne1$. Keep three levels apart here: the integer $1$, the set $[1]_4$ of all integers congruent to it, and the collection of all residue classes modulo four, described at the end of this section.
 
 By contrast, $[2]_4=\{\ldots,-6,-2,2,6,10,\ldots\}$ has no member in common with $[1]_4$. In general, two classes of an equivalence relation are either equal or disjoint.
 
@@ -65,7 +65,7 @@ Every residue class modulo $m$ contains \emph{exactly one} of the integers $0,1,
 
 \emph{At least one.} Let $a$ be any integer. Division with remainder (Section~\ref{ch05:sec:euclid}) gives integers $q$ and $r$ with $a=qm+r$ and $0\le r<m$. Then $r-a=m\cdot(-q)$, so $r\equiv a\pmod m$, and $r$ belongs to $[a]_m$.
 
-\emph{At most one.} Suppose, for a contradiction, that two different integers $r<s$ from the list $0,1,\ldots,m-1$ both belong to $[a]_m$. Then $s\equiv a$ and, by symmetry, $a\equiv r$, so transitivity gives $s\equiv r\pmod m$, and $s-r=mk$ for some integer $k$. Since $mk=s-r$ and $m$ are positive, so is $k$ (if $k\le0$, then $mk\le0$); hence $k\ge1$ and $s-r=mk\ge m$. This contradicts $s-r\le m-1$, which holds because $s\le m-1$ and $r\ge0$.
+\emph{At most one.} Suppose, for a contradiction, that two different integers $r<s$ from the list $0,1,\ldots,m-1$ both belong to $[a]_m$. Then $s\equiv a$ and, by symmetry, $a\equiv r$, so transitivity gives $s\equiv r\pmod m$, and $s-r=mk$ for some integer $k$. Since $mk=s-r$ and $m$ are positive, so is $k$ (if $k\le0$, then $mk\le0$). Hence $k\ge1$ and $s-r=mk\ge m$. This contradicts $s-r\le m-1$, which holds because $s\le m-1$ and $r\ge0$.
 
 It follows that there are exactly $m$ residue classes modulo $m$, namely
 \[
@@ -75,7 +75,7 @@ Every class is one of these: if $r$ is the member of $[a]_m$ in the list, then $
 
 The ``at least one'' argument also tells us which integer of the list lies in $[a]_m$: it is the remainder of $a$ on division by $m$, which Section~\ref{ch05:sec:euclid} writes as $a\bmod m$. This gives a second form of the test: \emph{two integers are congruent modulo $m$ exactly when they have the same remainder on division by $m$.} Indeed, if $a\equiv b\pmod m$, then $[a]_m=[b]_m$, and the one member of this class in the list is both $a\bmod m$ and $b\bmod m$. Conversely, if both remainders equal $r$, then $a\equiv r$ and $b\equiv r$, so $a\equiv b$ by symmetry and transitivity. For example, $17\equiv-7\pmod4$, since $17-(-7)=24=4\cdot6$, and indeed $17\bmod4=1=(-7)\bmod4$.
 
-The word ``mod'' is thus used in two ways. The statement $17\equiv-7\pmod4$ relates two integers and is true or false; the expression $17\bmod4$ is a single integer, the remainder $1$. So $17\equiv1\pmod4$ is true, while $17=1$ is false.
+The word ``mod'' is thus used in two ways, and it helps to notice which one is in front of you. The statement $17\equiv-7\pmod4$ relates two integers and is true or false, whereas the expression $17\bmod4$ is a single integer, the remainder $1$. So $17\equiv1\pmod4$ is true, while $17=1$ is false.
 
 \pauseq{Which of the integers $0,1,\ldots,6$ belongs to the class $[-20]_7$? Name two other representatives of the same class.}{Division with remainder gives $-20=(-3)\cdot7+1$ with $0\le1<7$, so the answer is $1$, and $[-20]_7=[1]_7$. Any integer $1+7k$ is another representative, for instance $8$ and $-6$. A common slip is to write $-20=(-2)\cdot7-6$ and report $-6$. That equation is true, but a remainder always lies between $0$ and $m-1$, even for a negative number.}
 

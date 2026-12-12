@@ -1,5 +1,5 @@
 \section{Order is a different structure}\label{ch06:sec:order}
-Equivalence relations describe sameness. Other relations describe \emph{comparison}: one object is smaller than another, or lies below it, or is contained in it. Write $x\preceq y$ for such a relation on a set $A$, and read it as ``$x$ is below $y$.''
+Equivalence relations describe sameness. Other relations describe \emph{comparison}: one object is smaller than another, or lies below it, or is contained in it. Write $x\preceq y$ for such a relation on a set $A$, and read it as ``$x$ is below $y$.'' Three properties capture what we expect of the word ``below.''
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Partial order]\label{ch06:def:partial-order}
@@ -12,9 +12,9 @@ A relation $\preceq$ on a set $A$ is a \emph{partial order} if it has the follow
 \end{definition}
 \end{minipage}\par
 
-Reflexivity and transitivity are as for an equivalence relation, but symmetry has been replaced by antisymmetry. Symmetry says that whenever the relation holds in one direction, it also holds in the other; antisymmetry says that it holds in both directions only between an object and itself. The usual order $\le$ on the real numbers is a partial order. The strict order $<$ is not, because it is not reflexive: $1<1$ is false.
+Reflexivity and transitivity are as for an equivalence relation, but symmetry has been replaced by antisymmetry. Symmetry says that whenever the relation holds in one direction, it also holds in the other. Antisymmetry says nearly the opposite: the relation holds in both directions only between an object and itself. The usual order $\le$ on the real numbers is a partial order. The strict order $<$ is not, because it is not reflexive: $1<1$ is false.
 
-Set inclusion $\subseteq$ is also a partial order on any collection of sets. Every set is a subset of itself; if $X\subseteq Y$ and $Y\subseteq X$, then $X=Y$ (Section~\ref{ch03:sec:sets}); and if $X\subseteq Y$ and $Y\subseteq Z$, then every member of $X$ lies in $Y$ and hence in $Z$, so $X\subseteq Z$.
+Set inclusion $\subseteq$ is also a partial order on any collection of sets. Every set is a subset of itself. If $X\subseteq Y$ and $Y\subseteq X$, then $X=Y$ (Section~\ref{ch03:sec:sets}). And if $X\subseteq Y$ and $Y\subseteq Z$, then every member of $X$ lies in $Y$ and hence in $Z$, so $X\subseteq Z$.
 
 Two elements $x$ and $y$ are \emph{comparable} if $x\preceq y$ or $y\preceq x$. Any two real numbers are comparable under $\le$, but under inclusion neither of $\{1\}$ and $\{2\}$ contains the other. The word \emph{partial} signals that a partial order need not compare every pair.
 
@@ -26,7 +26,7 @@ Because some pairs may be incomparable, there are two different notions of a ``l
 \end{itemize}
 A maximum is always maximal. Indeed, let $x$ be a maximum, and suppose $y$ is in $\mathcal C$ with $x\preceq y$. Since $x$ is a maximum, also $y\preceq x$, and antisymmetry gives $y=x$. The same use of antisymmetry shows that a collection has at most one maximum: if $x$ and $x'$ are both maxima, then $x'\preceq x$ and $x\preceq x'$, so $x=x'$.
 
-The converse fails. In the collection $\{\{1\},\{2\}\}$, ordered by inclusion, both members are maximal, because neither lies inside the other, and for the same reason neither is a maximum. So a collection can have several maximal elements and no maximum. It can also have no maximal element at all: in the integers under $\le$, every integer $n$ has $n+1$ strictly above it.
+The converse fails. In the collection $\{\{1\},\{2\}\}$, ordered by inclusion, both members are maximal, because neither lies inside the other, and for the same reason neither is a maximum. So a collection can have several maximal elements and no maximum: each of the two sets here is unbeaten, and neither is the champion. A collection can also have no maximal element at all: in the integers under $\le$, every integer $n$ has $n+1$ strictly above it.
 
 With numbers ordered by $\le$ we never see this difference, because when every two elements are comparable, a maximal element $x$ is automatically a maximum. Indeed, take any $y$ in the collection. Either $y\preceq x$, which is what we want, or $x\preceq y$, and then maximality forces $y=x$, so $y\preceq x$ by reflexivity. The distinction matters because inclusion, and many other natural orders, leave some pairs incomparable.
 

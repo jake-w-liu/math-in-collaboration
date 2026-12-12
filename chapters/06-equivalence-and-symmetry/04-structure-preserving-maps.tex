@@ -1,5 +1,5 @@
 \section{Structure-preserving maps}\label{ch06:sec:structure}
-A \emph{structure} on a set is extra information that the set carries, such as an operation or a relation. An \emph{operation} on a set $S$ takes two elements of $S$ and returns an element of $S$; in the language of Section~\ref{ch03:sec:sets}, it is a function from $S\times S$ to $S$. Addition of integers and addition of residue classes are operations. A \emph{graph} (Chapter~\ref{ch:graphs}) is a set of points, called \emph{vertices}, together with the information of which pairs of vertices are joined; joined vertices are called \emph{adjacent}.
+The last section ended with a map that forgot some distinctions between its inputs and still respected addition. To say precisely what such a map respects, we need a word for what a set carries beyond its elements. A \emph{structure} on a set is extra information that the set carries, such as an operation or a relation. Two kinds of structure will serve as our running examples. The first is an operation. An \emph{operation} on a set $S$ takes two elements of $S$ and returns an element of $S$; in the language of Section~\ref{ch03:sec:sets}, it is a function from $S\times S$ to $S$. Addition of integers and addition of residue classes are operations. The second is a graph. A \emph{graph} (Chapter~\ref{ch:graphs}) is a set of points, called \emph{vertices}, together with the information of which pairs of vertices are joined. Joined vertices are called \emph{adjacent}.
 
 For sets that have an addition, a map $T$ \emph{preserves addition} when
 \[
@@ -14,10 +14,10 @@ That second condition says that the inverse map $f^{-1}$ also preserves adjacenc
 \subsection*{Homomorphisms and automorphisms}
 A map that preserves the structure, without being required to be bijective, is called a \emph{homomorphism}. For sets with an addition, a homomorphism satisfies $f(x+y)=f(x)+f(y)$; for graphs, it sends adjacent vertices to adjacent vertices. The map $V:\ZZ\to\ZZ$ with $V(x)=3x$ is a homomorphism of the integers under addition, but it is not an isomorphism because it is not surjective. The map $U(x)=x+1$ is not a homomorphism, since $U(x+y)\ne U(x)+U(y)$.
 
-An \emph{automorphism} is an isomorphism from an object to itself. The symmetries defined below are exactly the automorphisms of their objects. The words separate three questions: a homomorphism compares structures, an isomorphism says the comparison loses nothing, and an automorphism studies the symmetries of one object.
+An \emph{automorphism} is an isomorphism from an object to itself. The symmetries defined below are exactly the automorphisms of their objects. The three words are easy to mix up, so it helps to give each one a job: a homomorphism compares structures, an isomorphism says the comparison loses nothing, and an automorphism studies the symmetries of one object.
 
 \subsection*{Commutative diagrams}
-A \emph{diagram} displays objects and maps between them. It \emph{commutes} when every route from one object to another along the arrows gives the same map. For example, the triangle
+Saying that a map preserves addition means that two routes lead to the same place: add and then apply the map, or apply the map and then add. Statements of this kind are often drawn as pictures. A \emph{diagram} displays objects and maps between them. It \emph{commutes} when every route from one object to another along the arrows gives the same map. For example, the triangle
 \begin{center}
 \begin{tikzpicture}[>=Stealth,node distance=1.5cm]
 \node (A) {$A$};\node[right=of A] (B) {$B$};\node[below=of A] (C) {$C$};
@@ -26,7 +26,7 @@ A \emph{diagram} displays objects and maps between them. It \emph{commutes} when
 \draw[->] (C)--node[below]{$g$}(B);
 \end{tikzpicture}
 \end{center}
-commutes exactly when $f=g\circ h$. A diagram is a compact way to state several composition identities at once, and the phrase ``the diagram commutes'' means that all of them hold. Commutative diagrams are common in algebra, topology, and category theory; when a paper says that a construction is natural, it often means that a diagram involving it commutes.
+commutes exactly when $f=g\circ h$. A diagram is a compact way to state several composition identities at once, and the phrase ``the diagram commutes'' means that all of them hold. Commutative diagrams are common in algebra, topology, and category theory. When a paper says that a construction is natural, it often means that a diagram involving it commutes.
 
 \subsection*{Symmetries}
 A \emph{symmetry} of an object is an isomorphism from the object to itself. (This meaning of the word is unrelated to the symmetry property in Definition~\ref{ch06:def:equivalence}.) Picture four seats around a round table, labeled $0$, $1$, $2$, $3$ in order, and take as the structure the information of which seats are next to each other, so that the seats are the vertices of a graph. Moving everyone one seat along is a symmetry. As a map on seat labels, it is
@@ -67,7 +67,7 @@ ABC\ \to\ ACB\ \to\ CAB.
 \]
 So $t\circ s\ne s\circ t$. The rearrangements of three positions, that is, the bijections from a three-element set to itself, are the symmetries of a set with no extra structure, and they form a group that $s$ and $t$ show is not commutative.
 
-Back at the table, let $r_j$ move everyone $j$ seats along, so that $r_j(i)=(i+j)\bmod4$ for $j=0,1,2,3$; thus $r_1=r$. Applying $r_3$ and then $r_2$ moves everyone five seats, which is the same as moving one seat, so $r_2\circ r_3=r_1$. In general, composing two rotations adds their amounts modulo four, so the result is again a rotation. The identity is $r_0$, the rotations $r_1$ and $r_3$ are inverses of each other, and $r_2$ is its own inverse (Exercise~\ref{ex:6.3}). Associativity holds for all compositions of maps. So the four rotations form a group on their own, and a commutative one, because addition of their amounts is commutative.
+Back at the table, let $r_j$ move everyone $j$ seats along, so that $r_j(i)=(i+j)\bmod4$ for $j=0,1,2,3$. In particular, $r_1=r$. Applying $r_3$ and then $r_2$ moves everyone five seats, which at a table of four is a tiring way of moving one seat, so $r_2\circ r_3=r_1$. In general, composing two rotations adds their amounts modulo four, so the result is again a rotation. The identity is $r_0$, the rotations $r_1$ and $r_3$ are inverses of each other, and $r_2$ is its own inverse (Exercise~\ref{ex:6.3}). Associativity holds for all compositions of maps. So the four rotations form a group on their own, and a commutative one, because addition of their amounts is commutative.
 
 The rotation $r_j$ thus behaves exactly like the residue class $[j]_4$. To say this precisely, let $\varphi$ send $[j]_4$ to $r_j$, for $j=0,1,2,3$. Since every class modulo four is exactly one of $[0]_4,[1]_4,[2]_4,[3]_4$ (Section~\ref{ch06:sec:residues}), $\varphi$ is a well-defined function from $\ZZ/4\ZZ$ to the set of rotations, and a bijection, since the four classes go to the four rotations, one each. It preserves the group operation:
 \[
