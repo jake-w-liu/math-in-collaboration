@@ -1,7 +1,7 @@
 \section{And, or, and not}\label{ch02:sec:connectives}
 Statements can be combined into longer ones. Throughout this section, $n$ is an integer, $P$ is the statement ``$n$ is even,'' and $Q$ is the statement ``$n$ is divisible by three.'' The letters $P$ and $Q$ stand for whole statements, not for numbers.
 
-The \emph{conjunction} $P\land Q$, read ``$P$ and $Q$,'' is true when both $P$ and $Q$ are true. The \emph{disjunction} $P\lor Q$, read ``$P$ or $Q$,'' is true when at least one of them is true, including when both are: for $n=6$, which is even and divisible by three, $P\lor Q$ is true. In everyday speech, ``tea or coffee'' often means one but not both; in mathematics, ``or'' allows both unless the author says otherwise. Finally, the \emph{negation} $\neg P$, read ``not $P$,'' is true exactly when $P$ is false.
+The \emph{conjunction} $P\land Q$, read ``$P$ and $Q$,'' is true when both $P$ and $Q$ are true. The \emph{disjunction} $P\lor Q$, read ``$P$ or $Q$,'' is true when at least one of them is true, including when both are: for $n=6$, which is even and divisible by three, $P\lor Q$ is true. In everyday speech, ``tea or coffee'' often means one but not both. In mathematics, ``or'' allows both unless the author says otherwise, so a mathematician offered tea or coffee may accept both without contradiction. Finally, the \emph{negation} $\neg P$, read ``not $P$,'' is true exactly when $P$ is false.
 
 The table works these out for four integers, one for each way in which $P$ and $Q$ can be true (T) or false (F).
 \begin{center}
@@ -20,7 +20,7 @@ The last two columns apply the same rules to the earlier columns: $\neg(P\lor Q)
 \[
 \neg(P\lor Q)\quad\Longleftrightarrow\quad (\neg P)\land(\neg Q).
 \]
-In words: an integer fails to be ``even or divisible by three'' exactly when it is not even \emph{and} not divisible by three. To show that $5$ lacks this property, it is not enough to show that $5$ is not even.
+In words: an integer fails to be ``even or divisible by three'' exactly when it is not even \emph{and} not divisible by three. To show that $5$ lacks this property, it is not enough to show that $5$ is not even; we must also check that it is not divisible by three.
 
 By contrast, an integer fails to be ``even and divisible by three'' as soon as one of the two requirements fails: $4$ fails because it is not divisible by three, and $3$ because it is not even. In symbols,
 \[
@@ -50,4 +50,4 @@ F & F & T\\
 The last two rows surprise many people. Think of the promise ``if it rains, I will bring an umbrella.'' On a dry day the promise is not broken, whether I bring an umbrella or not. Likewise, ``if $n$ is divisible by four, then $n$ is even'' is not broken by $n=6$ or by $n=7$: neither is divisible by four, so at both values the implication is true. Section~\ref{ch02:sec:contrapositive} looks at what this means when the hypothesis can never be true.
 
 \subsection*{Parentheses and grouping}
-Parentheses show which statements belong together, and moving them can change the meaning. With $P$ and $Q$ as at the start of this section, take $n=5$: the statement $\neg(P\land Q)$ is true, because $5$ is not both even and divisible by three, but $(\neg P)\land Q$ is false, because $5$ is not divisible by three. By convention, $\neg$ applies only to the statement immediately after it, so $\neg P\land Q$ means $(\neg P)\land Q$; we usually write such parentheses anyway.
+Parentheses show which statements belong together, and moving them can change the meaning. With $P$ and $Q$ as at the start of this section, take $n=5$: the statement $\neg(P\land Q)$ is true, because $5$ is not both even and divisible by three, but $(\neg P)\land Q$ is false, because $5$ is not divisible by three. By convention, $\neg$ applies only to the statement immediately after it, so $\neg P\land Q$ means $(\neg P)\land Q$. We usually write such parentheses anyway, since they cost nothing and prevent arguments.

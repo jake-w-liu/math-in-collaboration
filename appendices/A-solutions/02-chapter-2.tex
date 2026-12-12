@@ -26,7 +26,7 @@ The second statement is false. It asks for a single $y$, chosen before $x$, with
 The repaired claim is ``If a real number $x$ satisfies $x^2>4$, then $x<-2$ or $x>2$,'' or equivalently ``then $|x|>2$.'' Section~\ref{sec:magnitude} proves that $x^2>4$ holds exactly when $|x|>2$, that is, when $x<-2$ or $x>2$. One direction of this equivalence says that the repaired claim is true for every real $x$. The other says that every real number satisfying the new conclusion satisfies $x^2>4$, so the new conclusion describes exactly the real numbers with $x^2>4$.
 
 Other repairs can be true but lose information: ``if $x^2>4$, then $x\ne0$'' is true, but $x=1$ satisfies $x\ne0$ although $1^2>4$ fails.}
-\sol{2.5}{Let Ada and Ben be the two students, with tasks~$1$ and~$2$ available. Suppose both students accept task~$1$ and neither accepts task~$2$. Each student accepts at least one task, but task~$1$ is the only task either of them accepts, so they cannot be given two different acceptable tasks.
+\sol{2.5}{Let Ada and Ben be the two students, with tasks~$1$ and~$2$ available. Suppose both students accept task~$1$ and neither accepts task~$2$ (every list of tasks has one of those). Each student accepts at least one task, but task~$1$ is the only task either of them accepts, so they cannot be given two different acceptable tasks.
 
 Following the hint, consider the condition
 \begin{center}
@@ -42,6 +42,6 @@ The condition is stronger than ``each student accepts at least one task'': for a
 \frac1n\le\frac1N<\eps.
 \]
 
-The choices are made in this order: first $\eps$ is given, then we choose $N$, and then any integer $n\ge N$ may be tested. Since $\eps$ comes first, $N$ may depend on it, and it must: $N=101$ works for $\eps=1/100$ but not for $\eps=1/1000$, and no single $N$ works for every $\eps$, since testing $n=N$ would give $1/N<\eps$ for every positive $\eps$, which the Pause and decide question at the end of Section~\ref{ch02:sec:quantifiers} rules out.
+The choices are made in this order: first $\eps$ is given, then we choose $N$, and then any integer $n\ge N$ may be tested. Since $\eps$ comes first, $N$ may depend on it, and it must. For instance, $N=101$ works for $\eps=1/100$ but not for $\eps=1/1000$. No single $N$ works for every $\eps$, since testing $n=N$ would give $1/N<\eps$ for every positive $\eps$, which the Pause and decide question at the end of Section~\ref{ch02:sec:quantifiers} rules out.
 
 The integer $n$ comes after $N$: the phrase ``every integer $n\ge N$'' only makes sense once $N$ is fixed. If $N$ could be chosen after seeing $n$, we could take $N=n+1$; then $n\ge N$ would be false, so ``if $n\ge N$, then $1/n<\eps$'' would hold vacuously (Section~\ref{ch02:sec:contrapositive}), whatever condition followed. With the choices in that order the statement would promise nothing. With $N$ fixed before $n$, it makes a real promise: from $N$ onward, every number $1/n$ is less than $\eps$. Chapter~\ref{ch:limits} defines limits by statements of exactly this shape.}
