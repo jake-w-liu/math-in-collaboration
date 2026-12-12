@@ -33,12 +33,12 @@ The same idea works for every $n$: the total is a table of $n^2$ products, one r
 \end{itemize}
 For $(1,1,1,-1)$ the identity says $4+0+0+0=2^2$. It holds for every sequence: $(1,1,-1,-1)$ has $r=0$ and $C_0=4$, $C_1=0$, $C_2=-4$, $C_3=0$, which add up to $0=0^2$.
 
-The identity holds for any real numbers $a_0,\ldots,a_{n-1}$; the signs are used only afterward, to know that $C_0=n$ and that $r$ is an integer. Tracking which hypothesis is used where, as Habit~3 (Section~\ref{ch03:sec:images}) asks, shows which parts of an argument survive in a more general setting.
+The identity holds for any real numbers $a_0,\ldots,a_{n-1}$. The signs are used only afterward, to know that $C_0=n$ and that $r$ is an integer. Tracking which hypothesis is used where, as Habit~3 (Section~\ref{ch03:sec:images}) asks, shows which parts of an argument survive in a more general setting.
 
 Now suppose that $C_s=0$ for every shift $s$ with $1\le s\le n-1$. Then the left side is just $C_0=n$, so
 \begin{equation}
 n=r^2.\label{eq:squareorder}
 \end{equation}
-Since $r$ is a sum of signs, it is an integer, so $n$ must be a perfect square. By Proposition~\ref{ch14:prop:rows}(b), the first row of a circulant Hadamard matrix of order $n$ is such a sequence, so the order of every circulant Hadamard matrix is a perfect square: in the language of Section~\ref{ch02:sec:implication}, this is a \emph{necessary} condition, and it covers every length at once.
+Since $r$ is a sum of signs, it is an integer, so $n$ must be a perfect square. By Proposition~\ref{ch14:prop:rows}(b), the first row of a circulant Hadamard matrix of order $n$ is such a sequence, so the order of every circulant Hadamard matrix is a perfect square. In the language of Section~\ref{ch02:sec:implication}, this is a \emph{necessary} condition, and it covers every length at once. A few lines of algebra have just ruled out infinitely many lengths, a rate that no computer search will match.
 
 \pauseq{The computer search of Section~\ref{ch14:sec:experiment} covers the lengths $1\le n\le13$. Which of these lengths pass the square test? Has one of them already been ruled out by another argument?}{The perfect squares in this range are $1$, $4$, and $9$. Length $9$ is odd, so by the pause at the end of Section~\ref{ch14:sec:periodic} no periodic correlation there can be zero: passing the test only means that this test cannot rule the length out. Lengths $1$ and $4$ do have such sequences: $(1)$, vacuously, as there are no shifts $s$ with $1\le s\le 0$, and $(1,1,1,-1)$.}

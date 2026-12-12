@@ -17,7 +17,7 @@ C_s(a)=\sum_{j=0}^{n-1}a_j a_{(j+s)\bmod n}.
 \end{definition}
 \end{minipage}\par
 
-We write $C_s$ when the sequence is clear. Unlike $A_s$, this sum always has $n$ terms. At shift zero every entry meets itself, so $C_0=n$; this says nothing about the sequence, but we keep shift zero because the value is needed in Section~\ref{ch14:sec:square}.
+We write $C_s$ when the sequence is clear. Unlike $A_s$, this sum always has $n$ terms. At shift zero every entry meets itself, so $C_0=n$. This still says nothing about the sequence, but this time we keep shift zero, because the value is needed in Section~\ref{ch14:sec:square}.
 
 For $a=(1,1,1,-1)$ and $s=1$, the last position $3+1=4$ wraps around to $4\bmod4=0$:
 \[
@@ -41,7 +41,7 @@ Swapping the factors turns the last two terms into $a_0a_3+a_1a_4$, which is $A_
  C_s=\sum_{j=0}^{n-1-s}a_j a_{j+s}
      +\sum_{j=n-s}^{n-1}a_j a_{j+s-n}.
 \]
-The first sum is $A_s$. In the second, put $k=j+s-n$, so $j=k+n-s$; the first term $j=n-s$ has $k=0$, and the last term $j=n-1$ has $k=s-1$. Substituting,
+The first sum is $A_s$. In the second, put $k=j+s-n$, so $j=k+n-s$. The first term $j=n-s$ has $k=0$, and the last term $j=n-1$ has $k=s-1$. Substituting,
 \begin{align*}
  \sum_{j=n-s}^{n-1}a_j a_{j+s-n}
  &=\sum_{k=0}^{s-1}a_{k+n-s}a_k\\
