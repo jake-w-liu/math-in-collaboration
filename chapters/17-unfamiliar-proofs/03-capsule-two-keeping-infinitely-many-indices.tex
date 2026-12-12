@@ -1,7 +1,7 @@
 \section{Capsule two: keeping infinitely many indices}\label{ch17:sec:pigeonhole}
-A sequence $x_0,x_1,x_2,\ldots$ has one term for each index $n\in\NN$, so it has infinitely many indices even when its values repeat: $x_n=(-1)^n$ takes only the values $1$ and $-1$, yet the value $1$ occurs at the infinitely many indices $0,2,4,\ldots$. Counting points instead would break the assistant's plan for a constant sequence: no ball contains infinitely many different terms, yet a constant sequence converges at once. So the proof keeps track of sets of \emph{indices}: a ball contains infinitely many terms of a sequence if it contains $x_n$ for infinitely many indices $n$, whether or not these terms are different points.
+The assistant's second fact speaks of infinitely many indices, not infinitely many points, and the choice of word is deliberate. A sequence $x_0,x_1,x_2,\ldots$ has one term for each index $n\in\NN$, so it has infinitely many indices even when its values repeat. For instance, $x_n=(-1)^n$ takes only the values $1$ and $-1$, yet the value $1$ occurs at the infinitely many indices $0,2,4,\ldots$. Counting points instead would break the assistant's plan for the most cooperative sequence there is, a constant one: no ball contains infinitely many different terms, yet a constant sequence converges at once. So the proof keeps track of sets of \emph{indices}: a ball contains infinitely many terms of a sequence if it contains $x_n$ for infinitely many indices $n$, whether or not these terms are different points.
 
-Recall from Section~\ref{ch03:sec:sets} that a set is \emph{finite} if its members can be written down in a list that ends, and \emph{infinite} otherwise.
+The lemma we need is about infinite sets, so recall from Section~\ref{ch03:sec:sets} that a set is \emph{finite} if its members can be written down in a list that ends, and \emph{infinite} otherwise.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lemma}[Infinite pigeonhole principle]\label{ch17:lem:pigeonhole}
@@ -21,4 +21,4 @@ This is the pigeonhole principle of Proposition~\ref{ch07:prop:pigeonhole} for i
 
 For example, take $x_n=(-1)^n$ and the balls $B(1,1/2)$ and $B(-1,1/2)$ on the real line. The indices $n$ with $x_n\in B(1,1/2)$ form the set $A_1$ of even numbers, and those with $x_n\in B(-1,1/2)$ form the set $A_2$ of odd numbers. Their union is $\NN$, and the lemma with $S=\NN$ promises that at least one of them is infinite, without saying which. Here both are.
 
-In the proof of the theorem, $S$ will be the current infinite set of indices and $A_i$ the set of indices $n$ for which $x_n$ lies in the $i$th ball of a finite cover; the lemma then supplies one ball containing $x_n$ for infinitely many $n\in S$.
+In the proof of the theorem, $S$ will be the current infinite set of indices and $A_i$ the set of indices $n$ for which $x_n$ lies in the $i$th ball of a finite cover. The lemma then supplies one ball containing $x_n$ for infinitely many $n\in S$.

@@ -18,7 +18,7 @@ The assistant's list did not mention it, but the proof also needs one property o
 \]
 So any two points of a ball of radius $r$ are less than $2r$ apart. We call this the \emph{diameter bound} for balls. In the proof, it turns ``many terms lie in one small ball'' into ``these terms are close to one another.''
 
-A collection of sets \emph{covers} $X$ if every point of $X$ lies in at least one set of the collection.
+One ball is rarely the whole space, so we use several at once. A collection of sets \emph{covers} $X$ if every point of $X$ lies in at least one set of the collection.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Totally bounded]\label{ch17:def:totally-bounded}
@@ -29,7 +29,7 @@ A metric space $(X,d)$ is \emph{totally bounded} if, for every $r>0$, there are 
 \end{definition}
 \end{minipage}\par
 
-Read the quantifiers as a game (Section~\ref{ch02:sec:quantifiers}): a skeptic names a radius $r>0$; you answer with a finite list of centers in the space, which may depend on $r$; the skeptic picks any point $x$ of the space; and you win if $x$ is at distance less than $r$ from one of your centers. A smaller radius may need more centers. The definition does not ask for one finite list that works for every radius at once, and for $[0,1]$ none does.
+Read the quantifiers as a game (Section~\ref{ch02:sec:quantifiers}). A skeptic names a radius $r>0$. You answer with a finite list of centers in the space, which may depend on $r$. The skeptic then picks any point $x$ of the space, and you win if $x$ is at distance less than $r$ from one of your centers. A smaller radius may need more centers, which is why it pays to answer second. The definition does not ask for one finite list that works for every radius at once, and for $[0,1]$ none does.
 
 \subsection*{Two examples on the interval $[0,1]$}
 \emph{The interval $[0,1]$ is totally bounded.} Let $r>0$. By the Archimedean property (Section~\ref{ch02:sec:quantifiers}), there is an integer $N>1/r$; it is positive, and $1/N<r$. Use the $N+1$ centers $0,\tfrac1N,\tfrac2N,\ldots,1$, which are spaced $1/N$ apart. A point $x\in[0,1]$ that is a center lies in its own ball; otherwise $j/N<x<(j+1)/N$ for two consecutive centers, and
@@ -51,8 +51,8 @@ The converse is false. On any set $X$, let
 \[
  d(x,y)=\begin{cases}0&\text{if }x=y,\\1&\text{if }x\ne y.\end{cases}
 \]
-This is a metric, the \emph{discrete metric} on $X$. The first two requirements of Definition~\ref{def:metric} hold because $d$ is $0$ exactly when $x=y$, is otherwise $1$, and gives $d(x,y)$ and $d(y,x)$ by the same case. For the triangle inequality $d(x,z)\le d(x,y)+d(y,z)$: if $x=z$, the left side is $0$; if $x\ne z$, the left side is $1$, and the point $y$ cannot equal both $x$ and $z$, so at least one distance on the right is $1$.
+This is a metric, the \emph{discrete metric} on $X$. It records whether two points are different and nothing else, which makes it a poor ruler and an excellent source of counterexamples. The first two requirements of Definition~\ref{def:metric} hold because $d$ is $0$ exactly when $x=y$, is otherwise $1$, and gives $d(x,y)$ and $d(y,x)$ by the same case. For the triangle inequality $d(x,z)\le d(x,y)+d(y,z)$, there are two cases. If $x=z$, the left side is $0$. If $x\ne z$, the left side is $1$, and the point $y$ cannot equal both $x$ and $z$, so at least one distance on the right is $1$.
 
-On $\NN$ with the discrete metric, every distance is at most $1$, so the space is bounded. But a ball of radius $1/2$ contains only its center, $B(n,1/2)=\set n$, since every other number is at distance $1$ from $n$; so finitely many such balls cannot cover $\NN$: the space is not totally bounded. Boundedness asks for a single bound on all distances; total boundedness asks for a finite description of the space at every scale.
+On $\NN$ with the discrete metric, every distance is at most $1$, so the space is bounded. But a ball of radius $1/2$ contains only its center, $B(n,1/2)=\set n$, since every other number is at distance $1$ from $n$. Finitely many such balls contain only finitely many numbers, so they cannot cover $\NN$, and the space is not totally bounded. Boundedness asks for a single bound on all distances; total boundedness asks for a finite description of the space at every scale.
 
 \pauseq{Is the real line, with distance $|x-y|$, totally bounded?}{No. A totally bounded space is bounded, but the real line is not: for any proposed bound $M$, the points $0$ and $|M|+1$ are at distance $|M|+1>M$.}
