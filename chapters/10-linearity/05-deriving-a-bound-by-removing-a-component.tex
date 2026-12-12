@@ -3,9 +3,9 @@ How large can a dot product be, compared with the lengths of the two vectors? Wh
 \[
 |u\cdot v|\le\norm{u}_2\norm{v}_2.
 \]
-Test it on $u=(3,1)$ and $v=(1,1)$: here $u\cdot v=4$, $\norm{u}_2=\sqrt{10}$ and $\norm{v}_2=\sqrt2$. To compare $4$ with $\sqrt{10}\sqrt2$ without decimals, compare squares: $4^2=16\le20=(\sqrt{10}\sqrt2)^2$, so the guess holds here. This is legitimate because for nonnegative $p$ and $q$, $p\le q$ exactly when $p^2\le q^2$: by the squaring rules of Section~\ref{sec:magnitude}, $0\le p\le q$ gives $p^2\le q^2$, while $p>q\ge0$ gives $p^2>q^2$, so $p^2\le q^2$ rules out $p>q$.
+Test it on $u=(3,1)$ and $v=(1,1)$: here $u\cdot v=4$, $\norm{u}_2=\sqrt{10}$ and $\norm{v}_2=\sqrt2$. To compare $4$ with $\sqrt{10}\sqrt2$ without decimals, compare squares: $4^2=16\le20=(\sqrt{10}\sqrt2)^2$, so the guess holds here. Comparing squares is legitimate because, for nonnegative $p$ and $q$, $p\le q$ exactly when $p^2\le q^2$. Indeed, by the squaring rules of Section~\ref{sec:magnitude}, $0\le p\le q$ gives $p^2\le q^2$, while $p>q\ge0$ gives $p^2>q^2$, so $p^2\le q^2$ rules out $p>q$.
 
-How could we find a reason that works for all vectors? Start from the fact that $u-tv$ has a nonnegative squared length for every real number $t$:
+One successful test proves nothing, of course. How could we find a reason that works for all vectors? Start from the fact that $u-tv$ has a nonnegative squared length for every real number $t$:
 \[
 (u-tv)\cdot(u-tv)\ge0.
 \]
@@ -17,7 +17,7 @@ By linearity in the first argument, this says $u\cdot v-t(v\cdot v)=0$. When $v\
 \[
 t=\frac{u\cdot v}{v\cdot v}.
 \]
-With this $t$, the vector $tv$ is called the \emph{component} of $u$ along $v$, and $u-tv$ is the \emph{residual}: what remains of $u$ after its component along $v$ is removed. In our example $t=4/2=2$, so the component is $2v=(2,2)$ and the residual is $(1,-1)$, which has dot product $1-1=0$ with $v$, as planned; in the picture it meets the dashed line through $v$ at a right angle.
+With this $t$, the vector $tv$ is called the \emph{component} of $u$ along $v$, and $u-tv$ is the \emph{residual}: what remains of $u$ after its component along $v$ is removed. In our example $t=4/2=2$, so the component is $2v=(2,2)$ and the residual is $(1,-1)$, which has dot product $1-1=0$ with $v$, as planned. In the picture it meets the dashed line through $v$ at a right angle.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=Stealth]
@@ -32,7 +32,7 @@ With this $t$, the vector $tv$ is called the \emph{component} of $u$ along $v$, 
 \end{tikzpicture}
 \end{center}
 
-Since a dot product can be negative, the theorem bounds $|u\cdot v|$; by Section~\ref{sec:magnitude}, this says that $u\cdot v$ lies between $-\norm{u}_2\norm{v}_2$ and $\norm{u}_2\norm{v}_2$.
+We can now state the guess as a theorem. Since a dot product can be negative, the theorem bounds $|u\cdot v|$. By Section~\ref{sec:magnitude}, this says that $u\cdot v$ lies between $-\norm{u}_2\norm{v}_2$ and $\norm{u}_2\norm{v}_2$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}[Cauchy--Schwarz inequality]\label{thm:cs}
@@ -78,7 +78,7 @@ The left side is the gap between the two sides of the squared inequality, and si
 Section~\ref{ch09:sec:taste} recommended asking what happens when an inequality holds with equality. Here the answer also shows that the bound cannot be improved: when $u=v\ne0$, both sides equal $\norm{v}_2^2$, so no constant factor smaller than $1$, such as $0.9$, can be placed in front of the right-hand side.
 
 \subsection*{From the dot-product bound to a distance bound}
-In the plane, walking from one point to another by way of a third is never shorter than walking directly. Chapter~\ref{ch:limits} needs this fact in $\RR^n$, and Cauchy--Schwarz gives it quickly. For any $u,v\in\RR^n$, expand using linearity in each argument and symmetry:
+In the plane, walking from one point to another by way of a third is never shorter than walking directly, which is why footpaths get worn across the corners of lawns. Chapter~\ref{ch:limits} needs this fact in $\RR^n$, and Cauchy--Schwarz gives it quickly. For any $u,v\in\RR^n$, expand using linearity in each argument and symmetry:
 \begin{align*}
  \norm{u+v}_2^2
  &=(u+v)\cdot(u+v)\\
