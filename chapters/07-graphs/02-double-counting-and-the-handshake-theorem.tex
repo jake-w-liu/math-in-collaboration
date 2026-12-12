@@ -20,7 +20,7 @@ Count the entries equal to $1$ in two ways. The row of a vertex has a $1$ for ea
 
 Counting one collection of objects in two ways and setting the two answers equal is called \emph{double counting}. Its essential step is to describe the collection precisely, so that we can check that each grouping counts every member exactly once.
 
-To state the general result, we extend the sum notation of Section~\ref{ch01:sec:notation}: $\sum_{v\in V}\deg(v)$ means that we add $\deg(v)$ once for each vertex $v$ in $V$; for the example graph it is $\deg(a)+\deg(b)+\deg(c)+\deg(d)=8$. The order of the terms does not matter, because the rules $a+b=b+a$ and $(a+b)+c=a+(b+c)$ of Section~\ref{ch01:sec:letters} let us reorder and regroup the terms of any finite sum. In the same way, $\sum_{e\in E}2$ adds $2$ once for each edge, so it equals $2|E|$.
+To state the general result, we extend the sum notation of Section~\ref{ch01:sec:notation}: $\sum_{v\in V}\deg(v)$ means that we add $\deg(v)$ once for each vertex $v$ in $V$. For the example graph it is $\deg(a)+\deg(b)+\deg(c)+\deg(d)=8$. The order of the terms does not matter, because the rules $a+b=b+a$ and $(a+b)+c=a+(b+c)$ of Section~\ref{ch01:sec:letters} let us reorder and regroup the terms of any finite sum. In the same way, $\sum_{e\in E}2$ adds $2$ once for each edge, so it equals $2|E|$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}[Handshake theorem]\label{thm:handshake}
@@ -64,4 +64,4 @@ S_{\mathrm{odd}}=(2\ell_1+1)+\cdots+(2\ell_k+1)=2(\ell_1+\cdots+\ell_k)+k,
 because each of the $k$ terms contributes one $1$. Hence $k=S_{\mathrm{odd}}-2(\ell_1+\cdots+\ell_k)$ is the difference of two even numbers, so $k$ is even. (If $k=0$, the conclusion holds at once, since $0$ is even.)
 \end{proof}
 
-For instance, the proposition shows that seven people at a party cannot each shake hands with exactly three of the others: all seven vertices would have the odd degree $3$, and $7$ is odd. (The handshake theorem shows this directly: the degree sum $7\cdot3=21$ would be odd, but it equals $2|E|$.)
+For instance, the proposition shows that seven people at a party cannot each shake hands with exactly three of the others, however sociable they are: all seven vertices would have the odd degree $3$, and $7$ is odd. (The handshake theorem shows this directly: the degree sum $7\cdot3=21$ would be odd, but it equals $2|E|$.)

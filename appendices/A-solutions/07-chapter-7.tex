@@ -33,7 +33,7 @@ This says nothing about how far the other degrees may be from the average. For e
 \[
 \frac{2(n-1)}{n}=2-\frac2n,
 \]
-which is less than $2$. Every leaf has degree $1$, below the average, since $2-2/n\ge2-2/3=4/3>1$ for $n\ge3$. The center, however, has degree $n-1$, which grows without bound as $n$ grows, while the average stays below $2$.}
+which is less than $2$. Every leaf has degree $1$, below the average, since $2-2/n\ge2-2/3=4/3>1$ for $n\ge3$. The center, however, has degree $n-1$, which grows without bound as $n$ grows, while the average stays below $2$. So the average describes no vertex of the star: every leaf lies below it, and the center lies above it.}
 \sol{7.6}{No. Take the tournament on the vertices $a,b,c$ with $a\to b$, $a\to c$, and $b\to c$; each of the three pairs is joined by exactly one directed edge. The vertex $a$ is a king, because it reaches both other vertices in one step.
 
 Its first out-neighborhood is $N_1^+(a)=\{b,c\}$. The only two-step route from $a$ is $a\to b\to c$, since $c$ has no out-neighbors, and it ends at $c$, which is already a first out-neighbor of $a$. So $N_2^+(a)=\varnothing$, and $|N_2^+(a)|=0<2=|N_1^+(a)|$: the king $a$ fails the inequality.
