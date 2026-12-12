@@ -33,14 +33,14 @@ So the equation has exactly one real solution, namely $2$. Rearranging also prov
 \]
 A product of two real numbers is zero only when a factor is zero (the fact used for $x^2=1$ in Section~\ref{ch04:sec:unique}), so $x=\sqrt2$ or $x=-\sqrt2$.
 
-So the real solutions of $x^2=2$ are exactly $\sqrt2$ and $-\sqrt2$. The assistant's answer is correct only under the extra assumption $x\ge0$.}
+So the real solutions of $x^2=2$ are exactly $\sqrt2$ and $-\sqrt2$. The assistant's answer is correct only under the extra assumption $x\ge0$, which the question never made.}
 \sol{4.6}{\emph{First proof: using Theorem~\ref{thm:sqrt2}.} We have $\sqrt8=2\sqrt2$, because $2\sqrt2$ is nonnegative and $(2\sqrt2)^2=4\cdot2=8$, and $\sqrt8$ is the only nonnegative number whose square is $8$ (Section~\ref{ch01:sec:notation}). Now suppose, for contradiction, that $\sqrt8=a/b$ with integers $a$ and $b$ and $b\ne0$. Then
 \[
  \sqrt2=\frac{\sqrt8}{2}=\frac{a}{2b},
 \]
 and $2b$ is a nonzero integer, so $\sqrt2$ would be rational, contradicting Theorem~\ref{thm:sqrt2}. So $\sqrt8$ is irrational.
 
-\emph{Second proof: adapting the argument.} Suppose, for contradiction, that $\sqrt8$ is rational. Exactly as in the proof of Theorem~\ref{thm:sqrt2}, write $\sqrt8=a/b$ with integers $a$ and $b$, where $b$ is the smallest positive denominator for which such a fraction exists. Squaring and multiplying by $b^2$ gives $a^2=8b^2=2(4b^2)$, so $a^2$ is even, and Lemma~\ref{thm:parity-square} shows that $a$ is even, say $a=2c$. Then $4c^2=8b^2$, so $c^2=2b^2$, which is even; by the same lemma $c$ is even, say $c=2e$. Then $4e^2=2b^2$, so $b^2=2e^2$, which is even; so $b$ is even, say $b=2d$, and since $b>0$, we have $0<d<b$. Now
+\emph{Second proof: adapting the argument.} Suppose, for contradiction, that $\sqrt8$ is rational. Exactly as in the proof of Theorem~\ref{thm:sqrt2}, write $\sqrt8=a/b$ with integers $a$ and $b$, where $b$ is the smallest positive denominator for which such a fraction exists. Squaring and multiplying by $b^2$ gives $a^2=8b^2=2(4b^2)$, so $a^2$ is even, and Lemma~\ref{thm:parity-square} shows that $a$ is even, say $a=2c$. Then $4c^2=8b^2$, so $c^2=2b^2$, which is even. By the same lemma, $c$ is even, say $c=2e$. Then $4e^2=2b^2$, so $b^2=2e^2$, which is even. A third use of the lemma shows that $b$ is even, say $b=2d$, and since $b>0$, we have $0<d<b$. Now
 \[
  \sqrt8=\frac{a}{b}=\frac{2c}{2d}=\frac{c}{d}
 \]

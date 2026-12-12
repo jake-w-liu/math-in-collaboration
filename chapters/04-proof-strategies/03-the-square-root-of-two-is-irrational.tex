@@ -1,5 +1,5 @@
 \section{The square root of two is irrational}\label{ch04:sec:sqrt2}
-Recall from Section~\ref{ch01:sec:notation} that a \emph{rational number} can be written as a fraction $a/b$ of integers with $b\ne0$; a real number that is not rational is called \emph{irrational}. The symbol $\sqrt2$ denotes the nonnegative real number whose square is $2$.
+The last two sections were preparation, and this theorem is what they were preparing for. Recall from Section~\ref{ch01:sec:notation} that a \emph{rational number} can be written as a fraction $a/b$ of integers with $b\ne0$. A real number that is not rational is called \emph{irrational}. The symbol $\sqrt2$ denotes the nonnegative real number whose square is $2$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}\label{thm:sqrt2}
@@ -28,6 +28,6 @@ So $\sqrt2=c/d$ with $c$ an integer and $d$ a positive integer smaller than $b$,
 
 Parity alone gives no contradiction: fractions with even numerator and denominator, such as $6/8$, certainly exist. The contradiction comes from parity together with the choice of $b$.
 
-No computation could replace this proof. Computers have produced billions of digits of $\sqrt2\approx1.41421356$, but any finite list of digits is a fraction, such as $141421356/100000000$. Only a proof can show that \emph{no} fraction of integers, however large, equals $\sqrt2$.
+No computation could replace this proof. Computers have produced billions of digits of $\sqrt2\approx1.41421356$, but any finite list of digits is a fraction, such as $141421356/100000000$. However long the list grows, it remains exactly the kind of number the theorem rules out. Only a proof can show that \emph{no} fraction of integers, however large, equals $\sqrt2$.
 
 \pauseq{Where did the proof use the fact that the denominator $b$ is positive?}{In two places. First, the well-ordering property applies only to sets of \emph{positive} integers, and negative denominators have no smallest one: from $\sqrt2=a/b$ with $b>0$ we also get $\sqrt2=(-a)/(-b)=(-2a)/(-2b)=\cdots$, with denominators $-b,-2b,\ldots$ decreasing without end. Second, we needed $d=b/2$ to be smaller than $b$, which fails for negative $b$: if $b=-4$, then $b/2=-2>b$.}
