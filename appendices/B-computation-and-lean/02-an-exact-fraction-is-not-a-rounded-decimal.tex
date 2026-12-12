@@ -6,7 +6,7 @@ print(0.1 + 0.2)
 print(0.1 + 0.2 == 0.3)
 \end{lstlisting}
 \end{minipage}\par
-display \code{0.30000000000000004} and \code{False}. So in an experiment that tests an equation or an inequality, a tiny rounding error can make a true statement look false, or a false one look true.
+display \code{0.30000000000000004} and \code{False}. Python is not being careless: it adds the two numbers it stored, which are not quite the numbers we typed. So in an experiment that tests an equation or an inequality, a tiny rounding error can make a true statement look false, or a false one look true.
 
 When the numbers involved are rational, the standard library offers exact arithmetic instead~\cite{pyfractions}. A \code{Fraction} stores an integer numerator and a positive integer denominator, reduced to lowest terms, and it computes by the usual rules for fractions, with no rounding at any stage. For example, \code{Fraction(1, 3)} is the fraction $1/3$, and \code{Fraction(0)}, with the denominator $1$ left out, is $0/1$, that is, zero. Python's integers are exact as well, however large they become.
 \par\noindent\begin{minipage}{\linewidth}
