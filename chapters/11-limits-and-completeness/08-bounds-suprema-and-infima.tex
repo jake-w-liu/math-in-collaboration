@@ -120,7 +120,7 @@ The rational numbers do not have the property. The set $\{q\in\QQ:q^2<2\}$ is no
 \subsection*{Monotone sequences}
 A sequence $x_0,x_1,x_2,\ldots$ of real numbers is \emph{nondecreasing} if $x_n\le x_{n+1}$ for every $n$, and \emph{nonincreasing} if $x_n\ge x_{n+1}$ for every $n$. It is \emph{strictly increasing} if $x_n<x_{n+1}$ for every $n$, and \emph{strictly decreasing} if $x_n>x_{n+1}$ for every $n$. A sequence that is either nondecreasing or nonincreasing is called \emph{monotone}. It is \emph{bounded above} if its set of terms is bounded above, and \emph{bounded below} if that set is bounded below; it is \emph{bounded} if it is both.
 
-For example, $1-2^{-n}$ is strictly increasing, $1/(n+1)$ is strictly decreasing, and $(-1)^n$ is neither. A monotone sequence cannot return to an earlier value, so its terms have only one direction to travel. The next theorem says that a bound in that direction is enough to guarantee a limit.
+For example, $1-2^{-n}$ is strictly increasing, $1/(n+1)$ is strictly decreasing, and $(-1)^n$ is neither. A monotone sequence never turns back: it may repeat a value, but once its terms have moved past a value they cannot return to it. So the terms have only one direction to travel. The next theorem says that a bound in that direction is enough to guarantee a limit.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}[Monotone convergence]\label{ch11:thm:monotone}
