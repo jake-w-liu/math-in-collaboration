@@ -9,7 +9,7 @@ A sequence $x_0,x_1,x_2,\ldots$ in a metric space $(X,d)$ is a \emph{Cauchy sequ
 \end{definition}
 \end{minipage}\par
 
-For convergence, the late terms had to be close to one fixed point $x_*$; here they have to be close to one another, and no limit appears. In the game, the skeptic, after seeing $N$, may now pick \emph{any two} indices $m,n\ge N$.
+For convergence, the late terms had to be close to one fixed point $x_*$. Here they have to be close to one another, and no limit appears. In the game, the skeptic, after seeing $N$, may now pick \emph{any two} indices $m,n\ge N$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch11:prop:convergent-cauchy}
@@ -39,8 +39,8 @@ Each step adds one more term, so $s_{n+1}-s_n=1/(n+1)$, and Section~\ref{ch11:se
 \[
 s_{2n}-s_n=\sum_{j=n+1}^{2n}\frac1j\ge n\cdot\frac1{2n}=\frac12.
 \]
-However late we start, doubling the index adds at least $1/2$. To turn this into a proof, negate the definition of a Cauchy sequence, as we did for convergence:
+However late we start, doubling the index adds at least $1/2$. A walker whose steps keep shrinking can still, with enough patience, leave town. To turn this into a proof, negate the definition of a Cauchy sequence, as we did for convergence:
 \[
 \exists\eps>0\ \forall N\in\NN\ \exists m,n\ge N:\quad d(x_m,x_n)\ge\eps.
 \]
-Take $\eps=1/2$, and let $N$ be any proposed threshold. Choose $n=\max\{N,1\}$; we need $n\ge1$ because the estimate $s_{2n}-s_n\ge\tfrac12$ holds only from $n=1$ on (for $n=0$ the difference is $0$). Then choose $m=2n$. Both indices are at least $N$, and $|s_m-s_n|=s_{2n}-s_n\ge1/2$. So no threshold works for the tolerance $1/2$, and the sequence is not Cauchy. By the contrapositive (Section~\ref{ch02:sec:contrapositive}) of Proposition~\ref{ch11:prop:convergent-cauchy}, the harmonic sums therefore do not converge.
+Take $\eps=1/2$, and let $N$ be any proposed threshold. Choose $n=\max\{N,1\}$. We need $n\ge1$ because the estimate $s_{2n}-s_n\ge\tfrac12$ holds only from $n=1$ on (for $n=0$ the difference is $0$). Then choose $m=2n$. Both indices are at least $N$, and $|s_m-s_n|=s_{2n}-s_n\ge1/2$. So no threshold works for the tolerance $1/2$, and the sequence is not Cauchy. By the contrapositive (Section~\ref{ch02:sec:contrapositive}) of Proposition~\ref{ch11:prop:convergent-cauchy}, the harmonic sums therefore do not converge.

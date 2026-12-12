@@ -20,7 +20,7 @@ From now on let $0<q<1$. We need sums that start at a later power. For integers 
 The final inequality holds because $q^{m-n}>0$, so $1-q^{m-n}<1$, and $q^n/(1-q)>0$. The bound does not depend on $m$: however many terms we add, a sum of consecutive powers starting at $q^n$ never exceeds $q^n/(1-q)$. We call this the \emph{geometric tail bound}.
 
 \subsection*{Powers of a number between zero and one tend to zero}
-The bound $q^n/(1-q)$ is useful only if $q^n\to0$. Section~\ref{ch11:sec:convergence} handled $q=1/2$ by proving $2^n\ge n+1$; for general $0<q<1$, we imitate that proof with $1/q$ in place of $2$. Put $c=1/q-1$. Since $1/q>1$, we have $c>0$, and $1/q=1+c$. We prove by induction that
+The bound $q^n/(1-q)$ is useful only if $q^n\to0$. Section~\ref{ch11:sec:convergence} handled $q=1/2$ by proving $2^n\ge n+1$. For general $0<q<1$, we imitate that proof with $1/q$ in place of $2$. Put $c=1/q-1$. Since $1/q>1$, we have $c>0$, and $1/q=1+c$. We prove by induction that
 \[
 (1+c)^n\ge1+nc\qquad\text{for every }n\in\NN.
 \]
@@ -36,6 +36,7 @@ because $nc^2\ge0$. This is the inequality for $n+1$. Since $q^n=1/(1+c)^n$, tak
 Now let $\eps>0$ be given, and use the Archimedean property to choose a positive integer $N>1/(c\eps)$. If $n\ge N$, then $1+nc>nc\ge Nc>1/\eps$, where the last step multiplies $N>1/(c\eps)$ by $c>0$. Taking reciprocals once more gives $q^n\le1/(1+nc)<\eps$. This proves $q^n\to0$. The closer $q$ is to $1$, the smaller $c$ is, and the larger the threshold that this recipe gives.
 
 \subsection*{Geometrically shrinking steps give a Cauchy sequence}
+We can now combine the two ingredients: a tail bound that does not depend on where the sum stops, and powers that tend to zero.
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch11:prop:geometric-cauchy}
 Let $x_0,x_1,x_2,\ldots$ be a sequence in a metric space $(X,d)$, and suppose there are numbers $D\ge0$ and $0<q<1$ such that
@@ -46,7 +47,7 @@ Then $d(x_m,x_n)\le Dq^n/(1-q)$ whenever $m>n$, and the sequence is a Cauchy seq
 \end{proposition}
 \end{minipage}\par
 
-For example, the sequence $x_n=1-2^{-n}$ of Section~\ref{ch11:sec:convergence} has steps $x_{j+1}-x_j=2^{-j}-2^{-(j+1)}=\tfrac12\bigl(\tfrac12\bigr)^j$; these are positive, so they equal the distances $d(x_{j+1},x_j)$, and the hypothesis holds with $D=q=1/2$. The proposition promises $|x_m-x_n|\le\tfrac12\bigl(\tfrac12\bigr)^n\big/\tfrac12=2^{-n}$ for all $m>n$; directly, $|x_m-x_n|=2^{-n}-2^{-m}$, which is indeed less than $2^{-n}$.
+For example, the sequence $x_n=1-2^{-n}$ of Section~\ref{ch11:sec:convergence} has steps $x_{j+1}-x_j=2^{-j}-2^{-(j+1)}=\tfrac12\bigl(\tfrac12\bigr)^j$. These are positive, so they equal the distances $d(x_{j+1},x_j)$, and the hypothesis holds with $D=q=1/2$. The proposition promises $|x_m-x_n|\le\tfrac12\bigl(\tfrac12\bigr)^n\big/\tfrac12=2^{-n}$ for all $m>n$. Directly, $|x_m-x_n|=2^{-n}-2^{-m}$, which is indeed less than $2^{-n}$.
 
 \begin{proof}
 \emph{Step 1: from single steps to many steps.} Fix $n$. We show by induction on $m$ that the distance from $x_n$ to $x_m$ is at most the total length of the single steps between them: for every $m>n$,
@@ -68,4 +69,4 @@ The last step multiplies the geometric tail bound by $D$, which keeps the inequa
 \emph{Step 3: the Cauchy condition.} Let $\eps>0$. If $D=0$, Step~2 gives $d(x_m,x_n)\le0$, hence $d(x_m,x_n)=0$, for all $m>n$; so all the terms are equal, and the threshold $N=0$ works. Now let $D>0$. Since $q^n\to0$ and $\eps(1-q)/D>0$, there is a threshold $N$ such that $q^n<\eps(1-q)/D$, that is, $Dq^n/(1-q)<\eps$, for every $n\ge N$. Take any two indices $m,n\ge N$. If $m=n$, their distance is $0<\eps$. Otherwise, by symmetry of $d$, we may name them so that $m>n$, and Step~2 gives $d(x_m,x_n)\le Dq^n/(1-q)<\eps$. So the sequence is Cauchy.
 \end{proof}
 
-The bound $Dq^n/(1-q)$ in Step~2 involves $n$ but not $m$, so a single choice of $n$ controls the whole tail from $x_n$ onward. If the space is complete, as the real line and every closed interval are, the sequence also has a limit in the space. This combination of a geometric bound on the steps with completeness is the heart of the contraction theorem in Chapter~\ref{ch:contraction}. Before turning to that theorem, we use completeness once more to describe the edge of a set of real numbers.
+The bound $Dq^n/(1-q)$ in Step~2 involves $n$ but not $m$, so a single choice of $n$ controls the whole tail from $x_n$ onward. If the space is complete, as the real line and every closed interval are, the sequence also has a limit in the space. This combination of a geometric bound on the steps with completeness is the heart of the contraction theorem in Chapter~\ref{ch:contraction}. Before turning to that theorem, we use completeness once more, to describe the edge of a set of real numbers, and then look at the maps that respect limits.

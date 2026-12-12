@@ -7,11 +7,11 @@
  &\le2(0.02)+0.03=0.07.
 \end{align*}
 The bound $0.07$ is attained: $a=b=0$, $x=0.02$ and $y=-0.03$ satisfy both hypotheses and give $(2x-y)-(2a-b)=0.04+0.03=0.07$. Because the second error is subtracted, the worst case comes from errors of opposite signs. Since $0.07$ is attained, no smaller bound holds in every case.}
-\sol{11.2}{Let $\eps>0$. By the Archimedean property, choose an integer $N>3/\eps$; it is positive because $3/\eps>0$. Let $n\ge N$. Then $n+1>N>0$, so $1/(n+1)<1/N$, and multiplying by $3$ gives $3/(n+1)<3/N$. Multiplying $N>3/\eps$ by the positive number $\eps/N$ gives $\eps>3/N$. Together,
+\sol{11.2}{Let $\eps>0$. By the Archimedean property, choose an integer $N>3/\eps$, which is positive because $3/\eps>0$. Let $n\ge N$. Then $n+1>N>0$, so $1/(n+1)<1/N$, and multiplying by $3$ gives $3/(n+1)<3/N$. Multiplying $N>3/\eps$ by the positive number $\eps/N$ gives $\eps>3/N$. Together,
 \[
  |a_n-0|=\frac3{n+1}<\frac3N<\eps\qquad\text{for every }n\ge N.
 \]
-So the threshold is any integer $N>3/\eps$, and $a_n\to0$. For example, $\eps=0.01$ calls for $N>300$, so $N=301$ works; indeed $a_{301}=3/302\approx0.00993$.}
+So the threshold is any integer $N>3/\eps$, and $a_n\to0$. For example, $\eps=0.01$ calls for $N>300$, so $N=301$ works. Indeed, $a_{301}=3/302\approx0.00993$, which clears the bar with very little to spare.}
 \sol{11.3}{Recall that $d_\infty(x,y)$ is the largest of the $n$ numbers $|x_1-y_1|,\ldots,|x_n-y_n|$.
 
 \emph{Nonnegativity.} Each of these numbers is an absolute value and so is at least $0$; their largest is one of them, so $d_\infty(x,y)\ge0$.

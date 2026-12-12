@@ -1,5 +1,5 @@
 \section{The edge of a set: bounds, suprema, and infima}\label{ch11:sec:bounds}
-Section~\ref{ch11:sec:complete} showed that the interval $(0,1)$ is missing the point $0$: the terms $\tfrac12,\tfrac14,\tfrac18,\ldots$ crowd together in the interval but have no limit there. The missing point is an edge of the set. This section describes such edges with inequalities rather than sequences, and proves that every nonempty set of real numbers that is bounded above has a least upper bound.
+Section~\ref{ch11:sec:complete} showed that the interval $(0,1)$ is missing the point $0$: the terms $\tfrac12,\tfrac14,\tfrac18,\ldots$ crowd together in the interval but have no limit there. The missing point is an edge of the set. This section describes such edges with inequalities rather than sequences, and proves that every nonempty set of real numbers that is bounded above has a least upper bound. It is a long section with a simple route: bounds first, then the least upper bound, then two things it is good for.
 
 \subsection*{Upper and lower bounds}
 Let $A$ be a set of real numbers. An \emph{upper bound} for $A$ is a number that lies above every member of $A$, and a \emph{lower bound} lies below every member. A set with an upper bound is \emph{bounded above}, and a set with a lower bound is \emph{bounded below}.
@@ -10,7 +10,7 @@ Let $A\subseteq\RR$. A real number $b$ is an \emph{upper bound} for $A$ if $a\le
 \end{definition}
 \end{minipage}\par
 
-For $A=[0,1]$, the upper bounds are exactly the numbers $b\ge1$, and the lower bounds are exactly the numbers $c\le0$. For $A=(0,1)$, the upper and lower bounds are the same, but neither $1$ nor $0$ belongs to $A$. For $A=\{1/n:n\ge1\}$, every upper bound satisfies $b\ge1$ and every lower bound satisfies $c\le0$; the number $1$ belongs to $A$, while $0$ does not.
+For $A=[0,1]$, the upper bounds are exactly the numbers $b\ge1$, and the lower bounds are exactly the numbers $c\le0$. For $A=(0,1)$, the upper and lower bounds are the same, but neither $1$ nor $0$ belongs to $A$. For $A=\{1/n:n\ge1\}$, every upper bound satisfies $b\ge1$ and every lower bound satisfies $c\le0$. The number $1$ belongs to $A$, while $0$ does not.
 
 \subsection*{Suprema and infima}
 Two bounds deserve special names. A \emph{maximum} is an upper bound that belongs to the set, and a \emph{minimum} is a lower bound that belongs to the set.
@@ -21,9 +21,9 @@ Let $A\subseteq\RR$. A \emph{maximum} of $A$ is a member $M\in A$ that is an upp
 \end{definition}
 \end{minipage}\par
 
-Thus $[0,1]$ has maximum $1$ and minimum $0$. The interval $(0,1)$ has neither: for every $x\in(0,1)$, the numbers $x/2$ and $(x+1)/2$ lie in $(0,1)$, one below $x$ and one above it. The set $\{1/n:n\ge1\}$ has maximum $1$ but no minimum, because no member is smallest. Chapter~\ref{ch:structure} introduced a maximum for a partial order; for the usual order on $\RR$, this is the same notion.
+Thus $[0,1]$ has maximum $1$ and minimum $0$. The interval $(0,1)$ has neither: for every $x\in(0,1)$, the numbers $x/2$ and $(x+1)/2$ lie in $(0,1)$, one below $x$ and one above it. The set $\{1/n:n\ge1\}$ has maximum $1$ but no minimum, because no member is smallest. Chapter~\ref{ch:structure} introduced a maximum for a partial order, and for the usual order on $\RR$ this is the same notion.
 
-The empty set is bounded: every real number is vacuously both an upper bound and a lower bound. It has no maximum and no minimum, and the definitions below give it no supremum or infimum either. This is why the existence theorem below assumes a nonempty set.
+The empty set is bounded, for the cheapest of reasons: every real number is vacuously both an upper bound and a lower bound. It has no maximum and no minimum, and the definitions below give it no supremum or infimum either. This is why the existence theorem below assumes a nonempty set.
 
 The maximum, when it exists, is the most obvious upper bound: it belongs to the set. Many sets, such as $(0,1)$, have no maximum but still have a smallest upper bound. That smallest upper bound is the supremum.
 
@@ -35,9 +35,11 @@ Let $A\subseteq\RR$. A \emph{supremum} of $A$ is an upper bound $s$ for $A$ such
 
 In words, the supremum is the least upper bound, and the infimum is the greatest lower bound. We write $\sup A$ and $\inf A$ when they exist. The words are worth keeping alongside the symbols: ``least upper bound'' says exactly what the symbol means.
 
-For $[0,1]$, $\sup A=1$ and $\inf A=0$, and both belong to $A$. For $(0,1)$, $\sup A=1$ and $\inf A=0$, but neither belongs to $A$; this is why the set has no maximum or minimum. For $A=\{1/n:n\ge1\}$, $\sup A=1$ and $\inf A=0$; the supremum is the maximum, while the infimum is not a member. The empty set has no supremum and no infimum: every real number is an upper bound, so there is no least one, and every real number is a lower bound, so there is no greatest one.
+For $[0,1]$, $\sup A=1$ and $\inf A=0$, and both belong to $A$. For $(0,1)$, $\sup A=1$ and $\inf A=0$, but neither belongs to $A$, which is why the set has no maximum or minimum. For $A=\{1/n:n\ge1\}$, $\sup A=1$ and $\inf A=0$. Here the supremum is the maximum, while the infimum is not a member. The empty set has no supremum and no infimum: every real number is an upper bound, so there is no least one, and every real number is a lower bound, so there is no greatest one.
 
 Here is a proof in the definition's language that $\sup [0,1]=1$. Every $a\in[0,1]$ satisfies $a\le1$, so $1$ is an upper bound. If $b$ is any upper bound, then $1\le b$, because $1\in[0,1]$. Hence $1$ is the least upper bound. The same argument with the inequalities reversed gives $\inf [0,1]=0$.
+
+The notation suggests that a set has only one supremum. That needs a proof, and it is a short one.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch11:prop:sup-unique}
@@ -48,6 +50,8 @@ A set $A\subseteq\RR$ has at most one supremum and at most one infimum.
 \begin{proof}
 Suppose that $s$ and $s'$ are both suprema of $A$. Since $s$ is an upper bound and $s'$ is the least upper bound, $s'\le s$. Since $s'$ is an upper bound and $s$ is the least upper bound, $s\le s'$. Hence $s=s'$. The argument for infima is the same with the inequalities reversed. Thus the notation $\sup A$ and $\inf A$ is unambiguous when the supremum or infimum exists.
 \end{proof}
+
+The two pairs of notions are related in the way one would hope.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch11:prop:max-sup}
@@ -71,7 +75,7 @@ Every nonempty set $A\subseteq\RR$ that is bounded above has a supremum.
 \end{minipage}\par
 
 \begin{proof}
-If $A$ has a maximum, Proposition~\ref{ch11:prop:max-sup} gives its supremum. So suppose that $A$ has no maximum. Choose $a_0\in A$ and an upper bound $b_0$ for $A$. Since $a_0$ belongs to $A$ but is not a maximum, it is not an upper bound; hence $a_0<b_0$.
+If $A$ has a maximum, Proposition~\ref{ch11:prop:max-sup} gives its supremum. So suppose that $A$ has no maximum. Choose $a_0\in A$ and an upper bound $b_0$ for $A$. Since $a_0$ belongs to $A$ but is not a maximum, it is not an upper bound, and hence $a_0<b_0$.
 
 We construct sequences $a_0,a_1,\ldots$ and $b_0,b_1,\ldots$ with the following properties for every $n$:
 \[
@@ -95,7 +99,7 @@ The lengths $b_n-a_n$ tend to $0$, because they are at most $(b_0-a_0)/2^n$ and 
 \[
 a_n\le a_k\le b_k\le b_n,
 \]
-so $0\le a_k-a_n\le b_n-a_n$ and $0\le b_n-b_k\le b_n-a_n$. Given $\eps>0$, choose $N$ with $b_n-a_n<\eps$ for every $n\ge N$; the same $N$ works for both sequences, after exchanging the two indices if necessary. Since $\RR$ is complete, they converge. Their limits are equal, because $b_n-a_n\to0$; call the common limit $s$.
+so $0\le a_k-a_n\le b_n-a_n$ and $0\le b_n-b_k\le b_n-a_n$. Given $\eps>0$, choose $N$ with $b_n-a_n<\eps$ for every $n\ge N$. The same $N$ works for both sequences, after exchanging the two indices if necessary. Since $\RR$ is complete, they converge. Their limits are equal, because $b_n-a_n\to0$: by the triangle inequality, the distance between the two limits is smaller than every positive tolerance. Call the common limit $s$.
 
 We show that $s$ is an upper bound for $A$. If not, some $x\in A$ satisfies $x>s$. Since $b_n\to s$, there is an $n$ with $b_n<x$. But $b_n$ is an upper bound for $A$, and $x\in A$, a contradiction.
 
@@ -113,12 +117,12 @@ Every nonempty set $A\subseteq\RR$ that is bounded below has an infimum.
 Apply Theorem~\ref{ch11:thm:lub} to $-A=\{-a:a\in A\}$. This set is nonempty and bounded above. A number $d$ is an upper bound for $-A$ exactly when $-d$ is a lower bound for $A$. If $s$ is the least upper bound of $-A$, then $-s$ is the greatest lower bound of $A$.
 \end{proof}
 
-Theorem~\ref{ch11:thm:lub} is called the \emph{least-upper-bound property} of the real line. Some books take it as the starting fact about $\RR$; we took the Cauchy form of completeness in Section~\ref{ch11:sec:complete}, so here it is a theorem. The order form says that a nonempty set that does not run off to infinity has a first number above it, and that this number may or may not belong to the set.
+Theorem~\ref{ch11:thm:lub} is called the \emph{least-upper-bound property} of the real line. Some books take it as the starting fact about $\RR$. We took the Cauchy form of completeness in Section~\ref{ch11:sec:complete}, so here it is a theorem. The order form says that a nonempty set that does not run off to infinity has a first number above it, and that this number may or may not belong to the set.
 
 The rational numbers do not have the property. The set $\{q\in\QQ:q^2<2\}$ is nonempty and bounded above in $\QQ$, but it has no supremum in $\QQ$: on the real line its least upper bound is $\sqrt2$, which is not rational (Theorem~\ref{thm:sqrt2}). This is the same gap that Section~\ref{ch11:sec:complete} exposed with a Cauchy sequence.
 
 \subsection*{Monotone sequences}
-A sequence $x_0,x_1,x_2,\ldots$ of real numbers is \emph{nondecreasing} if $x_n\le x_{n+1}$ for every $n$, and \emph{nonincreasing} if $x_n\ge x_{n+1}$ for every $n$. It is \emph{strictly increasing} if $x_n<x_{n+1}$ for every $n$, and \emph{strictly decreasing} if $x_n>x_{n+1}$ for every $n$. A sequence that is either nondecreasing or nonincreasing is called \emph{monotone}. It is \emph{bounded above} if its set of terms is bounded above, and \emph{bounded below} if that set is bounded below; it is \emph{bounded} if it is both.
+The least-upper-bound property gives the quickest route to a limit for sequences that only ever move in one direction. A sequence $x_0,x_1,x_2,\ldots$ of real numbers is \emph{nondecreasing} if $x_n\le x_{n+1}$ for every $n$, and \emph{nonincreasing} if $x_n\ge x_{n+1}$ for every $n$. It is \emph{strictly increasing} if $x_n<x_{n+1}$ for every $n$, and \emph{strictly decreasing} if $x_n>x_{n+1}$ for every $n$. A sequence that is either nondecreasing or nonincreasing is called \emph{monotone}. A sequence is \emph{bounded above} if its set of terms is bounded above, \emph{bounded below} if that set is bounded below, and \emph{bounded} if it is both.
 
 For example, $1-2^{-n}$ is strictly increasing, $1/(n+1)$ is strictly decreasing, and $(-1)^n$ is neither. A monotone sequence never turns back: it may repeat a value, but once its terms have moved past a value they cannot return to it. So the terms have only one direction to travel. The next theorem says that a bound in that direction is enough to guarantee a limit.
 
@@ -131,7 +135,7 @@ Every nondecreasing sequence of real numbers that is bounded above converges, an
 \begin{proof}
 Let $x_0,x_1,\ldots$ be nondecreasing and bounded above, and let $A=\{x_n:n\in\NN\}$. The set $A$ is nonempty and bounded above, so it has a supremum $s$ by Theorem~\ref{ch11:thm:lub}. Let $\eps>0$. Since $s-\eps$ is smaller than the least upper bound, it is not an upper bound for $A$; hence $x_N>s-\eps$ for some $N$. For every $n\ge N$, monotonicity gives $x_N\le x_n\le s$, so $|x_n-s|<\eps$. Therefore $x_n\to s$.
 
-For a nonincreasing sequence bounded below, apply the first part to $-x_0,-x_1,\ldots$, which is nondecreasing and bounded above; or repeat the argument with infima and the inequalities reversed.
+For a nonincreasing sequence bounded below, apply the first part to $-x_0,-x_1,\ldots$, which is nondecreasing and bounded above. Alternatively, repeat the argument with infima and the inequalities reversed.
 \end{proof}
 
 \pauseq{Is every bounded sequence convergent?}{No. The sequence $0,1,0,1,\ldots$ is bounded, but it does not converge (Section~\ref{ch11:sec:convergence}). Monotonicity is what turns a bound into a limit.}
@@ -182,3 +186,5 @@ L-\eps<L_N\le x_n\le U_N<L+\eps,
 \]
 so $|x_n-L|<\eps$. Hence $x_n\to L$.
 \end{proof}
+
+So a bounded sequence always has a limit superior and a limit inferior, even when it has no limit. Comparing the two is a test for convergence that, like the Cauchy condition, never asks us to name the limit in advance.
