@@ -1,5 +1,5 @@
 \section{The whole procedure on a small example}\label{sec:matching-trace}
-Let three students $a$, $b$, $c$ accept tasks from $1$, $2$, $3$ as follows:
+It is time to watch the whole procedure run, once to a success and once to a failure. Let three students $a$, $b$, $c$ accept tasks from $1$, $2$, $3$ as follows:
 \[
 N(a)=\{1,2\},\qquad N(b)=\{1\},\qquad N(c)=\{2,3\}.
 \]
@@ -41,7 +41,7 @@ The picture shows the flip.
 
 After the flip, the matching $\{b\text{--}1,\ a\text{--}2,\ c\text{--}3\}$ has three edges. Every student is matched, so the procedure stops and reports this assignment. Anyone can check it: $1\in N(b)$, $2\in N(a)$, $3\in N(c)$, and the three tasks are different.
 
-Now remove task~$3$ from $c$'s options, so that $N(c)=\{2\}$, and run the procedure again in the same order. The first two rounds again give $M=\{a\text{--}1,\ c\text{--}2\}$, and the search from $b$ again reaches task~$1$, $a$, task~$2$, and $c$. But now the only edge at $c$ is the matched edge $c$--$2$, so inspecting $c$ reaches nothing new, and the search fails with
+For the failure, remove task~$3$ from $c$'s options, so that $N(c)=\{2\}$, and run the procedure again in the same order. The first two rounds again give $M=\{a\text{--}1,\ c\text{--}2\}$, and the search from $b$ again reaches task~$1$, $a$, task~$2$, and $c$. But now the only edge at $c$ is the matched edge $c$--$2$, so inspecting $c$ reaches nothing new, and the search fails with
 \[
 A=\{b,a,c\},\qquad B=\{1,2\}.
 \]
@@ -49,4 +49,4 @@ As Proposition~\ref{ch08:prop:shortage} predicts, $|B|=|A|-1$ and
 \[
 N(A)=N(a)\cup N(b)\cup N(c)=\{1,2\}\cup\{1\}\cup\{2\}=\{1,2\}=B.
 \]
-So $|N(A)|=2<3=|A|$, and $A$ is a shortage set: no order of choices could have succeeded.
+So $|N(A)|=2<3=|A|$, and $A$ is a shortage set. No order of choices could have succeeded, so the procedure can report failure with a clear conscience.
