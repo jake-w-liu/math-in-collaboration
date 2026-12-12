@@ -23,7 +23,7 @@ In Theorem~\ref{thm:inexact} we have $e_0=|0-1|=1$, $q=3/4$ and $\eta=1/100$, so
  \left(\frac34\right)^n+
  \frac1{25}\left(1-\left(\frac34\right)^n\right)\qquad\text{for every }n\in\NN.
 \]
-(Part~2 gives this for $n\ge1$; at $n=0$ it reads $1\le1$.) The closed form gives the true error exactly: $y_n-1=\frac1{25}-\frac{26}{25}\left(\frac34\right)^n$. The table compares the two, rounded to four decimal places. Some certificates therefore appear rounded down, such as $0.13610\ldots$ as $0.1361$; a certificate used as a guarantee must be rounded up instead (Section~\ref{ch12:sec:example}).
+(Part~2 gives this for $n\ge1$; at $n=0$ it reads $1\le1$.) The closed form gives the true error exactly: $y_n-1=\frac1{25}-\frac{26}{25}\left(\frac34\right)^n$. The table compares the two, rounded to four decimal places. Some certificates therefore appear rounded down, such as $0.13610\ldots$ as $0.1361$. A certificate used as a guarantee must be rounded up instead (Section~\ref{ch12:sec:example}).
 \begin{center}
 \begin{tabular}{@{}rrrr@{}}\toprule
 $n$ & $y_n$ & true error $|y_n-1|$ & certificate\\\midrule
@@ -39,9 +39,9 @@ $n$ & $y_n$ & true error $|y_n-1|$ & certificate\\\midrule
 30 & 1.0398 & 0.0398 & 0.0402\\\bottomrule
 \end{tabular}
 \end{center}
-The true error first decreases, to about $0.0039$ at $n=11$. Between $n=11$ and $n=12$ the points pass the fixed point $1$, and from then on the error grows again, towards $1/25=0.04$. Someone who stopped at $n=11$ might conclude that the iteration converges to $1$; the closed form shows that the points overshoot and settle at $26/25$. The theorem adds something no table can: before any computing, it guarantees that the error never exceeds the certificate.
+The true error first decreases, to about $0.0039$ at $n=11$. Between $n=11$ and $n=12$ the points pass the fixed point $1$, and from then on the error grows again, toward $1/25=0.04$. Someone who stopped at $n=11$ might go home pleased, convinced that the iteration converges to $1$. The closed form shows that the points overshoot and settle at $26/25$. The theorem adds something no table can: before any computing, it guarantees that the error never exceeds the certificate.
 
-The last program in Section~\ref{appB:sec:experiments} of Appendix~\ref{app:practical} checks the closed form and the certificate in exact fractions for $n=0,\ldots,20$; changing \code{range(21)} to \code{range(31)} extends the run to $n=30$.
+The last program in Section~\ref{appB:sec:experiments} of Appendix~\ref{app:practical} checks the closed form and the certificate in exact fractions for $n=0,\ldots,20$. Changing \code{range(21)} to \code{range(31)} extends the run to $n=30$.
 
 Other patterns of update errors give further experiments, again from $y_0=0$. With alternating signs, $y_{n+1}=\frac{3y_n+1}{4}+\frac{(-1)^n}{100}$, the computed points soon jump back and forth around $1$: those with even $n$ appear to approach $1-\frac1{175}$, those with odd $n$ to approach $1+\frac1{175}$. To see where $\frac1{175}$ comes from, suppose the even-indexed points settle at $1+u$ and the odd-indexed ones at $1+v$. Since $T(1+u)=1+\frac34u$, and an update from an even index adds $\frac1{100}$ while one from an odd index subtracts it, this gives $v=\frac34u+\frac1{100}$ and $u=\frac34v-\frac1{100}$. Substituting the first equation into the second gives $u=\frac9{16}u+\frac3{400}-\frac1{100}$, so $\frac7{16}u=-\frac1{400}$ and $u=-\frac1{175}$; then $v=-\frac3{700}+\frac1{100}=\frac1{175}$. This calculation assumes that the points settle; it does not prove that they do.
 
@@ -56,7 +56,7 @@ The first term, what remains of the starting error, is negative, because $y_0=0$
 
 So a bound can be sharp for a whole class and still be conservative for one of its members, and for a smaller class with extra structure a better bound may be possible. Which extra assumption rules out the examples that force the factor $1/(1-q)$, and what is the best factor under it? The alternating errors suggest a candidate: their points appear to settle only $\frac1{175}$ away from $1$, not $\frac1{25}$, because errors of opposite signs partly cancel.
 
-Alternating signs alone are not enough, however; the assumption must also say something about the map. Take $T(x)=-qx$ on $\RR$, a contraction with factor $q$ and fixed point $0$ that sends every nonzero point to the other side of $0$. Let $\eta>0$, $y_0=0$ and $y_{n+1}=-qy_n+(-1)^n\eta$, so that the update errors are $\eta$ with alternating signs. Put $w_n=(-1)^ny_n$ and multiply the recurrence by $(-1)^{n+1}$; since $(-1)^{n+1}(-q)y_n=qw_n$ and $(-1)^{n+1}(-1)^n=-1$, this gives
+Alternating signs alone are not enough, however. The assumption must also say something about the map. Take $T(x)=-qx$ on $\RR$, a contraction with factor $q$ and fixed point $0$ that sends every nonzero point to the other side of $0$. Let $\eta>0$, $y_0=0$ and $y_{n+1}=-qy_n+(-1)^n\eta$, so that the update errors are $\eta$ with alternating signs. Put $w_n=(-1)^ny_n$ and multiply the recurrence by $(-1)^{n+1}$; since $(-1)^{n+1}(-q)y_n=qw_n$ and $(-1)^{n+1}(-1)^n=-1$, this gives
 \[
  w_{n+1}=qw_n-\eta,\qquad w_0=0.
 \]

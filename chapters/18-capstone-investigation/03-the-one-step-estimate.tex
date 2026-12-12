@@ -1,5 +1,5 @@
 \section{The one-step estimate}\label{ch18:sec:onestep}
-Write
+The assistant's plan compares the distance to the fixed point before and after one update, so that distance needs a name. Write
 \[
  e_n=d(y_n,x_*)
 \]
@@ -21,7 +21,7 @@ So for every $n\in\NN$ we have the \emph{one-step estimate}
 \[
  e_{n+1}\le qe_n+\eps_n.
 \]
-In the spirit of Habit~3 (Section~\ref{ch03:sec:images}), notice how little the argument uses: the triangle inequality, the fixed-point equation, the bound on the update error and the contraction inequality; completeness enters only through the existence of $x_*$. So $X$ need not be a set of numbers, and the update errors need not follow any pattern.
+In the spirit of Habit~3 (Section~\ref{ch03:sec:images}), notice how little the argument uses: the triangle inequality, the fixed-point equation, the bound on the update error and the contraction inequality. Completeness enters only through the existence of $x_*$. So $X$ need not be a set of numbers, and the update errors need not follow any pattern.
 
 \subsection*{Unfolding the estimate three times}
 To see how an early update error affects later steps, substitute each bound into the next. Every substitution multiplies an inequality by $q$, which keeps its direction because $q>0$:
@@ -34,10 +34,12 @@ To see how an early update error affects later steps, substitute each bound into
        \le q(q^2e_0+q\eps_0+\eps_1)+\eps_2
        =q^3e_0+q^2\eps_0+q\eps_1+\eps_2.
 \end{align*}
-Each term has been multiplied by $q$ once for every update that came after it: $e_0$ three times, $\eps_0$ twice, and the latest error $\eps_2$ not at all. The same count works at every step: $\eps_j$ is made while producing $y_{j+1}$, and after it come the $n-(j+1)=n-1-j$ updates that produce $y_{j+2},\ldots,y_n$. So in the bound for $e_n$, $\eps_j$ carries the weight $q^{n-1-j}$, from $q^{n-1}$ for $\eps_0$ down to $q^0=1$ for $\eps_{n-1}$.
+Each term has been multiplied by $q$ once for every update that came after it: $e_0$ three times, $\eps_0$ twice, and the latest error $\eps_2$ not at all. The same count works at every step: $\eps_j$ is made while producing $y_{j+1}$, and after it come the $n-(j+1)=n-1-j$ updates that produce $y_{j+2},\ldots,y_n$. So in the bound for $e_n$, $\eps_j$ carries the weight $q^{n-1-j}$, from $q^{n-1}$ for $\eps_0$ down to $q^0=1$ for $\eps_{n-1}$. The iteration forgets an old mistake a little more with every step, which is more than most of us manage.
 
 \subsection*{Two assumptions about the update errors}
-Parts~2 and~3 of the theorem below make different assumptions. Part~2 assumes that the update errors are \emph{bounded}: $\eps_j\le\eta$ for every $j$, for a fixed number $\eta\ge0$, as for the constant bias. Part~3 assumes that they \emph{tend to zero} in the sense of Definition~\ref{ch11:def:convergence}: for every tolerance $\delta>0$, all the update errors from some index onward are smaller than $\delta$. (We write $\delta$ because $\eps$ already names the update errors.) This is the stronger assumption, because errors that tend to zero are bounded: with the tolerance $1$, every update error from some index $J$ on is below $1$, so the largest of $1,\eps_0,\ldots,\eps_{J-1}$ bounds them all. Yet such errors can add up to a lot: $\eps_j=1/(j+1)$ tends to zero (Section~\ref{ch11:sec:convergence}), but $\eps_0+\cdots+\eps_{n-1}=1+\frac12+\cdots+\frac1n$ is a harmonic sum, which does not converge (Section~\ref{ch11:sec:cauchy}). We will see that $y_n\to x_*$ all the same.
+Parts~2 and~3 of the theorem below make different assumptions. Part~2 assumes that the update errors are \emph{bounded}: $\eps_j\le\eta$ for every $j$, for a fixed number $\eta\ge0$, as for the constant bias. Part~3 assumes that they \emph{tend to zero} in the sense of Definition~\ref{ch11:def:convergence}: for every tolerance $\delta>0$, all the update errors from some index onward are smaller than $\delta$. (We write $\delta$ because $\eps$ already names the update errors.)
+
+The second assumption is the stronger one, because errors that tend to zero are bounded: with the tolerance $1$, every update error from some index $J$ on is below $1$, so the largest of $1,\eps_0,\ldots,\eps_{J-1}$ bounds them all. Yet such errors can add up to a lot: $\eps_j=1/(j+1)$ tends to zero (Section~\ref{ch11:sec:convergence}), but $\eps_0+\cdots+\eps_{n-1}=1+\frac12+\cdots+\frac1n$ is a harmonic sum, which does not converge (Section~\ref{ch11:sec:cauchy}). We will see that $y_n\to x_*$ all the same.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}[Iteration with update errors]\label{thm:inexact}
@@ -119,6 +121,6 @@ If $C_J=0$, this gives $e_n<\delta$ for every $n>J$, and $N=J+1$ will do. If $C_
 In both cases $d(y_n,x_*)=e_n<\delta$ for every $n\ge N$. Since $\delta>0$ was arbitrary, $y_n\to x_*$.
 \end{proof}
 
-Splitting a sum into finitely many early terms, damped by the powers of $q$, and late terms that are all small is a technique worth remembering; it combines the split of a tolerance into halves (Section~\ref{ch11:sec:cauchy}) with a split of the sum. In particular, the proof covers $\eps_j=1/(j+1)$, whose total is unbounded: it controls only the weighted sum, in which older errors carry smaller powers of $q$.
+Splitting a sum into finitely many early terms, damped by the powers of $q$, and late terms that are all small is a technique worth remembering. It combines the split of a tolerance into halves (Section~\ref{ch11:sec:cauchy}) with a split of the sum. In particular, the proof covers $\eps_j=1/(j+1)$, whose total is unbounded: it controls only the weighted sum, in which older errors carry smaller powers of $q$.
 
-\pauseq{Part~3 of Theorem~\ref{thm:inexact} assumes only that $\eps_n\to0$. Does it tell us how many steps are needed to get within $0.001$ of $x_*$?}{No. The threshold $N$ depends on $J$, and $J$ on how quickly the update errors shrink, which part~3 does not specify; slowly shrinking errors can mean slow convergence. Take $T(x)=qx$, with fixed point $0$, $y_0=1$ and $y_{n+1}=qy_n+\eps_n$. Each update multiplies by $q>0$ and adds $\eps_n\ge0$, so every $y_n$ is nonnegative, and for $n\ge1$ the error is $e_n=y_n=qy_{n-1}+\eps_{n-1}\ge\eps_{n-1}$. With $\eps_j=1/(j+1)$ this gives $e_n\ge1/n$, so the error is still at least $0.001$ after $1000$ steps. Exercise~\ref{ex:18.4} gives an explicit bound when $\eps_j\le aq^j$ for some fixed $a\ge0$.}
+\pauseq{Part~3 of Theorem~\ref{thm:inexact} assumes only that $\eps_n\to0$. Does it tell us how many steps are needed to get within $0.001$ of $x_*$?}{No. The threshold $N$ depends on $J$, and $J$ on how quickly the update errors shrink, which part~3 does not specify. Slowly shrinking errors can mean slow convergence. Take $T(x)=qx$, with fixed point $0$, $y_0=1$ and $y_{n+1}=qy_n+\eps_n$. Each update multiplies by $q>0$ and adds $\eps_n\ge0$, so every $y_n$ is nonnegative, and for $n\ge1$ the error is $e_n=y_n=qy_{n-1}+\eps_{n-1}\ge\eps_{n-1}$. With $\eps_j=1/(j+1)$ this gives $e_n\ge1/n$, so the error is still at least $0.001$ after $1000$ steps. Exercise~\ref{ex:18.4} gives an explicit bound when $\eps_j\le aq^j$ for some fixed $a\ge0$.}

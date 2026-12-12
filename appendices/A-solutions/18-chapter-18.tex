@@ -22,7 +22,7 @@ which is the formula for $n+1$. By induction it holds for every $n\in\NN$.
 \]
 which is exactly the bound of part~2, for every $n\ge1$.
 
-\emph{Sharpness.} With $a=0$ and $\eta>0$ this is the example of Section~\ref{ch18:sec:sharp}. If the factor $1/(1-q)$ could be replaced by some $K<1/(1-q)$, we would have $\eta(1-q^n)/(1-q)\le K\eta$ for every $n\ge1$; dividing by $\eta>0$ and multiplying by $1-q>0$ gives $1-q^n\le K(1-q)$, that is, $q^n\ge1-K(1-q)$. The right side is positive, because $K(1-q)<1$, and $q^n\to0$, so this fails for every large $n$. Hence no smaller factor works for every iteration satisfying the hypotheses: $1/(1-q)$ is sharp.}
+\emph{Sharpness.} With $a=0$ and $\eta>0$ this is the example of Section~\ref{ch18:sec:sharp}. If the factor $1/(1-q)$ could be replaced by some $K<1/(1-q)$, we would have $\eta(1-q^n)/(1-q)\le K\eta$ for every $n\ge1$. Dividing by $\eta>0$ and multiplying by $1-q>0$ gives $1-q^n\le K(1-q)$, that is, $q^n\ge1-K(1-q)$. The right side is positive, because $K(1-q)<1$, and $q^n\to0$, so this fails for every large $n$. Hence no smaller factor works for every iteration satisfying the hypotheses: $1/(1-q)$ is sharp.}
 
 \sol{18.3}{\emph{The hypotheses.} The real line with the distance $|x-y|$ is a nonempty complete metric space (Chapter~\ref{ch:limits}). The map $T(x)=0$ maps $\RR$ into itself, and $|T(x)-T(y)|=0\le q|x-y|$ for every $q$ with $0<q<1$, so $T$ is a contraction with factor $q$; its fixed point is $0$. Every $y_n$ lies in $\RR$, and $|y_{n+1}-T(y_n)|=|(-1)^{n+1}\eta|=\eta$, so the update errors are $\eps_n=\eta\ge0$, and the hypothesis of part~2 holds with this same $\eta$.
 
@@ -57,9 +57,9 @@ Here $1-t$ is fixed and positive, and $r^{n-1}$ becomes as small as we like, bec
 \item If $e_0=0$, put $N_1=1$. Otherwise, $q^n\to0$ (Section~\ref{ch11:sec:geometric}) gives $N_1$ with $q^n<\delta/(2e_0)$, so $q^ne_0<\delta/2$, for every $n\ge N_1$.
 \item If $a=0$, put $N_2=1$. Otherwise, $r^m\to0$ gives $M$ with $r^m<(1-t)\delta/(2a)$ for every $m\ge M$; put $N_2=M+1$. For $n\ge N_2$ we have $n-1\ge M$, so $anq^{n-1}\le ar^{n-1}/(1-t)<\delta/2$.
 \end{itemize}
-For every $n$ that is at least both $N_1$ and $N_2$, we get $0\le e_n\le b_n<\delta$. So $b_n\to0$ and $e_n\to0$, that is, $y_n\to x_*$. This also follows from part~3, because $aq^j\to0$; what the bound $b_n$ adds is how small the error is after a given number of steps.}
+For every $n$ that is at least both $N_1$ and $N_2$, we get $0\le e_n\le b_n<\delta$. So $b_n\to0$ and $e_n\to0$, that is, $y_n\to x_*$. This also follows from part~3, because $aq^j\to0$. What the bound $b_n$ adds is how small the error is after a given number of steps.}
 
-\sol{18.5}{Since several students may receive the same task, an assignment with capacities is not a matching; we reduce the problem to matchings by giving every unit of capacity its own vertex, called a \emph{slot}.
+\sol{18.5}{Since several students may receive the same task, an assignment with capacities is not a matching. We reduce the problem to matchings by giving every unit of capacity its own vertex, called a \emph{slot}.
 
 \emph{The condition is necessary.} Suppose an assignment with capacities exists, and let $S\subseteq L$. Every student in $S$ receives a task they accept, which lies in $N(S)$. If $m_r$ students of $S$ receive the task $r$, then $m_r\le c_r$, and every student of $S$ is counted in exactly one of the numbers $m_r$, so
 \[
@@ -84,6 +84,6 @@ For every $n$ that is at least both $N_1$ and $N_2$, we get $0\le e_n\le b_n<\de
 
 \emph{An exact check.} At $n=1$, $y_1=\frac{3\cdot0+1}4+\frac1{100}=\frac{13}{50}$, in agreement with the closed form $\frac{26}{25}\bigl(1-\frac34\bigr)=\frac{26}{100}$. The true error is $\bigl|\frac{13}{50}-1\bigr|=\frac{37}{50}$, and the certificate is $\frac34+\frac1{25}\cdot\frac14=\frac{19}{25}=\frac{38}{50}$, so $\frac{37}{50}\le\frac{38}{50}$, computed exactly. This confirms the formulas at one index only; they hold for every $n$ because they were proved.
 
-\emph{What is new.} The project reconstructs a standard bound for contractions whose updates are computed with errors, with exact examples; it establishes no new theorem compared with the published literature.
+\emph{What is new.} The project reconstructs a standard bound for contractions whose updates are computed with errors, with exact examples. It establishes no new theorem compared with the published literature, and saying so costs only this sentence.
 
 \emph{A further question.} Let $T(x)=qx+b$ on $\RR$, with $0<q<1$, and let the update errors $y_{n+1}-T(y_n)$ be $\eta,-\eta,\eta,-\eta,\ldots$ in turn. How far from the fixed point do the points end up? For $q=3/4$ and $\eta=1/100$, Section~\ref{ch18:sec:experiment} suggests $1/175=\eta/(1+q)$, much less than the $\eta/(1-q)$ of part~2 of Theorem~\ref{thm:inexact}, so a natural guess is $\eta/(1+q)$ for every such map. (The restriction $q>0$ matters: for $T(x)=-qx$, alternating errors do not cancel at all.) The proofs in this chapter cannot answer the question, because the triangle inequality ignores the signs of the update errors and so cannot exploit their cancellation.}

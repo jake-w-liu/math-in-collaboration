@@ -1,5 +1,5 @@
 \section{Can the constant be improved?}\label{ch18:sec:sharp}
-Our proof used the triangle inequality, which may give away more than necessary. Could a cleverer proof give a smaller factor than $1/(1-q)$ in part~2 of Theorem~\ref{thm:inexact}? To find out, we test the bound on the assistant's example: $X=\RR$, $T(x)=qx$, $y_0=0$, a number $\eta\ge0$, and
+Our proof used the triangle inequality, which is always true and often wasteful, so it may have given away more than necessary. Could a cleverer proof give a smaller factor than $1/(1-q)$ in part~2 of Theorem~\ref{thm:inexact}? To find out, we test the bound on the assistant's example: $X=\RR$, $T(x)=qx$, $y_0=0$, a number $\eta\ge0$, and
 \[
  y_{n+1}=qy_n+\eta\qquad\text{for every }n\in\NN.
 \]
@@ -22,7 +22,7 @@ Now compare with the theorem. Here $e_0=0$, and since $\eta\ge0$ and $0<q^n\le1$
 \[
  e_n=y_n=\eta\,\frac{1-q^n}{1-q}.
 \]
-This is exactly the bound of part~2, $q^n\cdot0+\eta(1-q^n)/(1-q)$: the bound holds with equality at every step. So the factor $1/(1-q)$ cannot be replaced by a smaller number. Suppose someone claims that for some $K<1/(1-q)$, every iteration satisfying our assumptions, with all update errors at most $\eta$, obeys $e_n\le q^ne_0+K\eta$ for every $n\ge1$. In the example with $\eta>0$, the claim says $\eta(1-q^n)/(1-q)\le K\eta$. Dividing by $\eta$ and multiplying by $1-q$, both positive, gives $1-q^n\le K(1-q)$, that is,
+This is exactly the bound of part~2, $q^n\cdot0+\eta(1-q^n)/(1-q)$: the bound holds with equality at every step. So the factor $1/(1-q)$ cannot be replaced by a smaller number. To see this in detail, suppose someone claims that for some $K<1/(1-q)$, every iteration satisfying our assumptions, with all update errors at most $\eta$, obeys $e_n\le q^ne_0+K\eta$ for every $n\ge1$. In the example with $\eta>0$, the claim says $\eta(1-q^n)/(1-q)\le K\eta$. Dividing by $\eta$ and multiplying by $1-q$, both positive, gives $1-q^n\le K(1-q)$, that is,
 \[
  q^n\ge1-K(1-q).
 \]
