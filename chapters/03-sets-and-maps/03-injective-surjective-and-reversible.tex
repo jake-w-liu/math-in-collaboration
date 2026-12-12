@@ -5,7 +5,7 @@ A function $f:A\to B$ is \emph{injective} if different inputs always give differ
 \[
 \forall x,y\in A:\qquad f(x)=f(y)\Rightarrow x=y,
 \]
-where ``$\forall x,y\in A$'' is short for ``$\forall x\in A\ \forall y\in A$.'' This form is easier to use, because an equation gives us something to calculate with (from $x+1=y+1$ we get $x=y$ by subtracting $1$), while an assumption such as $x\ne y$ gives very little to go on. So to prove that $f$ is injective, take arbitrary $x,y\in A$, assume $f(x)=f(y)$, and deduce $x=y$.
+where ``$\forall x,y\in A$'' is short for ``$\forall x\in A\ \forall y\in A$.'' This form is easier to use, because an equation gives us something to calculate with (from $x+1=y+1$ we get $x=y$ by subtracting $1$), while an assumption such as $x\ne y$ gives very little to go on: it reports that two things differ and declines to say how. So to prove that $f$ is injective, take arbitrary $x,y\in A$, assume $f(x)=f(y)$, and deduce $x=y$.
 
 A function $f:A\to B$ is \emph{surjective} if every target is an output:
 \[
@@ -15,7 +15,7 @@ Equivalently, the image $f(A)$ is the whole codomain $B$. In the game of Section
 
 A function that is both injective and surjective is \emph{bijective}, or a \emph{bijection}. Other books often say \emph{one-to-one} for injective and \emph{onto} for surjective. A function can have either property without the other. The map $f:\{p,q\}\to\{1,2,3\}$ with $f(p)=1$ and $f(q)=2$ is injective, but not surjective, because no input reaches $3$. The map $g:\{p,q,r\}\to\{1,2\}$ with $g(p)=g(q)=1$ and $g(r)=2$ is surjective, but not injective: told only that the output is $1$, we cannot tell whether the input was $p$ or $q$.
 
-Now take $f:\{p,q,r\}\to\{1,2,3\}$ with $f(p)=2$, $f(q)=3$, and $f(r)=1$. It reaches every target exactly once, so it is bijective. To undo it, read each assignment backward: the inverse is $h(1)=r$, $h(2)=p$, $h(3)=q$; for instance, $h(f(q))=h(3)=q$.
+Now take $f:\{p,q,r\}\to\{1,2,3\}$ with $f(p)=2$, $f(q)=3$, and $f(r)=1$. It reaches every target exactly once, so it is bijective. To undo it, read each assignment backward: the inverse is $h(1)=r$, $h(2)=p$, $h(3)=q$. For instance, $h(f(q))=h(3)=q$.
 
 Why does this work for every bijection? Call an input $a$ a \emph{preimage} of a target $b$ when $f(a)=b$, that is, when $a$ is a witness that $b$ is reached. To build an inverse $h$, we must decide, for every target $b$, which input $h(b)$ should be.
 \begin{itemize}
@@ -24,11 +24,11 @@ Why does this work for every bijection? Call an input $a$ a \emph{preimage} of a
 \end{itemize}
 We may therefore define $h(b)$ to be \emph{the} unique preimage of $b$. Then $f(h(b))=b$ by the definition of $h$. And for any input $a$, the input $a$ itself is a preimage of $f(a)$, and the only one, so $h(f(a))=a$.
 
-Conversely, a function with an inverse must be bijective; Exercise~\ref{ex:3.5} proves this in a sharper form, using each condition on an inverse separately. So a function is reversible exactly when it is bijective.
+Conversely, a function with an inverse must be bijective. Exercise~\ref{ex:3.5} proves this in a sharper form, using each condition on an inverse separately. So a function is reversible exactly when it is bijective, which answers the question that opened this section.
 
 The square map $f:\RR\to\RR$, $f(x)=x^2$, is neither injective nor surjective: $f(1)=f(-1)$, and the target $-1$ is never reached. That is why it has no inverse. Now keep the rule but change both sets: $s:[0,\infty)\to[0,\infty)$, $s(x)=x^2$, is a bijection. For injectivity, if $s(x)=s(y)=t$, then $x$ and $y$ are nonnegative square roots of $t$, and $t$ has only one (Section~\ref{ch01:sec:notation}), so $x=y$. For surjectivity, a target $t\ge0$ is reached by the nonnegative input $\sqrt t$. The inverse of $s$ sends each $t$ to its unique preimage $\sqrt t$: it is the square-root function from $[0,\infty)$ to $[0,\infty)$. Shrinking the domain removed the collision between $1$ and $-1$, and shrinking the codomain removed the targets that could never be reached.
 
-These properties also compare the sizes of finite sets. If $A$ and $B$ are finite and $f:A\to B$ is injective, its $|A|$ different inputs have $|A|$ different outputs, all in $B$, so $|A|\le|B|$. If $f$ is also surjective, those outputs make up all of $B$, so $|A|=|B|$: a bijection shows that two finite sets have the same size, without counting either one. And if $|A|=|B|$, then the $|A|$ different outputs of an injective $f$ are $|B|$ different members of $B$, so they make up all of $B$: $f$ is surjective as well. Read as a contrapositive, the first fact says that if $|A|>|B|$, then every map from $A$ to $B$ sends two different inputs to the same output. This is the simplest case of the pigeonhole principle, stated in general in Chapter~\ref{ch:graphs} as Proposition~\ref{ch07:prop:pigeonhole}.
+These properties also compare the sizes of finite sets. If $A$ and $B$ are finite and $f:A\to B$ is injective, its $|A|$ different inputs have $|A|$ different outputs, all in $B$, so $|A|\le|B|$. If $f$ is also surjective, those outputs make up all of $B$, so $|A|=|B|$: a bijection shows that two finite sets have the same size, without counting either one. (A host who sees every guest seated and no chair empty knows that guests and chairs match, and has counted nobody.) And if $|A|=|B|$, then the $|A|$ different outputs of an injective $f$ are $|B|$ different members of $B$, so they make up all of $B$: $f$ is surjective as well. Read as a contrapositive, the first fact says that if $|A|>|B|$, then every map from $A$ to $B$ sends two different inputs to the same output. This is the simplest case of the pigeonhole principle, stated in general in Chapter~\ref{ch:graphs} as Proposition~\ref{ch07:prop:pigeonhole}.
 
 Both properties survive composition. Here is the statement for injectivity; Exercise~\ref{ex:3.2} asks you to prove the one for surjectivity.
 
