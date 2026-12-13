@@ -8,12 +8,12 @@ Since $g$ is surjective and $c$ belongs to its codomain $C$, there is some $b\in
 \]
 Since $c$ was an arbitrary target, the composition is surjective.
 
-Notice the order. The functions are applied with $f$ first and $g$ second, but the witnesses are found the other way round: first $b$ for $g$, then $a$ for $f$. We could not start by choosing $a$, because until we know $b$ we do not know which target of $f$ to aim for.}
+Notice the order. The functions are applied with $f$ first and $g$ second, but the witnesses are found in the opposite order: first $b$ for $g$, then $a$ for $f$. We could not start by choosing $a$, because until we know $b$ we do not know which target of $f$ we must reach.}
 \sol{3.3}{\emph{Injective.} Let $m,n\in\ZZ$ with $f(m)=f(n)$, that is, $2m=2n$. Dividing both sides by $2$ gives $m=n$. So $f$ is injective.
 
 \emph{Not surjective.} If $2n=1$, then $n=1/2$, which is not an integer. So the target $1$ is never reached, and $f$ is not surjective.
 
-\emph{A bijection.} Let $2\ZZ=\{2k:k\in\ZZ\}$ be the set of even integers, and use the rule $n\mapsto2n$ as a function from $\ZZ$ to $2\ZZ$; this is allowed, because every output $2n$ is even. It is still injective by the same argument, since changing the codomain does not change any output. It is now surjective: each member of $2\ZZ$ has the form $2k$ for some $k\in\ZZ$, and the input $k$ has output $2k$. Hence it is a bijection. The new codomain is exactly the image of the original function.}
+\emph{A bijection.} Let $2\ZZ=\{2k:k\in\ZZ\}$ be the set of even integers, and use the rule $n\mapsto2n$ as a function from $\ZZ$ to $2\ZZ$. This is allowed, because every output $2n$ is even. The new function is still injective by the same argument, since changing the codomain does not change any output. It is now also surjective: each member of $2\ZZ$ has the form $2k$ for some $k\in\ZZ$, and the input $k$ has output $2k$. Hence it is a bijection. The new codomain is exactly the image of the original function.}
 \sol{3.4}{Let $x\in A$. Then
 \begin{align*}
  x\in f^{-1}(S\cup T)
@@ -31,11 +31,11 @@ By the left-inverse identity, the left side equals $x$ and the right side equals
 
 \emph{Right inverse.} Here $f(h(b))=b$ for every $b\in B$. To prove that $f$ is surjective, take any target $b\in B$. The element $h(b)\in A$ is a witness, because $f(h(b))=b$.
 
-An inverse satisfies both identities, so by the two parts, every function that has an inverse is bijective. A function can, however, have one kind of one-sided inverse without the other. For example, let $A=\{0\}$, $B=\{0,1\}$, $f(0)=0$, and $h(0)=h(1)=0$. Then $h\circ f=\id_A$, so $h$ is a left inverse of $f$. But no input reaches $1$, so $f$ is not surjective and, by the second part, has no right inverse at all.}
+An inverse satisfies both identities, so by the two parts, every function that has an inverse is bijective. A function can, however, have an inverse of one kind without having an inverse of the other kind. For example, let $A=\{0\}$, $B=\{0,1\}$, $f(0)=0$, and $h(0)=h(1)=0$. Then $h\circ f=\id_A$, so $h$ is a left inverse of $f$. But no input reaches $1$, so $f$ is not surjective and, by the second part, has no right inverse at all.}
 \sol{3.6}{No, equality can fail, but one containment always holds.
 
 \emph{The containment $f(S\cap T)\subseteq f(S)\cap f(T)$.} Let $z\in f(S\cap T)$. Then $z=f(x)$ for some $x\in S\cap T$. That $x$ belongs to $S$, so $z\in f(S)$, and it belongs to $T$, so $z\in f(T)$. Hence $z\in f(S)\cap f(T)$.
 
-\emph{A counterexample to equality.} Let $f:\RR\to\RR$ be $f(x)=x^2$, with $S=\{1\}$ and $T=\{-1\}$. Then $S\cap T=\varnothing$, and the image of the empty set is empty, since there are no inputs to produce outputs; so $f(S\cap T)=\varnothing$. But $f(S)=f(T)=\{1\}$, so $f(S)\cap f(T)=\{1\}$.
+\emph{A counterexample to equality.} Let $f:\RR\to\RR$ be $f(x)=x^2$, with $S=\{1\}$ and $T=\{-1\}$. Then $S\cap T=\varnothing$. The image of the empty set is empty, since there are no inputs to produce outputs, so $f(S\cap T)=\varnothing$. But $f(S)=f(T)=\{1\}$, so $f(S)\cap f(T)=\{1\}$.
 
-The containment proof cannot be reversed: a member $z$ of $f(S)\cap f(T)$ has preimages $s\in S$ and $t\in T$, but they may be different inputs, like $1$ and $-1$ here, and then neither needs to lie in $S\cap T$. If $f$ is injective, however, $f(s)=z=f(t)$ forces $s=t\in S\cap T$, so the equality holds.}
+The containment proof cannot be reversed. A member $z$ of $f(S)\cap f(T)$ has preimages $s\in S$ and $t\in T$, but they may be different inputs, like $1$ and $-1$ here. Then neither of them needs to lie in $S\cap T$. If $f$ is injective, however, $f(s)=z=f(t)$ forces $s=t\in S\cap T$, so the equality holds.}

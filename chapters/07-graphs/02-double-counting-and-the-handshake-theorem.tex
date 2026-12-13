@@ -1,7 +1,7 @@
 \section{Double counting and the handshake theorem}\label{ch07:sec:double}
-Add up the degrees in the example graph $G$, which has four edges: $2+2+3+1=8=2\cdot4$. This is no accident.
+Add up the degrees in the example graph $G$, which has four edges: $2+2+3+1=8=2\cdot4$. The sum is twice the number of edges, and this is no accident.
 
-Consider every pair $(v,e)$ in which $v$ is a vertex, $e$ is an edge, and $v$ is an endpoint of $e$, that is, $v\in e$. The table below has one row for each vertex of $G$ and one column for each edge; an entry $1$ marks a pair $(v,e)$ with $v\in e$.
+To see why, consider every pair $(v,e)$ in which $v$ is a vertex, $e$ is an edge, and $v$ is an endpoint of $e$, that is, $v\in e$. The table below has one row for each vertex of $G$ and one column for each edge. An entry $1$ marks a pair $(v,e)$ with $v\in e$.
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -31,7 +31,7 @@ In every graph with vertex set $V$ and edge set $E$,
 \end{theorem}
 \end{minipage}\par
 
-The name comes from a party: if the guests are vertices and the handshakes are edges, then $\deg(v)$ is the number of hands that $v$ shook, and each handshake is counted twice in the total, once by each of the two people involved.
+The name comes from a party. If the guests are vertices and the handshakes are edges, then $\deg(v)$ is the number of hands that $v$ shook. Each handshake is counted twice in the total, once by each of the two people involved.
 
 \begin{proof}
 Let $P$ be the set of all pairs $(v,e)$ with $v\in V$, $e\in E$, and $v\in e$. We count $P$ in two ways.
@@ -43,7 +43,7 @@ Next group the pairs by their edge. For a fixed edge $e=\{u,w\}$, the pairs in $
 Both expressions equal $|P|$, so they are equal to each other.
 \end{proof}
 
-In the example graph, two vertices, $c$ and $d$, have odd degree. That this number is even is no coincidence either.
+In the example graph, two vertices have odd degree, namely $c$ and $d$. Two is an even number, and this is no coincidence either.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch07:prop:odd}
@@ -52,7 +52,7 @@ In every graph, the number of vertices of odd degree is even.
 \end{minipage}\par
 
 \begin{proof}
-Let $k$ be the number of vertices of odd degree. By Lemma~\ref{ch04:lem:even-or-odd}, every degree is either even or odd, and not both. So each vertex contributes its degree to exactly one of two sums: $S_{\mathrm{even}}$, over the vertices of even degree, and $S_{\mathrm{odd}}$, over the vertices of odd degree. Together they make up the degree sum, so $S_{\mathrm{even}}+S_{\mathrm{odd}}=2|E|$ by the handshake theorem.
+Let $k$ be the number of vertices of odd degree. The plan is to show that the odd degrees add up to an even number, and that this forces $k$ to be even. By Lemma~\ref{ch04:lem:even-or-odd}, every degree is either even or odd, and not both. So each vertex contributes its degree to exactly one of two sums: $S_{\mathrm{even}}$, over the vertices of even degree, and $S_{\mathrm{odd}}$, over the vertices of odd degree. Together they make up the degree sum, so $S_{\mathrm{even}}+S_{\mathrm{odd}}=2|E|$ by the handshake theorem.
 \begin{itemize}
 \item $S_{\mathrm{even}}$ is even, because a factor $2$ can be taken out of every term. (If no vertex has even degree, $S_{\mathrm{even}}$ is the empty sum $0$, which is even too.)
 \item Therefore $S_{\mathrm{odd}}=2|E|-S_{\mathrm{even}}$ is even, since $2x-2y=2(x-y)$.
@@ -64,4 +64,4 @@ S_{\mathrm{odd}}=(2\ell_1+1)+\cdots+(2\ell_k+1)=2(\ell_1+\cdots+\ell_k)+k,
 because each of the $k$ terms contributes one $1$. Hence $k=S_{\mathrm{odd}}-2(\ell_1+\cdots+\ell_k)$ is the difference of two even numbers, so $k$ is even. (If $k=0$, the conclusion holds at once, since $0$ is even.)
 \end{proof}
 
-For instance, the proposition shows that seven people at a party cannot each shake hands with exactly three of the others, however sociable they are: all seven vertices would have the odd degree $3$, and $7$ is odd. (The handshake theorem shows this directly: the degree sum $7\cdot3=21$ would be odd, but it equals $2|E|$.)
+For instance, the proposition shows that seven people at a party cannot each shake hands with exactly three of the others, however sociable they are. The reason is that all seven vertices would have the odd degree $3$, and $7$ is odd. (The handshake theorem shows this directly: the degree sum $7\cdot3=21$ would be odd, but it equals $2|E|$.)

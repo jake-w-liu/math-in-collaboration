@@ -11,7 +11,7 @@ The full name of this kind of graph is a \emph{finite simple undirected graph}, 
 \begin{itemize}
 \item \emph{Finite}: the set $V$ is finite (Section~\ref{ch03:sec:sets}), and therefore so is $E$, because a finite set has only finitely many pairs of members.
 \item \emph{Undirected}: since $\{u,v\}=\{v,u\}$, an edge does not run from one endpoint to the other; it simply joins them.
-\item \emph{Simple}: there are no \emph{loops}, edges joining a vertex to itself, because the two endpoints of an edge are different. And two vertices are joined by at most one edge, because $E$ is a set: listing $\{u,v\}$ twice does not give it a second member, just as $\{1,1,3\}=\{1,3\}$.
+\item \emph{Simple}: there are no \emph{loops}, that is, no edges joining a vertex to itself, because the two endpoints of an edge are different. And two vertices are joined by at most one edge, because $E$ is a set: listing $\{u,v\}$ twice does not give $E$ a second member, just as $\{1,1,3\}=\{1,3\}$.
 \end{itemize}
 In this book, the word \emph{graph} on its own always means a graph in the sense of Definition~\ref{ch07:def:graph}. Graphs whose edges have a direction are called \emph{directed} graphs and appear in Section~\ref{ch07:sec:sink}.
 
@@ -30,12 +30,12 @@ We call it the \emph{example graph} $G$. In a drawing, each vertex is a small ci
 \end{center}
 A drawing is only a picture of a graph: the positions of the circles, the shapes of the lines, and any points where two lines cross carry no information. In particular, a crossing point is not a vertex, and moving the circle for $d$ to the far left would give another picture of the same graph.
 
-Two vertices $u$ and $v$ are \emph{neighbors}, or \emph{adjacent}, when $uv$ is an edge. The \emph{degree} of a vertex $v$, written $\deg(v)$, is the number of its neighbors. In the example graph, the neighbors of $c$ are $a$, $b$, and $d$, so $\deg(c)=3$. The four degrees are
+The first thing to ask about a vertex is how many other vertices it is joined to. We call two vertices $u$ and $v$ \emph{neighbors}, or \emph{adjacent}, when $uv$ is an edge. The \emph{degree} of a vertex $v$, written $\deg(v)$, is then the number of its neighbors. In the example graph, the neighbors of $c$ are $a$, $b$, and $d$, so $\deg(c)=3$. The four degrees are
 \[
 \deg(a)=2,\qquad\deg(b)=2,\qquad\deg(c)=3,\qquad\deg(d)=1.
 \]
 A vertex with no neighbors has degree $0$, and it still belongs to the graph.
 
-The degree of $v$ is also the number of edges at $v$, that is, edges with $v$ as an endpoint: each neighbor $w$ gives one such edge, $vw$, different neighbors give different edges, and every edge at $v$ arises in this way from its other endpoint. For example, the edges at $c$ are $ca$, $cb$, and $cd$. This uses simplicity: if two edges could join the same pair of vertices, one neighbor could account for two edges.
+The degree of $v$ is also the number of edges at $v$, that is, edges with $v$ as an endpoint. Each neighbor $w$ gives one such edge, $vw$. Different neighbors give different edges, and every edge at $v$ arises in this way from its other endpoint. For example, the edges at $c$ are $ca$, $cb$, and $cd$. This count needs the graph to be simple: if two edges could join the same pair of vertices, one neighbor could account for two edges.
 
 \pauseq{In a graph with $n$ vertices, can a vertex have degree larger than $n-1$?}{No. The neighbors of $v$ are different from $v$, because the two endpoints of an edge are different, so they lie among the other $n-1$ vertices, and $\deg(v)\le n-1$. Equality holds exactly when $v$ is joined to every other vertex, as $c$ is in the example graph.}

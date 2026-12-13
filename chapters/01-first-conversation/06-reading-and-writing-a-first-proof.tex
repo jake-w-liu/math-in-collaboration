@@ -1,7 +1,7 @@
 \section{Reading and writing a first proof}\label{ch01:sec:first-proof}
 Proofs use a few small words in a precise way. ``Let $a$ and $b$ be odd integers'' gives the names $a$ and $b$ to two odd integers that could be \emph{any} odd integers at all, not your two favorite examples. Since the proof may use only the fact that they are odd integers, the finished argument works whichever odd integers are supplied. Words such as ``hence'' and ``therefore'' announce a deduction, and the reader should always be able to see its reason.
 
-Read the next result in three passes: first what is assumed and what is promised; then the plan, which shows how one might discover the proof but proves nothing itself; and then the proof, line by line.
+Read the next result in three passes. First read what is assumed and what is promised. Then read the plan, which shows how one might discover the proof but proves nothing itself. Finally read the proof, line by line.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{thm:odd-sum}
@@ -24,7 +24,7 @@ The final sentence connects the expression we computed to the property we promis
 
 To see what each symbol does, take $a=7$ and $b=-3$, with witnesses $k=3$ and $\ell=-2$. The proof builds the witness $k+\ell+1=2$ for the sum, and indeed $7+(-3)=4=2\cdot2$. This check is not a second proof, since it tests only one pair, but it does show each letter at work.
 
-The proposition promises an even sum only when \emph{both} numbers are odd; about $2+3=5$ it says nothing. Keep the hypotheses attached to a result when you remember it. A result remembered without its hypotheses is closer to a rumor than to a theorem.
+The proposition promises an even sum only when \emph{both} numbers are odd. It says nothing about $2+3=5$. Keep the hypotheses attached to a result when you remember it. A result remembered without its hypotheses is closer to a rumor than to a theorem.
 
 \begin{principle}{Habit 1: choose a representation that exposes the goal}
 Before calculating, ask what form the answer must take. Then choose a way of writing the objects, a \emph{representation}, in which that form can appear. To show that a number is even, try to display a factor of $2$; to show that an approximation is close to the true value, write down the difference between them. When an assistant proposes a representation, ask why it helps before letting it continue.
