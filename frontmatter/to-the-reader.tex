@@ -12,7 +12,22 @@ We use the real numbers as a familiar tool. They are all the points of the numbe
 
 Many students begin a mathematics course by asking how much they must memorize before they can start. For this book the honest answer is ``less than you fear,'' but the book is organized around a different question: \emph{How can I enter a mathematical conversation, notice what is missing from my understanding, and learn enough to take part responsibly?} An AI assistant can be a useful partner in that conversation, suggesting examples, explanations, arguments, and code. It can also make convincing-sounding mistakes, and it cannot understand the mathematics for you. So throughout the book you will practice three skills: asking for exactly the step you are missing, noticing when an answer has quietly changed an assumption, and explaining what an argument really establishes.
 
-Three problems run through the book. Can each person in a group be given a different task that they find acceptable? Can a process that repeatedly improves an approximate answer settle down to an exact solution? Can a sequence of plus and minus signs be arranged so that it has almost no resemblance to shifted copies of itself? Each starts with small examples you can work out by hand. Followed far enough, they lead to Hall's matching theorem (Chapters~\ref{ch:matching} and~\ref{ch:hall}), the contraction theorem (Chapters~\ref{ch:limits} and~\ref{ch:contraction}), and a question about special matrices that has been open since the 1960s and for which a proof was claimed in 2026 (Chapter~\ref{ch:signs}). A fourth strand, finite probability (Chapter~\ref{ch:probability}), shows how computing an average can prove that an object with a desired property exists, even when the argument does not say how to build it.
+Three problems run through the book, and each begins with an example small enough to work out by hand.
+
+The first is about handing out tasks. Suppose Ada is willing to do task~$1$ or task~$2$, and Ben is willing to do only task~$1$. If Ada takes task~$1$, nothing is left for Ben. If she takes task~$2$, both have a task they accept. With more students and more tasks, the same question is much harder: can every student be given a task they accept, with no task given to two students? Chapters~\ref{ch:matching} and~\ref{ch:hall} find exactly when the answer is yes. The result is Hall's matching theorem.
+
+The second is about repeating a rule. Start with the number $0$ and apply the rule ``add $1$, then halve'' again and again. The results are $0$, $\tfrac12$, $\tfrac34$, $\tfrac78$, and so on. They come closer and closer to $1$, which is the one number that the rule leaves unchanged. When does repeating a rule lead to an exact answer in this way, and how close are we after a given number of steps? Chapters~\ref{ch:limits} and~\ref{ch:contraction} answer with the contraction theorem.
+
+The third is about rows of plus and minus signs. Write a row of signs, and below it write a copy moved one place to the right:
+\[
+\begin{array}{ccccc}
++&+&+&-&\\
+ &+&+&+&-
+\end{array}
+\]
+In the three columns where the rows overlap, the signs agree twice and differ once. Can a row be chosen so that, however far the copy is moved, the agreements and the differences nearly balance? Chapter~\ref{ch:signs} follows this question to a problem about special matrices that has been open since the 1960s, and for which a proof was claimed in 2026.
+
+A fourth strand is finite probability (Chapter~\ref{ch:probability}). It rests on a simple observation: if the average of several numbers is $5$, then at least one of them is $5$ or more. In this way, computing an average can prove that an object with a desired property exists, even when the argument does not say how to build it.
 
 Most definitions are introduced as answers to problems, so that you can see why they are worded as they are. Major proofs appear first as plans, then as complete arguments, and finally as arguments you can modify and test, for instance by removing a hypothesis (one of the assumptions a theorem makes) and finding the step that breaks. Along the way the book collects eight \emph{habits}, short pieces of advice about making progress, each in a shaded box headed by its number and name. Habit~1, for example, is \emph{choose a representation that exposes the goal}: write your objects in a form in which what you want to prove can be seen, as when you write a number as $2k$, with $k$ an integer, to show that it is even.
 
