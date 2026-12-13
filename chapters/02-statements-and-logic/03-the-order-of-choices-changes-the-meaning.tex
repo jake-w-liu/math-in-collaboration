@@ -41,7 +41,7 @@ We prove that for every positive real number $\eps$, there is a positive integer
 \[
 \frac1N<\frac{1}{1/\eps}=\eps.
 \]
-The order of the quantifiers allows $N$ to depend on $\eps$, and it has to: a smaller tolerance may need a larger $N$. For instance, if $\eps=0.003$, then $1/\eps=333.33\ldots$, so $N=334$ works, with $1/334=0.002994\ldots$, while $N=333$ fails, because $1/333=0.003003\ldots$ is larger than $0.003$.
+The order of the quantifiers allows $N$ to depend on $\eps$. It must depend on $\eps$, because a smaller tolerance may need a larger $N$. For instance, if $\eps=0.003$, then $1/\eps=333.33\ldots$, so $N=334$ works, with $1/334=0.002994\ldots$, while $N=333$ fails, because $1/333=0.003003\ldots$ is larger than $0.003$.
 \end{example}
 
 \pauseq{Can a single positive integer $N$ satisfy $1/N<\eps$ for every positive $\eps$?}{No. Once $N$ is fixed, the skeptic may choose the positive number $\eps=1/(2N)$. Then $1/N=2\eps>\eps$, so $1/N<\eps$ fails. The claim in the question has the shape of (B): one $N$ is chosen before $\eps$. The true statement in Example~\ref{ch02:ex:archimedes} has the shape of (A): $N$ is chosen after $\eps$ is known.}
