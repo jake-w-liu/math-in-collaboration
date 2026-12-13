@@ -99,7 +99,7 @@ The lengths $b_n-a_n$ tend to $0$, because they are at most $(b_0-a_0)/2^n$ and 
 \[
 a_n\le a_k\le b_k\le b_n,
 \]
-so $0\le a_k-a_n\le b_n-a_n$ and $0\le b_n-b_k\le b_n-a_n$. Given $\eps>0$, choose $N$ with $b_n-a_n<\eps$ for every $n\ge N$. The same $N$ works for both sequences, after exchanging the two indices if necessary. Since $\RR$ is complete, they converge. Their limits are equal, because $b_n-a_n\to0$: by the triangle inequality, the distance between the two limits is smaller than every positive tolerance. Call the common limit $s$.
+so $0\le a_k-a_n\le b_n-a_n$ and $0\le b_n-b_k\le b_n-a_n$. Given $\eps>0$, choose $N$ with $b_n-a_n<\eps$ for every $n\ge N$. The same $N$ works for both sequences, after exchanging the two indices if necessary. Since $\RR$ is complete, they converge. Their limits are equal, because $b_n-a_n\to0$. To see this, call the limits $s$ and $t$, and let $\eps>0$. For every large enough $n$, each of the three distances $|s-a_n|$, $|a_n-b_n|=b_n-a_n$ and $|b_n-t|$ is less than $\eps/3$, so the triangle inequality, used twice, gives $|s-t|\le|s-a_n|+|a_n-b_n|+|b_n-t|<\eps$. A nonnegative number that is smaller than every positive tolerance must be $0$, since a positive number $r$ is not smaller than the tolerance $r$. So $t=s$, and $s$ is the common limit.
 
 We show that $s$ is an upper bound for $A$. If not, some $x\in A$ satisfies $x>s$. Since $b_n\to s$, there is an $n$ with $b_n<x$. But $b_n$ is an upper bound for $A$, and $x\in A$, a contradiction.
 
@@ -178,7 +178,7 @@ Now suppose $x_n\to L$. Let $\eps>0$. Eventually $L-\eps<x_n<L+\eps$. Hence, for
 \[
 L-\eps\le\liminf x_n\le\limsup x_n\le L+\eps.
 \]
-Since $\eps>0$ was arbitrary, both limits equal $L$.
+Since $\eps>0$ was arbitrary, both limits equal $L$: each is at distance at most $\eps$ from $L$ for every $\eps>0$, and a number at a positive distance $r$ from $L$ is not at distance at most $r/2$ from it.
 
 Conversely, suppose $\liminf x_n=\limsup x_n=L$. Let $\eps>0$. Since $U_N$ decreases to $L$, there is $N_1$ with $U_N<L+\eps$ for every $N\ge N_1$. Since $L_N$ increases to $L$, there is $N_2$ with $L_N>L-\eps$ for every $N\ge N_2$. Let $N=\max(N_1,N_2)$. For every $n\ge N$,
 \[
