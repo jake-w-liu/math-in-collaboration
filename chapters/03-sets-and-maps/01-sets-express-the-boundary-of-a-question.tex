@@ -11,7 +11,7 @@ A\cup B=\{1,2,3,4\},\qquad A\cap B=\{3\},\qquad A\setminus B=\{1,2\}.
 \]
 Order matters for a difference, since $B\setminus A=\{4\}$, but not for a union or an intersection.
 
-A union forgets where its members came from: the $3$ above appears once in $A\cup B$, although both sets supplied it. When that information matters, we use the \emph{disjoint union} $A\sqcup B$. It is the union of copies of $A$ and $B$ that have been made disjoint, for instance by tagging each member with the set it came from, so it remembers which set each member came from even when $A$ and $B$ overlap.
+A union forgets where its members came from: the $3$ above appears once in $A\cup B$, although both sets supplied it. When that information matters, we use the \emph{disjoint union} $A\sqcup B$. It is the union of copies of $A$ and $B$ that have been made disjoint, which means that the two copies have no member in common. Tagging each member with the set it came from is one way to do this, so the disjoint union remembers which set each member came from even when $A$ and $B$ overlap.
 
 To describe a set by a property instead of a list, we write $\{x\in A:P(x)\}$ for the set of members of $A$ that have the property $P$; read the colon as ``such that.'' For example, $\{n\in\ZZ:n\text{ is even}\}$ is the set of even integers, and $\{x\in\RR:x^2\le4\}$ is the interval $[-2,2]$, because $x^2\le4$ exactly when $-2\le x\le2$ (Section~\ref{sec:magnitude}).
 
