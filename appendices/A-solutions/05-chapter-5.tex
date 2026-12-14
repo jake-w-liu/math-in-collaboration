@@ -36,7 +36,7 @@ The second number of the last pair is $0$, so the algorithm stops and outputs $2
 \[
 \gcd(1071,462)=\gcd(462,147)=\gcd(147,21)=\gcd(21,0)=21.
 \]
-As a check, $1071=21\cdot51$ and $462=21\cdot22$. Notice that the answer is the last nonzero remainder, not the last quotient.}
+As a check, $1071=21\cdot51$ and $462=21\cdot22$. The answer is the last nonzero remainder, not the last quotient.}
 \sol{5.4}{No. As in Section~\ref{ch05:sec:invariant}, replace each plus sign by $1$ and each minus sign by $-1$, and consider the product of the five numbers. A legal move flips two signs, so it multiplies the product by $(-1)\cdot(-1)=1$. By induction on the number of moves, every row that can be reached has the starting product $1^5=1$. A row with exactly three minus signs and two plus signs has product $(-1)^3\cdot1^2=-1$, so no sequence of legal moves, however long, produces such a row.}
 \sol{5.5}{As in Section~\ref{ch05:sec:recurrence}, subtracting $1$ from both sides of the rule gives the halving rule $x_{n+1}-1=(x_n-1)/2$ for every $n\in\NN$. We prove $x_n-1=2^{-n}(x_0-1)$ by induction on $n$.
 
