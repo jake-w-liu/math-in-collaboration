@@ -1,15 +1,15 @@
 \section{Deriving a bound by removing a component}\label{ch10:sec:cs}
-How large can a dot product be, compared with the lengths of the two vectors? When $v=u$, the dot product $u\cdot u=\norm{u}_2^2$ is exactly the product $\norm{u}_2\norm{u}_2$ of the two lengths. A natural guess is that it can never be larger in size:
+How large can a dot product be, compared with the lengths of the two vectors? When $v=u$, the dot product $u\cdot u=\norm{u}_2^2$ is exactly the product $\norm{u}_2\norm{u}_2$ of the two lengths. A natural guess is that a dot product can never be larger in size than the product of the two lengths:
 \[
 |u\cdot v|\le\norm{u}_2\norm{v}_2.
 \]
-Test it on $u=(3,1)$ and $v=(1,1)$: here $u\cdot v=4$, $\norm{u}_2=\sqrt{10}$ and $\norm{v}_2=\sqrt2$. To compare $4$ with $\sqrt{10}\sqrt2$ without decimals, compare squares: $4^2=16\le20=(\sqrt{10}\sqrt2)^2$, so the guess holds here. Comparing squares is legitimate because, for nonnegative $p$ and $q$, $p\le q$ exactly when $p^2\le q^2$. Indeed, by the squaring rules of Section~\ref{sec:magnitude}, $0\le p\le q$ gives $p^2\le q^2$, while $p>q\ge0$ gives $p^2>q^2$, so $p^2\le q^2$ rules out $p>q$.
+Test it on $u=(3,1)$ and $v=(1,1)$: here $u\cdot v=4$, $\norm{u}_2=\sqrt{10}$ and $\norm{v}_2=\sqrt2$. To compare $4$ with $\sqrt{10}\sqrt2$ without decimals, compare squares: $4^2=16\le20=(\sqrt{10}\sqrt2)^2$, so the guess holds here. Comparing squares is allowed because, for nonnegative $p$ and $q$, $p\le q$ exactly when $p^2\le q^2$. Indeed, by the squaring rules of Section~\ref{sec:magnitude}, $0\le p\le q$ gives $p^2\le q^2$, while $p>q\ge0$ gives $p^2>q^2$, so $p^2\le q^2$ rules out $p>q$.
 
-One successful test proves nothing, of course. How could we find a reason that works for all vectors? Start from the fact that $u-tv$ has a nonnegative squared length for every real number $t$:
+One successful test proves nothing. How could we find a reason that works for all vectors? The only inequality we know for dot products is positivity, so start from the fact that $u-tv$ has a nonnegative squared length for every real number $t$:
 \[
 (u-tv)\cdot(u-tv)\ge0.
 \]
-Each $t$ gives an inequality, and it says the most when the squared length is as small as possible, so we choose $t$ to make $u-tv$ as short as possible. Geometrically, this happens when the leftover piece $u-tv$ meets the line through $v$ at a right angle. So we look for the $t$ that makes $u-tv$ orthogonal to $v$:
+Each $t$ gives an inequality, and the inequality says the most when the squared length is as small as possible. So we choose $t$ to make $u-tv$ as short as possible. Geometrically, this happens when the leftover piece $u-tv$ meets the line through $v$ at a right angle. So we look for the $t$ that makes $u-tv$ orthogonal to $v$:
 \[
 (u-tv)\cdot v=0.
 \]
@@ -17,7 +17,7 @@ By linearity in the first argument, this says $u\cdot v-t(v\cdot v)=0$. When $v\
 \[
 t=\frac{u\cdot v}{v\cdot v}.
 \]
-With this $t$, the vector $tv$ is called the \emph{component} of $u$ along $v$, and $u-tv$ is the \emph{residual}: what remains of $u$ after its component along $v$ is removed. In our example $t=4/2=2$, so the component is $2v=(2,2)$ and the residual is $(1,-1)$, which has dot product $1-1=0$ with $v$, as planned. In the picture it meets the dashed line through $v$ at a right angle.
+With this $t$, the vector $tv$ is called the \emph{component} of $u$ along $v$, and $u-tv$ is the \emph{residual}: what remains of $u$ after its component along $v$ is removed. In our example $t=4/2=2$, so the component is $2v=(2,2)$ and the residual is $(1,-1)$, which has dot product $1-1=0$ with $v$, as planned. In the picture, the residual meets the dashed line through $v$ at a right angle.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15,>=Stealth]
@@ -64,7 +64,7 @@ Add the fraction to both sides and multiply by the positive number $v\cdot v$:
 \[
 (u\cdot v)^2\le(u\cdot u)(v\cdot v)=\norm{u}_2^2\,\norm{v}_2^2.
 \]
-Finally, $|u\cdot v|$ and $\norm{u}_2\norm{v}_2$ are nonnegative numbers whose squares are $(u\cdot v)^2$ (because $|a|^2=a^2$ for every real $a$) and $\norm{u}_2^2\norm{v}_2^2$. Nonnegative numbers compare in the same way as their squares, so $|u\cdot v|\le\norm{u}_2\norm{v}_2$.
+Finally, $|u\cdot v|$ and $\norm{u}_2\norm{v}_2$ are nonnegative numbers. Their squares are $(u\cdot v)^2$, because $|a|^2=a^2$ for every real $a$, and $\norm{u}_2^2\norm{v}_2^2$. Nonnegative numbers compare in the same way as their squares, so $|u\cdot v|\le\norm{u}_2\norm{v}_2$.
 \end{proof}
 
 \subsection*{When does equality hold?}
@@ -73,7 +73,7 @@ When is $|u\cdot v|$ exactly equal to $\norm{u}_2\norm{v}_2$? For $v\ne0$, the p
  (u\cdot u)(v\cdot v)-(u\cdot v)^2
  =(v\cdot v)\,\norm{u-tv}_2^2.
 \]
-The left side is the gap between the two sides of the squared inequality, and since nonnegative numbers are equal exactly when their squares are, equality holds in the theorem exactly when this gap is zero. As $v\cdot v>0$, that happens exactly when $\norm{u-tv}_2=0$, that is, when the residual $u-tv$ is the zero vector, or $u=tv$. So if equality holds, $u$ is a multiple of $v$. Conversely, if $u=sv$ for some number $s$, then $t=\bigl((sv)\cdot v\bigr)/(v\cdot v)=s$, so the residual $u-sv$ is zero, the gap is zero, and equality holds. For example, $u=(2,2)=2v$ with $v=(1,1)$ gives $u\cdot v=4$ and $\norm{u}_2\norm{v}_2=\sqrt8\sqrt2=4$. When $v=0$, both sides are zero for every $u$. Altogether, equality holds exactly when $v=0$ or $u$ is a scalar multiple of $v$.
+The left side is the gap between the two sides of the squared inequality. Nonnegative numbers are equal exactly when their squares are, so equality holds in the theorem exactly when this gap is zero. Because $v\cdot v>0$, the gap is zero exactly when $\norm{u-tv}_2=0$, that is, when the residual $u-tv$ is the zero vector, or $u=tv$. So if equality holds, $u$ is a multiple of $v$. Conversely, if $u=sv$ for some number $s$, then $t=\bigl((sv)\cdot v\bigr)/(v\cdot v)=s$, so the residual $u-sv$ is zero, the gap is zero, and equality holds. For example, $u=(2,2)=2v$ with $v=(1,1)$ gives $u\cdot v=4$ and $\norm{u}_2\norm{v}_2=\sqrt8\sqrt2=4$. When $v=0$, both sides are zero for every $u$. Altogether, equality holds exactly when $v=0$ or $u$ is a scalar multiple of $v$.
 
 Section~\ref{ch09:sec:taste} recommended asking what happens when an inequality holds with equality. Here the answer also shows that the bound cannot be improved: when $u=v\ne0$, both sides equal $\norm{v}_2^2$, so no constant factor smaller than $1$, such as $0.9$, can be placed in front of the right-hand side.
 
@@ -88,7 +88,7 @@ In the plane, walking from one point to another by way of a third is never short
  &\le\norm{u}_2^2+2\norm{u}_2\norm{v}_2+\norm{v}_2^2\\
  &=(\norm{u}_2+\norm{v}_2)^2.
 \end{align*}
-The first inequality holds because every real number $a$ satisfies $a\le|a|$ (if $a\ge0$ they are equal, and if $a<0$ then $a<0\le|a|$), and the second is Cauchy--Schwarz. Both $\norm{u+v}_2$ and $\norm{u}_2+\norm{v}_2$ are nonnegative, and nonnegative numbers compare in the same way as their squares. We obtain the \emph{triangle inequality}
+The first inequality holds because every real number $a$ satisfies $a\le|a|$: if $a\ge0$ they are equal, and if $a<0$ then $a<0\le|a|$. The second inequality is Cauchy--Schwarz. Both $\norm{u+v}_2$ and $\norm{u}_2+\norm{v}_2$ are nonnegative, and nonnegative numbers compare in the same way as their squares. We obtain the \emph{triangle inequality}
 \[
  \norm{u+v}_2\le\norm{u}_2+\norm{v}_2.
 \]
