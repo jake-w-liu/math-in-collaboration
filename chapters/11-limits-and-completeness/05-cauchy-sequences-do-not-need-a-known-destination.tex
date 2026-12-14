@@ -1,5 +1,5 @@
 \section{Cauchy sequences do not need a known destination}\label{ch11:sec:cauchy}
-To prove that a sequence converges, the definition asks us to name the limit first, and often we do not know it. In Chapter~\ref{ch:contraction}, for example, a sequence is produced by applying the same rule again and again, and the point it approaches is exactly the unknown we are trying to find. The following condition, named after the French mathematician Augustin-Louis Cauchy (1789--1857), speaks only about the terms themselves.
+To prove that a sequence converges, the definition asks us to name the limit first, and often we do not know it. In Chapter~\ref{ch:contraction}, for example, a sequence is produced by applying the same rule again and again, and the point it approaches is exactly the unknown we are trying to find. The following condition speaks only about the terms themselves. It is named after the French mathematician Augustin-Louis Cauchy (1789--1857).
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Cauchy sequence]\label{ch11:def:cauchy}
 A sequence $x_0,x_1,x_2,\ldots$ in a metric space $(X,d)$ is a \emph{Cauchy sequence} if, for every tolerance $\eps>0$, there is a threshold $N$ such that any two terms from $x_N$ onward are less than $\eps$ apart:
@@ -35,7 +35,7 @@ A sequence whose consecutive terms get closer and closer need not be Cauchy. Con
 \[
 s_0=0,\qquad s_n=1+\frac12+\frac13+\cdots+\frac1n=\sum_{j=1}^n\frac1j\quad(n\ge1).
 \]
-Each step adds one more term, so $s_{n+1}-s_n=1/(n+1)$, and Section~\ref{ch11:sec:convergence} showed that these step sizes tend to $0$. Yet the sums do not settle down. For $n\ge1$, the difference $s_{2n}-s_n=\frac1{n+1}+\cdots+\frac1{2n}$ has $n$ terms, each at least the smallest one, $1/(2n)$. For instance, $s_8-s_4=\frac15+\frac16+\frac17+\frac18\ge4\cdot\frac18=\frac12$. In general,
+Each step adds one more term, so $s_{n+1}-s_n=1/(n+1)$, and Section~\ref{ch11:sec:convergence} showed that these step sizes tend to $0$. Yet the sums do not stay close together. For instance, $s_8-s_4=\frac15+\frac16+\frac17+\frac18\ge4\cdot\frac18=\frac12$. In the same way, for $n\ge1$, the difference $s_{2n}-s_n=\frac1{n+1}+\cdots+\frac1{2n}$ has $n$ terms, each at least the smallest one, $1/(2n)$. So
 \[
 s_{2n}-s_n=\sum_{j=n+1}^{2n}\frac1j\ge n\cdot\frac1{2n}=\frac12.
 \]

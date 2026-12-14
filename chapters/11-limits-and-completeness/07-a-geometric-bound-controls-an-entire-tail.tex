@@ -1,5 +1,5 @@
 \section{A geometric bound controls an entire tail}\label{ch11:sec:geometric}
-The harmonic sums of Section~\ref{ch11:sec:cauchy} failed to be Cauchy because their steps, though small, added up to a lot. Steps that shrink by a fixed factor at every stage cannot add up to much, and the tool that shows this is the finite geometric sum.
+The harmonic sums of Section~\ref{ch11:sec:cauchy} failed to be Cauchy because their steps, though small, added up to a lot. Steps that shrink by a fixed factor at every stage cannot add up to much, and the tool that shows this is the finite geometric sum, a sum of consecutive powers of one number.
 
 \subsection*{The finite geometric sum}
 Let $q$ be a real number with $q\ne1$, and let $r$ be a positive integer. Then
@@ -17,7 +17,7 @@ From now on let $0<q<1$. We need sums that start at a later power. For integers 
 \[
 \sum_{j=n}^{m-1}q^j=q^n\bigl(1+q+\cdots+q^{m-n-1}\bigr)=q^n\,\frac{1-q^{m-n}}{1-q}\le\frac{q^n}{1-q}.
 \]
-The final inequality holds because $q^{m-n}>0$, so $1-q^{m-n}<1$, and $q^n/(1-q)>0$. The bound does not depend on $m$: however many terms we add, a sum of consecutive powers starting at $q^n$ never exceeds $q^n/(1-q)$. We call this the \emph{geometric tail bound}.
+The final inequality holds because $q^{m-n}>0$, so $1-q^{m-n}<1$, and because $q^n/(1-q)>0$, so multiplying by it keeps the direction of the inequality. The bound does not depend on $m$: however many terms we add, a sum of consecutive powers starting at $q^n$ never exceeds $q^n/(1-q)$. We call this the \emph{geometric tail bound}.
 
 \subsection*{Powers of a number between zero and one tend to zero}
 The bound $q^n/(1-q)$ is useful only if $q^n\to0$. Section~\ref{ch11:sec:convergence} handled $q=1/2$ by proving $2^n\ge n+1$. For general $0<q<1$, we imitate that proof with $1/q$ in place of $2$. Put $c=1/q-1$. Since $1/q>1$, we have $c>0$, and $1/q=1+c$. We prove by induction that
@@ -36,7 +36,7 @@ because $nc^2\ge0$. This is the inequality for $n+1$. Since $q^n=1/(1+c)^n$, tak
 Now let $\eps>0$ be given, and use the Archimedean property to choose a positive integer $N>1/(c\eps)$. If $n\ge N$, then $1+nc>nc\ge Nc>1/\eps$, where the last step multiplies $N>1/(c\eps)$ by $c>0$. Taking reciprocals once more gives $q^n\le1/(1+nc)<\eps$. This proves $q^n\to0$. The closer $q$ is to $1$, the smaller $c$ is, and the larger the threshold that this recipe gives.
 
 \subsection*{Geometrically shrinking steps give a Cauchy sequence}
-We can now combine the two ingredients: a tail bound that does not depend on where the sum stops, and powers that tend to zero.
+We can now combine the geometric tail bound with the fact that the powers tend to zero.
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch11:prop:geometric-cauchy}
 Let $x_0,x_1,x_2,\ldots$ be a sequence in a metric space $(X,d)$, and suppose there are numbers $D\ge0$ and $0<q<1$ such that
@@ -60,13 +60,13 @@ d(x_{m+1},x_n)\le d(x_{m+1},x_m)+d(x_m,x_n)\le d(x_{m+1},x_m)+\sum_{j=n}^{m-1}d(
 \]
 which is the claim for $m+1$.
 
-\emph{Step 2: a bound for the whole tail.} For $m>n$, Step~1, the assumed bounds on the steps and the geometric tail bound give
+\emph{Step 2: a bound for the whole tail.} For $m>n$, we combine three facts: Step~1, the assumed bounds on the steps, and the geometric tail bound. They give
 \[
 d(x_m,x_n)\le\sum_{j=n}^{m-1}d(x_{j+1},x_j)\le\sum_{j=n}^{m-1}Dq^j=D\sum_{j=n}^{m-1}q^j\le\frac{Dq^n}{1-q}.
 \]
 The last step multiplies the geometric tail bound by $D$, which keeps the inequality in the same direction because $D\ge0$.
 
-\emph{Step 3: the Cauchy condition.} Let $\eps>0$. If $D=0$, Step~2 gives $d(x_m,x_n)\le0$, hence $d(x_m,x_n)=0$, for all $m>n$; so all the terms are equal, and the threshold $N=0$ works. Now let $D>0$. Since $q^n\to0$ and $\eps(1-q)/D>0$, there is a threshold $N$ such that $q^n<\eps(1-q)/D$, that is, $Dq^n/(1-q)<\eps$, for every $n\ge N$. Take any two indices $m,n\ge N$. If $m=n$, their distance is $0<\eps$. Otherwise, by symmetry of $d$, we may name them so that $m>n$, and Step~2 gives $d(x_m,x_n)\le Dq^n/(1-q)<\eps$. So the sequence is Cauchy.
+\emph{Step 3: the Cauchy condition.} Let $\eps>0$. If $D=0$, Step~2 gives $d(x_m,x_n)\le0$, hence $d(x_m,x_n)=0$, for all $m>n$. So all the terms are equal, and the threshold $N=0$ works. Now let $D>0$. Since $q^n\to0$ and $\eps(1-q)/D>0$, there is a threshold $N$ such that $q^n<\eps(1-q)/D$, that is, $Dq^n/(1-q)<\eps$, for every $n\ge N$. Take any two indices $m,n\ge N$. If $m=n$, their distance is $0<\eps$. Otherwise, by symmetry of $d$, we may name them so that $m>n$, and Step~2 gives $d(x_m,x_n)\le Dq^n/(1-q)<\eps$. So the sequence is Cauchy.
 \end{proof}
 
-The bound $Dq^n/(1-q)$ in Step~2 involves $n$ but not $m$, so a single choice of $n$ controls the whole tail from $x_n$ onward. If the space is complete, as the real line and every closed interval are, the sequence also has a limit in the space. This combination of a geometric bound on the steps with completeness is the heart of the contraction theorem in Chapter~\ref{ch:contraction}. Before turning to that theorem, we use completeness once more, to describe the edge of a set of real numbers, and then look at the maps that respect limits.
+The bound $Dq^n/(1-q)$ in Step~2 involves $n$ but not $m$, so a single choice of $n$ controls the whole tail from $x_n$ onward. If the space is complete, as the real line and every closed interval are, the sequence also has a limit in the space. The contraction theorem in Chapter~\ref{ch:contraction} is proved by this combination of a geometric bound on the steps with completeness. Two more sections come first: one on the edge of a set of real numbers, and one on continuous maps.
