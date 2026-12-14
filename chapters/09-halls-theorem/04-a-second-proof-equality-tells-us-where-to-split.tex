@@ -1,5 +1,5 @@
 \section{A second proof: equality tells us where to split}\label{ch09:sec:inductive}
-The constructive proof leaned on a procedure. A second proof, by strong induction, needs no search at all. It brings out an idea that is useful far beyond matchings: pay special attention to the cases in which an inequality holds with equality. Throughout this section, $G$ is a finite bipartite graph with parts $L$ and $R$.
+The constructive proof relied on a procedure. A second proof, by strong induction, needs no search. It brings out an idea that is useful far beyond matchings: pay special attention to the cases in which an inequality holds with equality. Throughout this section, $G$ is a finite bipartite graph with parts $L$ and $R$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Tight group]\label{ch09:def:tight}
@@ -13,7 +13,7 @@ Why do tight groups matter? Suppose that $S$ is tight and that a full assignment
 
 For an induction, both pieces must be smaller than the original problem. A subset $S$ of $L$ is called \emph{proper} if $S\ne L$, and we then write $S\subsetneq L$. If $S$ is nonempty and proper, then $|S|<|L|$, because some student of $L$ lies outside $S$, and $|L\setminus S|=|L|-|S|<|L|$, because $|S|>0$.
 
-\noindent\textit{Proof plan.} Use strong induction on the number of students. If some nonempty proper group $S$ is tight, split the problem as just described. If no nonempty proper group is tight, every such group has at least one spare task. This spare capacity makes it safe to give any one student any task that student accepts, and we show that the smaller problem that remains still satisfies Hall's condition.
+\noindent\textit{Proof plan.} Use strong induction on the number of students. If some nonempty proper group $S$ is tight, split the problem as just described. If no nonempty proper group is tight, every such group has at least one spare task. The spare tasks make it safe to give any one student any task that student accepts, and we show that the smaller problem that remains still satisfies Hall's condition.
 
 \subsection*{The two cases in small examples}
 Here is the first case of the plan at work. Four students have the options
@@ -40,9 +40,9 @@ For a group $T$ of remaining students, write
 \[
 N'(T)=N(T)\setminus N(S)
 \]
-for the set of tasks that someone in $T$ still accepts once the tasks of $N(S)$ are removed (the mark $'$, read ``prime'', shows that $N'(T)$ belongs to the smaller problem). For $T=\{c\}$, the set $N(T)=\{2,3\}$ loses task~$2$, and $N'(T)=\{3\}$. Why must some task of $c$ survive? Not because of Hall's condition for $T$ alone: $|N(c)|\ge1$ would still hold if $c$ accepted only task~$2$, leaving $c$ nothing. What helps is Hall's condition for the combined group $S\cup T=\{a,b,c\}$: it accepts at least three tasks, and only two of them can lie in $N(S)=\{1,2\}$, so it accepts some task outside $N(S)$. No student of $S$ accepts that task, so $c$ does. The general proof shows $|N'(T)|\ge|T|$ for every group $T$ of remaining students in the same way.
+for the set of tasks that someone in $T$ still accepts once the tasks of $N(S)$ are removed. The mark $'$, read ``prime'', shows that $N'(T)$ belongs to the smaller problem. For $T=\{c\}$, the set $N(T)=\{2,3\}$ loses task~$2$, and $N'(T)=\{3\}$. Why must some task of $c$ survive? Hall's condition for $T$ alone is not the reason: $|N(c)|\ge1$ would still hold if $c$ accepted only task~$2$, and then $c$ would be left with nothing. What helps is Hall's condition for the combined group $S\cup T=\{a,b,c\}$. This group accepts at least three tasks, and only two of them can lie in $N(S)=\{1,2\}$, so it accepts some task outside $N(S)$. No student of $S$ accepts that task, so $c$ does. The general proof shows $|N'(T)|\ge|T|$ for every group $T$ of remaining students in the same way.
 
-Here is the second case of the plan. Let $N(a)=\{1,2\}$ and $N(b)=\{2,3\}$. The nonempty proper groups $\{a\}$ and $\{b\}$ each accept one task more than they need, so neither is tight. The plan lets us give $a$ any task it accepts, even the inconsiderate choice of task~$2$, which $b$ also wants: then $b$ still has task~$3$, and $\{a\text{--}2,\ b\text{--}3\}$ is a full assignment. The spare task of the group $\{b\}$ absorbs the loss of task~$2$.
+Here is the second case of the plan. Let $N(a)=\{1,2\}$ and $N(b)=\{2,3\}$. The nonempty proper groups $\{a\}$ and $\{b\}$ each accept one task more than they need, so neither is tight. The plan lets us give $a$ any task it accepts, even the inconsiderate choice of task~$2$, which $b$ also accepts. Then $b$ still has task~$3$, and $\{a\text{--}2,\ b\text{--}3\}$ is a full assignment. The spare task of the group $\{b\}$ absorbs the loss of task~$2$.
 
 \subsection*{The inductive proof}
 We prove the sufficient direction of Theorem~\ref{thm:hall} by strong induction on the number of students (Section~\ref{ch05:sec:not-circular}). For each natural number $n$, let $P(n)$ be the statement:
@@ -78,7 +78,7 @@ Every member of $N(S)\cup N(T)$ lies in exactly one of the two disjoint sets $N(
 \]
 Now we use tightness. Substitute $|N(S)|=|S|$ and subtract $|S|$ from both sides to obtain $|N'(T)|\ge|T|$. This holds for every $T\subseteq L\setminus S$, including $T=\varnothing$. So $G_2$ satisfies Hall's condition. Since $S$ is nonempty, $G_2$ has $n-|S|<n$ students, and the induction hypothesis $P(n-|S|)$ gives a matching $M_2$ of $G_2$ that saturates $L\setminus S$.
 
-\emph{Combining the two matchings.} The edges of $G_1$ and of $G_2$ are edges of $G$. Every edge of $M_1$ joins a student of $S$ to a task of $N(S)$, and every edge of $M_2$ joins a student of $L\setminus S$ to a task of $R\setminus N(S)$, so no vertex lies both on an edge of $M_1$ and on an edge of $M_2$. Within each of the two matchings, no two edges share an endpoint either. Hence $M_1\cup M_2$ is a matching of $G$. Every student of $L$ lies in $S$ or in $L\setminus S$, so it is matched by $M_1$ or by $M_2$. Thus $M_1\cup M_2$ saturates $L$.
+\emph{Combining the two matchings.} The edges of $G_1$ and of $G_2$ are edges of $G$. Every edge of $M_1$ joins a student of $S$ to a task of $N(S)$, and every edge of $M_2$ joins a student of $L\setminus S$ to a task of $R\setminus N(S)$. So no vertex lies both on an edge of $M_1$ and on an edge of $M_2$. Within each of the two matchings, no two edges share an endpoint either. Hence $M_1\cup M_2$ is a matching of $G$. Every student of $L$ lies in $S$ or in $L\setminus S$, so it is matched by $M_1$ or by $M_2$. Thus $M_1\cup M_2$ saturates $L$.
 
 \textbf{Case 2: no nonempty proper subset of $L$ is tight.} Let $S$ be a nonempty proper subset of $L$. Condition~\eqref{eq:hall} gives $|N(S)|\ge|S|$, and $|N(S)|\ne|S|$ because $S$ is not tight, so $|N(S)|>|S|$. Both sides are integers, and an integer larger than the integer $|S|$ is at least $|S|+1$ (Exercise~\ref{ex:9.4}). Therefore
 \[
@@ -86,7 +86,7 @@ Now we use tightness. Substitute $|N(S)|=|S|$ and subtract $|S|$ from both sides
 \]
 Since $n\ge1$, we can choose a student $x\in L$; any student will do. Condition~\eqref{eq:hall} for the group $\{x\}$ gives $|N(x)|\ge1$, so $x$ accepts at least one task $y$. Let $G'$ be the graph obtained from $G$ by deleting the student $x$, the task $y$, and every edge at $x$ or at $y$. Its left part $L\setminus\{x\}$ has $n-1$ students, and its right part is $R\setminus\{y\}$.
 
-We check Hall's condition for $G'$. Let $T\subseteq L\setminus\{x\}$. If $T=\varnothing$, the condition $0\ge0$ holds. Otherwise, note that $G'$ has lost only the edges of $G$ at $x$ and at $y$, and the edges at $x$ do not touch $T$, because $x\notin T$. So a task is joined to $T$ in $G'$ exactly when it lies in $N(T)$ and is not $y$. The set of these tasks is $N(T)\setminus\{y\}$. The set $T$ is nonempty, and it is a proper subset of $L$ because it does not contain $x$. So $|N(T)|\ge|T|+1$. Removing the single task $y$ removes at most one member of $N(T)$, so
+We check Hall's condition for $G'$. Let $T\subseteq L\setminus\{x\}$. If $T=\varnothing$, the condition $0\ge0$ holds. Otherwise, $G'$ has lost only the edges of $G$ at $x$ and at $y$, and the edges at $x$ do not touch $T$, because $x\notin T$. So a task is joined to $T$ in $G'$ exactly when it lies in $N(T)$ and is not $y$. The set of these tasks is $N(T)\setminus\{y\}$. The set $T$ is nonempty, and it is a proper subset of $L$ because it does not contain $x$. So $|N(T)|\ge|T|+1$. Removing the single task $y$ removes at most one member of $N(T)$, so
 \[
 |N(T)\setminus\{y\}|\ge |N(T)|-1\ge |T|.
 \]
