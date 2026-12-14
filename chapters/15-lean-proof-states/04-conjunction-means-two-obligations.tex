@@ -23,6 +23,6 @@ theorem and_swap_two_goals (P Q : Prop) :
   exact h.left
 \end{lstlisting}
 \end{minipage}\par
-The tactic \code{constructor} applies \code{And.intro} without supplying its inputs, and each missing input becomes a goal of its own: \code{And Q P} is replaced by the goals $Q$ and $P$, which the infoview labels \code{case left} and \code{case right}. Each \code{exact} closes the first goal still open. Without the last line, Lean reports the error ``unsolved goals'' at the word \code{by}, where the proof begins, and displays the open goal $P$.
+The tactic \code{constructor} applies \code{And.intro} without supplying its inputs, and each missing input becomes a goal of its own. So \code{And Q P} is replaced by the goals $Q$ and $P$, which the infoview labels \code{case left} and \code{case right}. Each \code{exact} closes the first goal still open. Without the last line, Lean reports the error ``unsolved goals'' at the word \code{by}, where the proof begins, and displays the open goal $P$.
 
-This is the formal counterpart of a paper proof that must establish two set containments (Section~\ref{ch03:sec:sets}), or both directions of an ``if and only if'' (Section~\ref{ch02:sec:implication}). After a long first half it is easy to feel finished. Lean never has that feeling: it tracks every open goal, while on paper we must keep the list ourselves.
+A proof with two goals is the formal counterpart of a paper proof that must establish two set containments (Section~\ref{ch03:sec:sets}), or both directions of an ``if and only if'' (Section~\ref{ch02:sec:implication}). After a long first half it is easy to feel finished. Lean never has that feeling: it tracks every open goal, while on paper we must keep the list ourselves.

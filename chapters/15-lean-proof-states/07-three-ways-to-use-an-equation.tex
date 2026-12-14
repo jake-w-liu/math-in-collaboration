@@ -1,5 +1,5 @@
 \section{Three ways to use an equation}\label{ch15:sec:equality}
-Most proofs do something with an equation sooner or later, and Lean offers three ways to do it. The first is to apply the same function to both sides: if $x=y$, then $f(x)=f(y)$. In Lean, if \code{h} proves \code{x = y}, then \code{congrArg f h} proves \code{f x = f y}. The name is short for ``congruence in the argument,'' the \emph{argument} of a function being its input. This works for every function. Injectivity goes the other way, from $f(x)=f(y)$ to $x=y$, and holds only for some functions: squaring on $\RR$ sends $1$ and $-1$ to the same output (Section~\ref{ch03:sec:injsurj}).
+Most proofs do something with an equation sooner or later, and Lean offers three ways to do it. The first is to apply the same function to both sides: if $x=y$, then $f(x)=f(y)$. In Lean, if \code{h} proves \code{x = y}, then \code{congrArg f h} proves \code{f x = f y}. The name is short for ``congruence in the argument,'' the \emph{argument} of a function being its input. Applying a function to both sides works for every function. Injectivity goes the other way, from $f(x)=f(y)$ to $x=y$, and holds only for some functions: squaring on $\RR$ sends $1$ and $-1$ to the same output (Section~\ref{ch03:sec:injsurj}).
 
 The second way is to substitute. If \code{h : a = b}, the tactic \code{rw [h]} rewrites the goal, replacing every occurrence of the left side \code{a} by the right side \code{b}. Afterwards \code{rw} tries \code{rfl} by itself, so a goal that has become an equation with identical sides is closed at once:
 \par\noindent\begin{minipage}{\linewidth}
@@ -25,7 +25,7 @@ theorem left_inverse_inj {A B : Type}
 \end{lstlisting}
 \end{minipage}\par
 
-The hypothesis \code{h} says that $g(f(x))=x$ for every $x$; Lean infers that $x$ ranges over \code{A}, because \code{f} is applied to it. Since functions are equal when they agree at every input (Section~\ref{ch03:sec:functions}), this is the condition $g\circ f=\id_A$ of Exercise~\ref{ex:3.5}, stated one input at a time. (The exercise calls the left inverse $h$; here \code{h} names the hypothesis.) As in Section~\ref{ch15:sec:injcomp}, \code{intro x y hxy} introduces \code{x}, \code{y} and \code{hxy : f x = f y}, leaving the goal \code{x = y}. The \code{calc} block is the Lean form of the chain
+The hypothesis \code{h} says that $g(f(x))=x$ for every $x$; Lean infers that $x$ ranges over \code{A}, because \code{f} is applied to it. Since functions are equal when they agree at every input (Section~\ref{ch03:sec:functions}), this is the condition $g\circ f=\id_A$ of Exercise~\ref{ex:3.5}, stated one input at a time. The exercise calls the left inverse $h$, but here \code{h} names the hypothesis. As in Section~\ref{ch15:sec:injcomp}, \code{intro x y hxy} introduces \code{x}, \code{y} and \code{hxy : f x = f y}, leaving the goal \code{x = y}. The \code{calc} block is the Lean form of the chain
 \[
 x=g(f(x))=g(f(y))=y,
 \]

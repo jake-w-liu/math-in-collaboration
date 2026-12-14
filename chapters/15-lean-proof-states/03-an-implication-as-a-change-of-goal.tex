@@ -1,5 +1,5 @@
 \section{An implication as a change of goal}\label{ch15:sec:implication}
-Our first proof with more than one step proves an implication. Suppose $P$, $Q$ and $R$ are propositions such that $P\Rightarrow Q$ and $Q\Rightarrow R$, and we want to prove $P\Rightarrow R$. The paper proof has three short steps. Assume $P$. Then $Q$ holds, because $P\Rightarrow Q$. Then $R$ holds, because $Q\Rightarrow R$. Here is the same proof in Lean:
+Our first proof with more than one step proves an implication. Suppose $P$, $Q$ and $R$ are propositions such that $P\Rightarrow Q$ and $Q\Rightarrow R$, and we want to prove $P\Rightarrow R$. The paper proof has three short steps: assume $P$; then $Q$ holds, because $P\Rightarrow Q$; then $R$ holds, because $Q\Rightarrow R$. Here is the same proof in Lean:
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 theorem implication_chain (P Q R : Prop)
@@ -10,12 +10,12 @@ theorem implication_chain (P Q R : Prop)
 \end{lstlisting}
 \end{minipage}\par
 
-Read the statement first. Several names before one colon, as in \code{(P Q R : Prop)}, are declared at once. So the parameters are three propositions and two hypotheses, \code{hpq} and \code{hqr}, and the claim is \code{P -> R}. Like the results of Section~\ref{ch04:sec:promises}, the theorem is a promise: supply three propositions and proofs of the two implications, and it delivers a proof of \code{P -> R}.
+Read the statement first. Several names before one colon, as in \code{(P Q R : Prop)}, all receive the same type. So the parameters are three propositions and two hypotheses, \code{hpq} and \code{hqr}, and the claim is \code{P -> R}. Like the results of Section~\ref{ch04:sec:promises}, the theorem is a promise: supply three propositions and proofs of the two implications, and it delivers a proof of \code{P -> R}.
 
 Now for the proof. The statement that remains to be proved is called the \emph{goal}, the ``still to show'' entry of Section~\ref{ch04:sec:directions}. At the start, it is the claim \code{P -> R}, and each of the three tactics changes the state.
 \begin{itemize}
 \item \code{intro hp} does what ``assume $P$'' does on paper: it adds a proof \code{hp} of $P$ to the available facts and leaves the goal \code{R}.
-\item \code{have hq : Q := hpq hp} records an intermediate fact: its name, its type, and, after \code{:=}, its proof, the rule \code{hpq} applied to \code{hp}.
+\item \code{have hq : Q := hpq hp} records an intermediate fact. It gives the fact's name, then its type, and after \code{:=} its proof, which is the rule \code{hpq} applied to \code{hp}.
 \item \code{exact hqr hq} says that \code{hqr hq}, the rule $Q\Rightarrow R$ applied to \code{hq}, proves exactly the current goal \code{R}. Lean accepts it, and no goal remains.
 \end{itemize}
 The table records the proof state after each step.
