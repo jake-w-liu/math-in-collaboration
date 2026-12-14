@@ -1,5 +1,5 @@
 \section{The prerequisite map after the work is done}\label{ch17:sec:map}
-The assistant's list of prerequisites in Section~\ref{ch17:sec:start} was incomplete. First lists usually are, whoever writes them. This one did not mention the diameter bound for balls, used in Step~1, or explain why nested selections make the chosen terms a Cauchy sequence, the argument of Step~3. Such gaps turn up when you rebuild a proof line by line, and finding them is part of the method: add each missing step to the map, learn it, and return to the argument. A list of prerequisites deserves your trust only once you have used it to rebuild the proof.
+The assistant's list of prerequisites in Section~\ref{ch17:sec:start} was incomplete. First lists usually are, whoever writes them. This one did not mention the diameter bound for balls, which Step~1 uses. It also did not explain why nested selections make the chosen terms a Cauchy sequence, which is the argument of Step~3. Such gaps appear when you rebuild a proof line by line, and finding them is part of the method: add each missing step to the map, learn it, and return to the argument. A list of prerequisites deserves your trust only once you have used it to rebuild the proof.
 
 Here is the completed map.
 \begin{center}
@@ -23,7 +23,7 @@ The facts not proved here came from Chapter~\ref{ch:limits} (the triangle inequa
 \subsection*{Check what you have learned, not only what you can name}
 Here is a four-part check of whether you have learned a new concept well enough for the proof at hand, carried out for total boundedness.
 \begin{enumerate}
-\item \emph{State the problem the concept solves.} At every scale, the proof must split the infinitely many indices into finitely many groups whose terms are close together. Total boundedness provides, for any radius, finitely many balls of that radius covering the space, and the balls give the groups.
+\item \emph{State the problem the concept solves.} At every stage, the proof must split the infinitely many indices into finitely many groups whose terms are close together. Total boundedness provides, for any radius, finitely many balls of that radius covering the space, and the balls give the groups.
 \item \emph{State the definition with its quantifiers in the right order.} The radius comes first. The list of centers may depend on the radius, but for that radius one list must cover every point.
 \item \emph{Test it on examples near the boundary.} The discrete metric on $\NN$ shows that a bound on all distances does not give finite covers by small balls. The interval $(0,1)$ shows that finite covers by small balls do not provide the missing limits.
 \item \emph{Return to the exact line of the proof where the concept is used,} here the beginning of each stage of Step~1, and explain it. Why must the cover be finite? Because Lemma~\ref{ch17:lem:pigeonhole} applies only to finitely many sets: with infinitely many balls, each might contain just one term, as in the discrete metric on $\NN$, and no ball would keep infinitely many indices.
@@ -34,8 +34,8 @@ If you can recite the definition but cannot explain that line, you have not yet 
 For an unfamiliar paper, mark each entry of the map with its status, using the labels of ``Keeping track of evidence'' in \emph{To the reader} and one new label, \emph{borrowed}.
 \begin{itemize}
 \item \emph{Understood:} the entry passes the four-part check above, and you can use it in a slightly different setting. After studying $[0,1]$, proving that every interval $[a,b]$ is totally bounded (Exercise~\ref{ex:17.4}) is a small test of this kind.
-\item \emph{Can follow:} you can check each step but could not yet explain the entry, or use it in a new setting, on your own. You might check every line of the proof of Lemma~\ref{ch17:lem:pigeonhole} and still be unable to say, without looking, which line would fail with infinitely many sets $A_i$.
+\item \emph{Can follow:} you can check each step, but on your own you could not yet explain the entry or use it in a new setting. You might check every line of the proof of Lemma~\ref{ch17:lem:pigeonhole} and still be unable to say, without looking, which line would fail with infinitely many sets $A_i$.
 \item \emph{Borrowed:} you use the result without having studied its proof. You must still check that its hypotheses hold and that its conclusion is exactly what you need; learning its proof can be a separate task. Here the completeness of the real line is borrowed: Chapter~\ref{ch:limits} accepted it as a starting fact, and the completeness of $[-1,2]$ in Section~\ref{ch17:sec:proof} rests on it.
-\item \emph{Open:} you cannot yet follow the entry, which records exactly what remains to be learned, like much of the research record of Section~\ref{ch17:sec:research}.
+\item \emph{Open:} you cannot yet follow the entry. It records exactly what remains to be learned. Much of the reading record of Section~\ref{ch17:sec:research} is open.
 \end{itemize}
 A map may contain borrowed results and open entries, as long as it labels them clearly.

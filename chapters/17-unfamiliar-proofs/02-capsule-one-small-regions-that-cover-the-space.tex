@@ -1,5 +1,5 @@
 \section{Capsule one: small regions that cover the space}\label{ch17:sec:balls}
-The first missing piece is a way to describe a whole metric space, at any desired precision, by finitely many small regions called balls.
+The first fact on the assistant's list is that finitely many small regions, called balls, cover the whole space, however small we ask the regions to be.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Ball]\label{ch17:def:ball}
@@ -12,7 +12,7 @@ Let $(X,d)$ be a metric space, let $c\in X$, and let $r>0$. The \emph{ball} with
 
 The center belongs to its own ball, because $d(c,c)=0<r$. On the real line, $B(c,r)$ is the open interval $(c-r,c+r)$, because $|x-c|<r$ means $c-r<x<c+r$ (Section~\ref{sec:magnitude}). In the space $[0,1]$, the ball $B(0,1/4)$ is $[0,1/4)$: points outside the space do not count.
 
-The assistant's list did not mention it, but the proof also needs one property of balls. If $x$ and $y$ both lie in $B(c,r)$, then the triangle inequality, with $c$ as the stopping point, and symmetry give
+The proof also needs one property of balls, which the assistant's list did not mention. If $x$ and $y$ both lie in $B(c,r)$, then the triangle inequality with $c$ as the stopping point, together with symmetry, gives
 \[
  d(x,y)\le d(x,c)+d(c,y)<r+r=2r.
 \]
@@ -41,18 +41,18 @@ So the $N+1$ balls of radius $r$ cover $[0,1]$. For instance, $r=0.3$ allows $N=
 \emph{No single finite list works for every radius.} An empty list covers nothing, so fix a list of $k\ge1$ points $c_1,\ldots,c_k$ of $[0,1]$, and take the radius $r=1/(2k)$. The $k+1$ points $0,\tfrac1k,\tfrac2k,\ldots,1$ are at least $1/k=2r$ apart. If the $k$ balls $B(c_i,r)$ covered them, we could assign each of these points to one ball containing it. By the pigeonhole principle (Proposition~\ref{ch07:prop:pigeonhole}), two of the points would share a ball, and by the diameter bound they would be less than $2r$ apart, which is impossible. So the list fails for this radius.
 
 \subsection*{Totally bounded spaces are bounded}
-A metric space is \emph{bounded} if there is a real number $M$ such that $d(x,y)\le M$ for all points $x$ and $y$ of the space. Every totally bounded space is bounded. If the space is empty, there is nothing to prove; otherwise, cover it by balls of radius $1$ with centers $c_1,\ldots,c_k$, where $k\ge1$, and let $M$ be the largest of the finitely many distances $d(c_i,c_j)$. If $x$ lies in the ball about $c_i$ and $y$ in the ball about $c_j$, the triangle inequality used twice, together with $d(c_j,y)=d(y,c_j)<1$, gives
+A metric space is \emph{bounded} if there is a real number $M$ such that $d(x,y)\le M$ for all points $x$ and $y$ of the space. Every totally bounded space is bounded. If the space is empty, there is nothing to prove. Otherwise, cover it by balls of radius $1$ with centers $c_1,\ldots,c_k$, where $k\ge1$, and let $M$ be the largest of the finitely many distances $d(c_i,c_j)$. If $x$ lies in the ball about $c_i$ and $y$ in the ball about $c_j$, the triangle inequality used twice, together with $d(c_j,y)=d(y,c_j)<1$, gives
 \[
  d(x,y)\le d(x,c_i)+d(c_i,c_j)+d(c_j,y)<1+M+1.
 \]
 So $M+2$ bounds every distance in the space.
 
-The converse is false. On any set $X$, let
+The converse is false: a bounded space need not be totally bounded. To build an example, on any set $X$ let
 \[
  d(x,y)=\begin{cases}0&\text{if }x=y,\\1&\text{if }x\ne y.\end{cases}
 \]
-This is a metric, the \emph{discrete metric} on $X$. It records whether two points are different and nothing else, which makes it a poor ruler and an excellent source of counterexamples. The first two requirements of Definition~\ref{def:metric} hold because $d$ is $0$ exactly when $x=y$, is otherwise $1$, and gives $d(x,y)$ and $d(y,x)$ by the same case. For the triangle inequality $d(x,z)\le d(x,y)+d(y,z)$, there are two cases. If $x=z$, the left side is $0$. If $x\ne z$, the left side is $1$, and the point $y$ cannot equal both $x$ and $z$, so at least one distance on the right is $1$.
+This is a metric, the \emph{discrete metric} on $X$. It records whether two points are different and nothing else, which makes it a poor ruler and an excellent source of counterexamples. The first two requirements of Definition~\ref{def:metric} hold: $d$ is $0$ exactly when $x=y$ and is otherwise $1$, and the same case of the formula gives both $d(x,y)$ and $d(y,x)$. For the triangle inequality $d(x,z)\le d(x,y)+d(y,z)$, there are two cases. If $x=z$, the left side is $0$. If $x\ne z$, the left side is $1$, and the point $y$ cannot equal both $x$ and $z$, so at least one distance on the right is $1$.
 
-On $\NN$ with the discrete metric, every distance is at most $1$, so the space is bounded. But a ball of radius $1/2$ contains only its center, $B(n,1/2)=\set n$, since every other number is at distance $1$ from $n$. Finitely many such balls contain only finitely many numbers, so they cannot cover $\NN$, and the space is not totally bounded. Boundedness asks for a single bound on all distances; total boundedness asks for a finite description of the space at every scale.
+On $\NN$ with the discrete metric, every distance is at most $1$, so the space is bounded. But a ball of radius $1/2$ contains only its center, $B(n,1/2)=\set n$, since every other number is at distance $1$ from $n$. Finitely many such balls contain only finitely many numbers, so they cannot cover $\NN$, and the space is not totally bounded. Boundedness asks for a single bound on all distances, while total boundedness asks for a finite cover by balls of every radius, however small.
 
 \pauseq{Is the real line, with distance $|x-y|$, totally bounded?}{No. A totally bounded space is bounded, but the real line is not: for any proposed bound $M$, the points $0$ and $|M|+1$ are at distance $|M|+1>M$.}

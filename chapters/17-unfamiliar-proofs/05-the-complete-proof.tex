@@ -1,5 +1,5 @@
 \section{The complete proof}\label{ch17:sec:proof}
-All three capsules are now in hand. Here is the theorem stated in full, and then the plan of the last section carried out one step at a time.
+With all three capsules complete, here is the theorem stated in full. Its proof carries out the plan of the last section one step at a time.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}\label{thm:subsequence}
@@ -16,7 +16,7 @@ Let $x_0,x_1,x_2,\ldots$ be a sequence in $X$.
 \begin{equation}\label{ch17:eq:stage}
  d(x_i,x_j)<2^{-k}\qquad\text{for all }i,j\in S_k.
 \end{equation}
-Start with $S_0=\NN$. Now let $k\ge1$, and suppose that an infinite set $S_{k-1}$ has been constructed. Since $X$ is totally bounded, finitely many balls of radius $2^{-(k+1)}$ cover $X$. For each of these balls, take the set of indices $n$ with $x_n$ in that ball; since every $x_n$ lies in some ball, every index lies in one of these finitely many sets. By Lemma~\ref{ch17:lem:pigeonhole}, applied to the infinite set $S_{k-1}$, there is a ball $B$ among them such that the set
+Start with $S_0=\NN$. Now let $k\ge1$, and suppose that an infinite set $S_{k-1}$ has been constructed. Since $X$ is totally bounded, finitely many balls of radius $2^{-(k+1)}$ cover $X$. For each of these balls, take the set of indices $n$ with $x_n$ in that ball; since every $x_n$ lies in some ball, every index lies in one of these finitely many sets. By Lemma~\ref{ch17:lem:pigeonhole}, applied to the infinite set $S_{k-1}$, there is a ball $B$ among these finitely many balls such that the set
 \[
  S_k=\set{n\in S_{k-1}:x_n\in B}
 \]
@@ -39,22 +39,22 @@ For any $\ell,m\ge K$, Step~3 with $k=K$ gives $d(x_{n_\ell},x_{n_m})<2^{-K}<\ep
 \end{proof}
 
 \subsection*{Compactness}
-A metric space is \emph{compact} if every sequence in it has a convergent subsequence whose limit lies in the space. This is the form of compactness used in this chapter. The theorem just proved says that every complete, totally bounded metric space is compact. Two facts from later courses, which we do not prove, put this in context. In $\RR^n$, a set is compact exactly when it is closed and bounded. In an infinite-dimensional space, closed and bounded sets need not be compact. Compactness is the property that turns infinite local information into finite global control, which is why finite covers appear throughout the proof.
+In the form used in this chapter, a metric space is \emph{compact} if every sequence in it has a convergent subsequence whose limit lies in the space. So the theorem just proved says that every complete, totally bounded metric space is compact. Two facts from later courses, which we do not prove, put this in context. In $\RR^n$, a set is compact exactly when it is closed and bounded. In an infinite-dimensional space, closed and bounded sets need not be compact. Compactness lets finitely many small pieces control a whole space with infinitely many points, which is why a finite cover appears at every stage of the proof.
 
 \pauseq{Which of the spaces $(0,1)$, $[0,1]$ and $\RR$, with the usual distance, are compact?}{The interval $[0,1]$ is compact, by the theorem just proved: it is complete and totally bounded. The interval $(0,1)$ is not: the sequence $1/(n+2)$ has no convergent subsequence in $(0,1)$, because its only possible limit is $0$. The real line is not compact: the sequence $n$ has no convergent subsequence.}
 
 \subsection*{Watching the construction on an example}
-The interval $[-1,2]$, with distance $|x-y|$, is complete, being a closed interval (Section~\ref{ch11:sec:complete}), and totally bounded by the argument used for $[0,1]$ (Exercise~\ref{ex:17.4} asks you to write it out for every interval $[a,b]$). In this space consider
+The interval $[-1,2]$, with distance $|x-y|$, is complete, because it is a closed interval (Section~\ref{ch11:sec:complete}). It is also totally bounded, by the argument used for $[0,1]$, which Exercise~\ref{ex:17.4} asks you to write out for every interval $[a,b]$. In this space consider
 \[
  x_n=(-1)^n+\frac1{n+1},
 \]
 whose first terms are $2,-\tfrac12,\tfrac43,-\tfrac34,\tfrac65$. The even-indexed terms crowd toward $1$ from above, and the odd-indexed terms crowd toward $-1$, never rising above $-\tfrac12$.
 
-Stage~$k$ can cover $[-1,2]$, as we covered $[0,1]$, by balls of radius $2^{-(k+1)}$ whose centers run from $-1$ to $2$ in steps of $2^{-(k+1)}$; one of the centers is $1$. At stage~$1$ these are thirteen balls of radius $1/4$, of which the construction will use exactly one. The ball $B(1,1/4)$ contains $x_n$ exactly when $n$ is even and $\tfrac1{n+1}<\tfrac14$, that is, when $n$ is even and $n\ge4$, so the construction may take $S_1=\set{4,6,8,\ldots}$. Choosing the ball around $1$ at every stage gives the set $S_k$ of even numbers $n$ with $\tfrac1{n+1}<2^{-(k+1)}$, that is, with $n\ge2^{k+1}$: $S_2=\set{8,10,12,\ldots}$, $S_3=\set{16,18,20,\ldots}$, and so on.
+Stage~$k$ can cover $[-1,2]$ in the same way as we covered $[0,1]$, by balls of radius $2^{-(k+1)}$ whose centers run from $-1$ to $2$ in steps of $2^{-(k+1)}$. One of the centers is $1$. At stage~$1$ these are thirteen balls of radius $1/4$, of which the construction will use exactly one. The ball $B(1,1/4)$ contains $x_n$ exactly when $n$ is even and $\tfrac1{n+1}<\tfrac14$, that is, when $n$ is even and $n\ge4$, so the construction may take $S_1=\set{4,6,8,\ldots}$. Choosing the ball around $1$ at every stage gives the set $S_k$ of even numbers $n$ with $\tfrac1{n+1}<2^{-(k+1)}$, that is, with $n\ge2^{k+1}$: $S_2=\set{8,10,12,\ldots}$, $S_3=\set{16,18,20,\ldots}$, and so on.
 
 Taking the smallest allowed index each time in Step~2 gives $n_1=4$, $n_2=8$, $n_3=16$, and in general $n_k=2^{k+1}$. The subsequence $x_4,x_8,x_{16},\ldots$, with terms $1+\tfrac1{2^{k+1}+1}$, converges to $1$. Stage~$1$ could instead have chosen $B(-1,1/4)$, which contains $x_n$ for every odd $n\ge5$. Then every later index would have been odd, and the subsequence would converge to $-1$. The theorem promises \emph{some} convergent subsequence, not a particular one. In general the indices follow no simple formula; each $n_k$ need only lie in $S_k$ and exceed $n_{k-1}$.
 
 \subsection*{Why the proof picks a new index at every stage}
-Why not look for a single index $n$ in every set $S_k$, so that the one term $x_n$ lies in every chosen ball? In general there is none: nested infinite sets can have no common member. For example, the sets $\set{k,k+1,k+2,\ldots}$ for $k=1,2,3,\ldots$ are infinite and nested, but no natural number $n$ belongs to all of them, since $n\notin\set{n+1,n+2,\ldots}$. And even when such an index exists, as for a constant sequence, it gives one term, not a subsequence. So the proof picks a new, later index from each set, and Step~3 shows that any two sufficiently late picks lie together in one earlier set, which is exactly what the Cauchy condition asks for.
+Why not look for a single index $n$ in every set $S_k$, so that the one term $x_n$ lies in every chosen ball? In general there is none: nested infinite sets can have no common member. For example, the sets $\set{k,k+1,k+2,\ldots}$ for $k=1,2,3,\ldots$ are infinite and nested, but no natural number $n$ belongs to all of them, since $n\notin\set{n+1,n+2,\ldots}$. And even when such an index exists, as for a constant sequence, it gives one term, not a subsequence. So the proof picks a new, later index from each set. Step~3 shows that any two sufficiently late picks lie together in one earlier set, which is exactly what the Cauchy condition asks for.
 
 \pauseq{Where does the proof use each hypothesis of Theorem~\ref{thm:subsequence}?}{Total boundedness is used at every stage of Step~1, to cover $X$ by finitely many balls of radius $2^{-(k+1)}$; the finiteness of that cover is what allows Lemma~\ref{ch17:lem:pigeonhole} to keep infinitely many indices. Completeness is used once, in Step~5, to give the Cauchy subsequence a limit in $X$. The diameter bound, the nesting of the index sets and the increasing choice of indices are not hypotheses but facts proved along the way.}
