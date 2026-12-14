@@ -5,13 +5,13 @@ Theorem~\ref{thm:banach} has four hypotheses: $X$ is nonempty, $X$ is complete, 
 Let $T(x)=x/2$ on the open interval $X=(0,1)$. This $T$ is a self-map and a contraction with factor $1/2$, but it has no fixed point in $X$: the equation $x/2=x$ forces $x=0$, which does not belong to $(0,1)$. The proof breaks down at Step~3. Starting from $x_0=1/2$, Steps~1 and~2 go through, and the iterates $x_n=2^{-(n+1)}$ form exactly the Cauchy sequence that Section~\ref{ch11:sec:complete} used to show that $(0,1)$ is not complete. Its only possible limit, $0$, is missing from the space, so there is no point $x_*$ for Steps~4--6 to work with.
 
 \subsection*{Without a factor below one}
-Suppose we allow $q=1$, so that the inequality only says $d(Tx,Ty)\le d(x,y)$. On $\RR$, the identity map $T(x)=x$ satisfies this with equality, and every real number is a fixed point, so uniqueness fails. The map $T(x)=x+1$ also satisfies $|T(x)-T(y)|=|x-y|$, but $x+1=x$ has no solution, so existence fails. So $q=1$ does not merely slow convergence down; it can destroy existence or uniqueness. In the proof, Step~2 relies on the geometric tail bound $q^n/(1-q)$, and Steps~5 and~6 divide by $1-q$, which is now zero.
+Suppose we allow $q=1$, so that the inequality only says $d(Tx,Ty)\le d(x,y)$. On $\RR$, the identity map $T(x)=x$ satisfies this with equality, and every real number is a fixed point, so uniqueness fails. The map $T(x)=x+1$ also satisfies $|T(x)-T(y)|=|x-y|$, but $x+1=x$ has no solution, so existence fails. So $q=1$ does more than slow convergence down: it can destroy existence or uniqueness. In the proof, Step~2 relies on the geometric tail bound $q^n/(1-q)$, and Steps~5 and~6 divide by $1-q$, which is now zero.
 
-Even a map that brings every pair of different points strictly closer together can fail, if the shrinking gets weaker and weaker. Let $X=[1,\infty)$, the set of real numbers $x\ge1$, and let
+Even a map that brings every pair of different points strictly closer together can have no fixed point, if the shrinking gets weaker and weaker. Let $X=[1,\infty)$, the set of real numbers $x\ge1$, and let
 \[
 T(x)=x+\frac1x.
 \]
-For $x\ge1$ we have $T(x)>x\ge1$, so $T$ maps $X$ into itself, and the set $[1,\infty)$ is complete, by an adaptation of the argument given for $[0,1]$ in Section~\ref{ch11:sec:complete}. Since $\frac1x-\frac1y=-\frac{x-y}{xy}$,
+For $x\ge1$ we have $T(x)>x\ge1$, so $T$ maps $X$ into itself. The set $[1,\infty)$ is complete, by an adaptation of the argument given for $[0,1]$ in Section~\ref{ch11:sec:complete}. Since $\frac1x-\frac1y=-\frac{x-y}{xy}$,
 \[
 T(x)-T(y)=(x-y)+\left(\frac1x-\frac1y\right)=(x-y)\left(1-\frac1{xy}\right).
 \]
@@ -38,4 +38,4 @@ factor $q<1$ & Steps~2, 5 and~6 & $x\mapsto x$ and $x\mapsto x+1$ on $\RR$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The last row lists the steps that need $q<1$ and would fail for $q=1$; the contraction inequality itself is also used in Steps~1 and~4, which would survive with $q=1$. Every hypothesis is used somewhere in the proof, and for every hypothesis an example shows what goes wrong without it. The theorem carries no spare parts.
+The last row lists the steps that need $q<1$ and would fail for $q=1$. The contraction inequality itself is also used in Steps~1 and~4, but those two steps would still work with $q=1$. So every hypothesis is used in the proof, and none can be dropped. The theorem carries no spare parts.

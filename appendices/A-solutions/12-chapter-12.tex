@@ -33,12 +33,12 @@ The residual bound $0.002$ is not always an upper bound on the error. For exampl
 \[
  d(x_2,x_*)\le\frac95\cdot\frac{19}{2187}=\frac{19}{5\cdot243}=\frac{19}{1215}=0.01563\ldots,
 \]
-which improves the earlier certificate $19/729=0.02606\ldots$. The true error is about $0.0116$, so the new certificate is closer to the truth and still on the safe side of it.}
-\sol{12.4}{\emph{The map $x\mapsto x/2$ on $(0,1)$: completeness fails.} The space is nonempty, since it contains $1/2$. It is a self-map, because $0<x<1$ gives $0<x/2<1/2$. The contraction inequality holds with factor $1/2$, because $|x/2-y/2|=|x-y|/2$. Completeness fails: by Section~\ref{ch11:sec:complete}, the sequence $2^{-(n+1)}$ is a Cauchy sequence in $(0,1)$ whose only possible limit, $0$, does not belong to $(0,1)$.
+which improves the earlier certificate $19/729=0.02606\ldots$. The true error is about $0.0116$, so the new certificate is closer to the true error and still above it.}
+\sol{12.4}{\emph{The map $x\mapsto x/2$ on $(0,1)$: completeness fails.} The space is nonempty, since it contains $1/2$. The map is a self-map, because $0<x<1$ gives $0<x/2<1/2$. The contraction inequality holds with factor $1/2$, because $|x/2-y/2|=|x-y|/2$. Completeness fails: by Section~\ref{ch11:sec:complete}, the sequence $2^{-(n+1)}$ is a Cauchy sequence in $(0,1)$ whose only possible limit, $0$, does not belong to $(0,1)$.
 
 \emph{The maps $x\mapsto x$ and $x\mapsto x+1$ on $\RR$: no factor below one.} The space $\RR$ is nonempty and complete (Section~\ref{ch11:sec:complete}), and both maps send real numbers to real numbers. For both, $|T(x)-T(y)|=|x-y|$, so the inequality holds with $q=1$ but with no $q<1$: for $x=1$ and $y=0$ we would need $1\le q$.
 
-\emph{The map $x\mapsto x+1/x$ on $[1,\infty)$: no factor below one.} The space is nonempty, since it contains $1$, and $T$ is a self-map, because $x\ge1$ gives $x+1/x>x\ge1$. Section~\ref{ch12:sec:hypotheses} showed that every pair of different points moves strictly closer, so the inequality holds with $q=1$, but that no single factor $q<1$ works. It remains to prove that $[1,\infty)$ is complete. As Section~\ref{ch11:sec:complete} did for $[0,1]$, we show that it is closed in $\RR$. Suppose that numbers $x_n\ge1$ converge in $\RR$ to a number $L$, and suppose $L<1$. The tolerance $(1-L)/2$ is positive, so for a late enough index $|x_n-L|<(1-L)/2$, and then
+\emph{The map $x\mapsto x+1/x$ on $[1,\infty)$: no factor below one.} The space is nonempty, since it contains $1$, and $T$ is a self-map, because $x\ge1$ gives $x+1/x>x\ge1$. Section~\ref{ch12:sec:hypotheses} showed that every pair of different points moves strictly closer, so the inequality holds with $q=1$. It also showed that no single factor $q<1$ works. It remains to prove that $[1,\infty)$ is complete. As Section~\ref{ch11:sec:complete} did for $[0,1]$, we show that it is closed in $\RR$. Suppose that numbers $x_n\ge1$ converge in $\RR$ to a number $L$, and suppose $L<1$. The tolerance $(1-L)/2$ is positive, so for a late enough index $|x_n-L|<(1-L)/2$, and then
 \[
  x_n<L+\frac{1-L}{2}=\frac{1+L}{2}<1,
 \]
@@ -58,7 +58,7 @@ Now induct on $n$. For $n=0$ the formula reads $x_0-x_*=a^0(x_0-x_*)$, which is 
 which is the formula for $n+1$.
 
 \emph{How the iterates move.} The distance $|x_n-x_*|=|a|^n\,|x_0-x_*|$ shrinks by the factor $|a|$ at each step, and for $x_0\ne x_*$ the sign of $a^n$ decides on which side of $x_*$ the iterate $x_n$ lies. If $0<a<1$, every $a^n$ is positive, so all iterates lie on the same side of $x_*$ as $x_0$ and approach it from that side. If $a<0$, then $a^n$ is positive for even $n$ and negative for odd $n$, so the iterates jump from one side of $x_*$ to the other at every step, with ever shorter jumps. For example, $a=-1/2$ and $b=3/2$ give the fixed point $1$, and the iterates from $x_0=0$ are $0,\ 3/2,\ 3/4,\ 9/8,\ 15/16,\ldots$, alternately below and above $1$.}
-\sol{12.6}{By Theorem~\ref{thm:banach}, applied to each map separately, the fixed points exist: $T(x_T)=x_T$ and $S(x_S)=x_S$. The contraction inequality compares two outputs of the \emph{same} map, so insert the intermediate point $T(x_S)$:
+\sol{12.6}{By Theorem~\ref{thm:banach}, applied to each map separately, the fixed points exist: $T(x_T)=x_T$ and $S(x_S)=x_S$. The contraction inequality compares two outputs of the \emph{same} map, so insert the intermediate point $T(x_S)$ and use the triangle inequality:
 \begin{align*}
  d(x_T,x_S)
  &=d(T(x_T),S(x_S))\\

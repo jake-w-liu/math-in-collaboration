@@ -17,7 +17,7 @@ d(z,x_*)\le\frac{d(z,Tz)}{1-q}.
 \end{theorem}
 \end{minipage}\par
 
-One convention first. Section~\ref{ch01:sec:algebra} agreed that $a^0=1$ for every nonzero number $a$. In this chapter we read $q^0$ as $1$ even when $q=0$, so that \eqref{eq:apriori} makes sense for $n=0$.
+The theorem needs one convention. Section~\ref{ch01:sec:algebra} agreed that $a^0=1$ for every nonzero number $a$. In this chapter we read $q^0$ as $1$ even when $q=0$, so that \eqref{eq:apriori} makes sense for $n=0$.
 
 \subsection*{Four separate promises}
 The theorem makes four promises, and each needs its own argument.
@@ -36,9 +36,9 @@ The fourth promise needs a word for the quantity it bounds. The \emph{error} of 
 
 The bound \eqref{eq:apriori} is called the \emph{a priori estimate}, from the Latin for ``from what comes before.'' It uses only $q$ and the length $d(x_1,x_0)$ of the first step, so after a single step it tells us how many steps will be enough for a desired accuracy.
 
-The bound \eqref{eq:residual} is called the \emph{residual estimate}. The number $d(z,Tz)$ is the \emph{residual} of $z$: it measures how far $z$ is from satisfying $Tz=z$, and it is zero exactly when $z$ is a fixed point. The point $z$ may be an iterate, a guess, or the output of any other method. The estimate does not ask where the point came from: one evaluation of $T$ gives a guaranteed upper bound on its error. A guaranteed bound of this kind, computed from known quantities, is called an \emph{error certificate}.
+The bound \eqref{eq:residual} is called the \emph{residual estimate}. The number $d(z,Tz)$ is the \emph{residual} of $z$: it measures how far $z$ is from satisfying $Tz=z$, and it is zero exactly when $z$ is a fixed point. The point $z$ may be an iterate, a guess, or the output of any other method: one evaluation of $T$ gives a guaranteed upper bound on its error. A guaranteed bound of this kind, computed from known quantities, is called an \emph{error certificate}.
 
-Both bounds divide by $1-q$, which is positive because $q<1$. The division has a price: when $q$ is close to $1$, the factor $1/(1-q)$ is large and the bounds are weak.
+Both bounds divide by $1-q$, which is positive because $q<1$. But when $q$ is close to $1$, the factor $1/(1-q)$ is large and the bounds are weak.
 
 \subsection*{The plan of the proof}
 The proof has six steps. Here it is in outline, with the earlier facts that each step uses.
@@ -47,7 +47,7 @@ The proof has six steps. Here it is in outline, with the earlier facts that each
 \item \emph{The iterates form a Cauchy sequence,} by Proposition~\ref{ch11:prop:geometric-cauchy}, which rests on the triangle inequality and the geometric sum.
 \item \emph{A limit $x_*$ exists in $X$,} by completeness (Section~\ref{ch11:sec:complete}).
 \item \emph{The limit is a fixed point.} The triangle inequality, the contraction inequality and the definition of convergence show that $d(Tx_*,x_*)$ is smaller than every positive tolerance, hence zero.
-\item \emph{There is only one fixed point.} The contraction inequality, applied to two fixed points, shows that they coincide: the comparison argument of Section~\ref{ch04:sec:unique} in a new setting.
-\item \emph{The error bounds hold.} The triangle inequality, the contraction inequality and $Tx_*=x_*$ give \eqref{eq:residual}; applied to $x_n$, together with Step~1, it gives \eqref{eq:apriori}.
+\item \emph{There is only one fixed point.} The contraction inequality, applied to two fixed points, shows that they are the same point. This is the comparison argument of Section~\ref{ch04:sec:unique} in a new setting.
+\item \emph{The error bounds hold.} The triangle inequality, the contraction inequality and $Tx_*=x_*$ give \eqref{eq:residual}. Applied to $x_n$, together with Step~1, this bound gives \eqref{eq:apriori}.
 \end{enumerate}
 A list like this, which records what each step of a proof depends on, is a \emph{dependency map} of the proof. It tells you what you need to know before reading the proof, and where each hypothesis is used. Here everything comes from Chapters~\ref{ch:induction} and~\ref{ch:limits}, and no calculus is needed. Chapter~\ref{ch:bridge} uses dependency maps to approach a proof whose ingredients are not all familiar yet.
