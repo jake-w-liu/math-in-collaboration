@@ -1,5 +1,5 @@
 \section{Circulant matrices turn correlations into dot products}\label{ch14:sec:circulant}
-Periodic correlations compare a sequence with its rotated copies, and all of those copies fit neatly into one matrix. Write the sequence $a$ as the first row, and obtain each further row from the one above it by moving every entry one place to the right, the last entry wrapping around to the front. One more step after $n$ rows would bring back the first row, so we stop with an $n$-by-$n$ matrix, its rows and columns numbered from $0$ to $n-1$ (not from $1$ to $n$ as in Chapter~\ref{ch:linear}: remainders start at zero, and it is easier to agree with them than to argue).
+Periodic correlations compare a sequence with its rotated copies, and all of those copies fit neatly into one matrix. Write the sequence $a$ as the first row, and obtain each further row from the one above it by moving every entry one place to the right, the last entry wrapping around to the front. One more step after $n$ rows would bring back the first row, so we stop with an $n$-by-$n$ matrix. We number its rows and columns from $0$ to $n-1$, not from $1$ to $n$ as in Chapter~\ref{ch:linear}. Remainders start at zero, and it is easier to agree with them than to argue.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Circulant matrix]\label{ch14:def:circulant}
@@ -11,7 +11,7 @@ A matrix of this form is called \emph{circulant}.
 \end{definition}
 \end{minipage}\par
 
-Row $i$ is the sequence rotated $i$ places to the right. Such a rotation moves position $k$ to $(k+i)\bmod n$, so the entry in column $j$ started at position $j-i$, or $j-i+n$ if $j-i$ is negative. In both cases that is $(j-i)\bmod n$. For instance, in row $1$ the entry in column $0$ is $a_{(0-1)\bmod n}=a_{n-1}$, because $-1=(-1)\cdot n+(n-1)$ and remainders are never negative (Section~\ref{ch05:sec:euclid}). Row $0$ is the sequence itself, because $H_{0j}=a_j$, so every circulant matrix is the circulant matrix of its own first row. For $a=(1,1,1,-1)$,
+For $a=(1,1,1,-1)$,
 \[
 H=\begin{pmatrix}
 1&1&1&-1\\
@@ -20,8 +20,9 @@ H=\begin{pmatrix}
 1&1&-1&1
 \end{pmatrix}.
 \]
+Here, and in general, row $i$ is the sequence rotated $i$ places to the right. Such a rotation moves position $k$ to $(k+i)\bmod n$, so the entry in column $j$ started at position $j-i$, or $j-i+n$ if $j-i$ is negative. In both cases that is $(j-i)\bmod n$. For instance, in row $1$ the entry in column $0$ is $a_{(0-1)\bmod n}=a_{n-1}$, because $-1=(-1)\cdot n+(n-1)$ and remainders are never negative (Section~\ref{ch05:sec:euclid}). Row $0$ is the sequence itself, because $H_{0j}=a_j$, so every circulant matrix is the circulant matrix of its own first row.
 
-As $j$ runs through $0,1,\ldots,n-1$, the index $(j-i)\bmod n$ also runs through $0,1,\ldots,n-1$, each value exactly once. With $n=4$ and $i=1$, for instance, the columns $j=0,1,2,3$ give the indices $3,0,1,2$. In the language of Section~\ref{ch03:sec:injsurj}, the map $j\mapsto(j-i)\bmod n$ is a bijection from $\{0,1,\ldots,n-1\}$ to itself, with inverse $k\mapsto(k+i)\bmod n$. Indeed, $(j-i)\bmod n+i$ is congruent to $j$ modulo $n$ (Section~\ref{ch06:sec:residues}), so it has the same remainder as $j$, which is $j$ itself because $0\le j\le n-1$. The other composition works in the same way. So each row of $H$ contains every entry of $a$ exactly once, and has squared length $a_0^2+\cdots+a_{n-1}^2=n$.
+Along a row, as $j$ runs through $0,1,\ldots,n-1$, the index $(j-i)\bmod n$ also runs through $0,1,\ldots,n-1$, each value exactly once. With $n=4$ and $i=1$, for instance, the columns $j=0,1,2,3$ give the indices $3,0,1,2$. In the language of Section~\ref{ch03:sec:injsurj}, the map $j\mapsto(j-i)\bmod n$ is a bijection from $\{0,1,\ldots,n-1\}$ to itself, with inverse $k\mapsto(k+i)\bmod n$. Indeed, $(j-i)\bmod n+i$ is congruent to $j$ modulo $n$ (Section~\ref{ch06:sec:residues}), so it has the same remainder as $j$, which is $j$ itself because $0\le j\le n-1$. The other composition works in the same way. So each row of $H$ contains every entry of $a$ exactly once, and has squared length $a_0^2+\cdots+a_{n-1}^2=n$.
 
 \subsection*{Dot products of rows are periodic correlations}
 The dot product (Section~\ref{ch10:sec:inner}) of row $i$ with row $\ell$ is
@@ -50,13 +51,13 @@ Let $a$ be a sign sequence of length $n$, and let $H$ be its circulant matrix.
 \end{minipage}\par
 
 \begin{proof}
-Part (a) is the calculation above. For part (b), note first that if $i\ne\ell$, then $i-\ell$ lies between $-(n-1)$ and $n-1$ and is not zero, so it is not a multiple of $n$, and the shift $(i-\ell)\bmod n$ is not zero. So by part (a), the dot product of two different rows is some $C_s$ with $1\le s\le n-1$, and if all these $C_s$ are zero, different rows are orthogonal. Conversely, if any two different rows are orthogonal, then each $C_s$ with $1\le s\le n-1$ is zero, because by part (a) it is the dot product of the different rows $i=s$ and $\ell=0$, as $(s-0)\bmod n=s$.
+Part (a) is the calculation above. For part (b), first let $i\ne\ell$. Then $i-\ell$ lies between $-(n-1)$ and $n-1$ and is not zero, so it is not a multiple of $n$. Therefore the shift $(i-\ell)\bmod n$ is not zero. So by part (a), the dot product of two different rows is some $C_s$ with $1\le s\le n-1$, and if all these $C_s$ are zero, different rows are orthogonal. Conversely, if any two different rows are orthogonal, then each $C_s$ with $1\le s\le n-1$ is zero, because by part (a) it is the dot product of the different rows $i=s$ and $\ell=0$, as $(s-0)\bmod n=s$.
 \end{proof}
 
 \subsection*{Circulant Hadamard matrices}
 Recall from Section~\ref{ch10:sec:product} that a square matrix $H$ with entries $\pm1$ is a \emph{Hadamard matrix} when $HH^{\mathsf T}=nI$, where $n$ is the number of rows. This number $n$ is called the \emph{order} of the matrix. The diagonal entries of this identity say that every row has squared length $n$, which is automatic for entries $\pm1$, and the others say that different rows are orthogonal. So a matrix with entries $\pm1$ is a Hadamard matrix exactly when any two different rows are orthogonal.
 
-A \emph{circulant Hadamard matrix} is a Hadamard matrix that is also circulant. Since every circulant matrix is the circulant matrix of its own first row, Proposition~\ref{ch14:prop:rows}(b) and the previous paragraph give:
+The matrices of this chapter have both properties: a \emph{circulant Hadamard matrix} is a Hadamard matrix that is also circulant. Since every circulant matrix is the circulant matrix of its own first row, Proposition~\ref{ch14:prop:rows}(b) and the previous paragraph give:
 \begin{quote}
 A circulant Hadamard matrix of order $n$ exists exactly when some sign sequence of length $n$ has $C_s=0$ for every shift $s$ with $1\le s\le n-1$.
 \end{quote}

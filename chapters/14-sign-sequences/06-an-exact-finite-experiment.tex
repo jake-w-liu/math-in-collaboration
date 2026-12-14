@@ -1,5 +1,5 @@
 \section{An exact finite experiment}\label{ch14:sec:experiment}
-A sign sequence of length $n$ is fixed by $n$ independent choices of sign, so there are $2^n$ of them, and for small $n$ a computer can examine every one. The table below shows the result of such an exhaustive search for $1\le n\le13$, produced directly from the definitions by the short program in Section~\ref{appB:sec:experiments}. Only integers are involved, so the arithmetic is exact. For each length the search counts
+A sign sequence of length $n$ is fixed by $n$ independent choices of sign, so there are $2^n$ of them. For small $n$ a computer can examine every one. The table below shows the result of such an exhaustive search for $1\le n\le13$, produced directly from the definitions by the short program in Section~\ref{appB:sec:experiments}. Only integers are involved, so the arithmetic is exact. For each length the search counts
 \begin{itemize}
 \item the Barker sequences;
 \item the sequences with $C_s=0$ for every shift $s$ with $1\le s\le n-1$, which by Section~\ref{ch14:sec:circulant} are exactly the first rows of circulant Hadamard matrices.
@@ -23,4 +23,4 @@ Every count agrees with what we have proved, and several patterns are explained 
 \item For the odd lengths greater than $1$ there is a simpler explanation (the pause at the end of Section~\ref{ch14:sec:periodic}): every periodic correlation is odd, so none can be zero.
 \item Every count is even. Negating every sign changes no correlation, because each is a sum of pair products and negation does not change pair products (Section~\ref{ch06:sec:wlog}; Exercise~\ref{ex:14.2}). So whenever $a$ is counted in a column, so is $-a$, and $-a\ne a$, since $a_0=-a_0$ would force $a_0=0$. Hence the sequences counted in each entry split into pairs $\{a,-a\}$.
 \end{itemize}
-Other features do not follow from anything proved so far, such as the absence of Barker sequences of lengths $6$, $8$, $9$, $10$, and $12$. For the even lengths among these, Section~\ref{ch14:sec:research} quotes a known result that accounts for the zeros.
+Other features do not follow from anything proved so far. One is the absence of Barker sequences of lengths $6$, $8$, $9$, $10$, and $12$. For the even lengths among these, Section~\ref{ch14:sec:research} quotes a known result that accounts for the zeros.

@@ -1,5 +1,5 @@
 \section{Orthogonality also forces divisibility by four}\label{ch14:sec:four}
-The square condition of Section~\ref{ch14:sec:square} relied on the circulant pattern. The next condition holds for every Hadamard matrix of order greater than $2$, circulant or not. The restriction on the order is needed: the $1$-by-$1$ matrix $(1)$ and the matrix
+The square condition of Section~\ref{ch14:sec:square} relied on the circulant pattern. The next condition, that four divides the order, holds for every Hadamard matrix of order greater than $2$, circulant or not. The restriction on the order is needed: the $1$-by-$1$ matrix $(1)$ and the matrix
 \[
 \begin{pmatrix}1&1\\1&-1\end{pmatrix}
 \]
@@ -14,14 +14,14 @@ If a Hadamard matrix has order $n>2$, then $4$ divides $n$.
 \begin{proof}
 We replace the matrix by a simpler Hadamard matrix of the same order and look closely at three of its rows. Two kinds of change keep a matrix Hadamard.
 \begin{itemize}
-\item \emph{Multiplying a column by $-1$.} In the dot product of two rows, the term from that column is a product of two entries that have both changed sign, so it is unchanged, because $(-x)(-y)=xy$; the other terms are not touched. So every dot product of two rows stays the same, and the entries are still $\pm1$.
+\item \emph{Multiplying a column by $-1$.} In the dot product of two rows, the term from that column is a product of two entries that have both changed sign, so it is unchanged, because $(-x)(-y)=xy$. The other terms are not touched. So every dot product of two rows stays the same, and the entries are still $\pm1$.
 \item \emph{Rearranging the columns.} This applies the same rearrangement to every row, so the dot product of two rows consists of the same terms as before, added in a different order.
 \end{itemize}
 Neither change alters $n$, so it is enough to prove that $4$ divides $n$ for the new matrix. The new matrix is usually not circulant, but the proof uses only that the entries are $\pm1$ and that different rows are orthogonal.
 
 \emph{Step 1: make the first row consist of ones.} For each column whose entry in the first row is $-1$, multiply that column by $-1$.
 
-\emph{Step 2: the second row has as many plus signs as minus signs.} Since $n>2$, the matrix has at least three rows; this step uses the second and Step~4 the third. The second row is orthogonal to the first, which consists of ones, so their dot product, which is just the sum of the entries of the second row, is zero. If the second row has $p$ entries equal to $1$ and $n-p$ equal to $-1$, this sum is $p-(n-p)=2p-n$, so $n=2p$ is even, and the second row has $h=n/2$ entries of each sign.
+\emph{Step 2: the second row has as many plus signs as minus signs.} Since $n>2$, the matrix has at least three rows. This step uses the second row, and Step~4 uses the third. The first row consists of ones, so its dot product with the second row is just the sum of the entries of the second row. The two rows are orthogonal, so this sum is zero. If the second row has $p$ entries equal to $1$ and $n-p$ equal to $-1$, the sum is $p-(n-p)=2p-n$. Since it is zero, $n=2p$ is even, and the second row has $h=n/2$ entries of each sign.
 
 \emph{Step 3: sort the second row.} Rearrange the columns so that the $h$ columns in which the second row has a $1$ come first. The first row is unchanged, and the second row is now
 \[
@@ -37,7 +37,7 @@ Adding the two equations gives $2x=0$, so $x=0$.
 \emph{Step 5: count again.} So the first $h$ entries of the third row are signs with sum zero. As in Step~2, if $q$ of them equal $1$, their sum is $q-(h-q)=2q-h$, so $h=2q$. Therefore $n=2h=4q$, and $4$ divides $n$.
 \end{proof}
 
-To see the proof in action, apply it to the circulant Hadamard matrix $H$ of Section~\ref{ch14:sec:circulant}. Its first row is $(1,1,1,-1)$, so Step~1 multiplies the last column by $-1$, giving
+As an example, apply the proof to the circulant Hadamard matrix $H$ of Section~\ref{ch14:sec:circulant}. Its first row is $(1,1,1,-1)$, so Step~1 multiplies the last column by $-1$, giving
 \[
 \begin{pmatrix}
 1&1&1&1\\
