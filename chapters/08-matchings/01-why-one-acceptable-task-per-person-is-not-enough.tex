@@ -12,7 +12,7 @@ A graph is \emph{bipartite}, with \emph{parts} $L$ and $R$, if its vertex set is
 \end{definition}
 \end{minipage}\par
 
-Throughout this chapter, $L$ (drawn on the left) is the set of students and $R$ (on the right) is the set of tasks. We write the edge joining a student $s$ to a task $t$ as $s$--$t$, with the student first, because the notation $st$ of Chapter~\ref{ch:graphs} is hard to read when the vertices are called Ada or $1$. Here is the graph of the second example:
+Throughout this chapter, $L$ is the set of students, drawn on the left, and $R$ is the set of tasks, drawn on the right. We write the edge joining a student $s$ to a task $t$ as $s$--$t$, with the student first, because the notation $st$ of Chapter~\ref{ch:graphs} is hard to read when the vertices are called Ada or $1$. Here is the graph of the second example:
 \begin{center}
 \begin{tikzpicture}[every node/.style={font=\small},line width=.7pt]
 \node[rectangle,rounded corners,draw=ink,minimum width=11mm,minimum height=6mm] (ada) at (0,1) {Ada};
@@ -35,6 +35,6 @@ A \emph{matching} in a graph is a set $M$ of edges of the graph, no two of which
 \end{definition}
 \end{minipage}\par
 
-A matched vertex lies on exactly one edge of $M$: on at least one because it is matched, and on at most one because no two edges of $M$ share an endpoint. So a matched student holds exactly one task, its partner, and a matched task is held by exactly one student, its \emph{owner}. For tasks we also say \emph{used} and \emph{unused} instead of matched and unmatched. The empty set of edges is a matching too, since it has no two edges that could share an endpoint. It leaves every vertex unmatched, which is legal, if not ambitious.
+A matched vertex lies on exactly one edge of $M$: on at least one because it is matched, and on at most one because no two edges of $M$ share an endpoint. So a matched student holds exactly one task, its partner, and a matched task is held by exactly one student, its \emph{owner}. For tasks we also say \emph{used} and \emph{unused} instead of matched and unmatched. The empty set of edges is a matching too, since it has no two edges that could share an endpoint. It leaves every vertex unmatched, which is legal, though not ambitious.
 
 In the Ada--Ben graph, $\{\text{Ada--}2,\ \text{Ben--}1\}$ is a matching that saturates $L$, while $\{\text{Ada--}1,\ \text{Ben--}1\}$ is not a matching, because both of its edges have the endpoint~$1$. A matching that saturates $L$ is exactly a solution of the assignment problem, and we call it a \emph{full assignment}. It need not use every task, since every student must be served but a task may be left over.
