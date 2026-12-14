@@ -1,5 +1,5 @@
 \section{Turning the average argument into a construction}\label{ch13:sec:construction}
-The proof of Theorem~\ref{thm:cut} promises a good labeling but does not say where to find one. Instead of searching through all $2^n$ labelings, we can build one a vertex at a time, choosing each side so that a certain score never goes down: the expected final size of the cut if the remaining vertices were placed at random.
+The proof of Theorem~\ref{thm:cut} promises a good labeling but does not say where to find one. Instead of searching through all $2^n$ labelings, we can build one a vertex at a time. We choose each side so that a certain score never goes down. The score is the expected final size of the cut if the remaining vertices were placed at random.
 
 \subsection*{The score of a partial placement}
 Suppose some of the vertices have been placed on the left or on the right, and the others not yet. Call an edge \emph{settled} when both of its endpoints have been placed, and \emph{unsettled} otherwise. Let $C$ be the number of settled edges that cross, let $U$ be the number of unsettled edges, and define
@@ -8,7 +8,7 @@ F=C+\frac U2.
 \]
 So $F$ has one term for each edge: $1$ for a settled edge that crosses, $0$ for a settled edge that does not, and $\tfrac12$ for an unsettled edge.
 
-To see where this formula comes from, imagine that each vertex not yet placed were now placed by tossing a fair coin, independently. A settled edge crosses or not, whatever the coins show, while an unsettled edge would cross with probability $1/2$: if one endpoint has been placed, it crosses when the coin sends the other endpoint to the opposite side, and if neither has, when the two coins disagree, as in the proof of Theorem~\ref{thm:cut}. By linearity, the expected size of the final cut would be $C+U/2=F$. We never actually toss these coins. We only compute $F$.
+To see where this formula comes from, imagine that each vertex not yet placed were now placed by tossing a fair coin, independently. A settled edge crosses or not, whatever the coins show. An unsettled edge would cross with probability $1/2$. If one of its endpoints has been placed, it crosses when the coin sends the other endpoint to the opposite side. If neither endpoint has been placed, it crosses when the two coins disagree, as in the proof of Theorem~\ref{thm:cut}. By linearity, the expected size of the final cut would be $C+U/2=F$. We never actually toss these coins. We only compute $F$.
 
 \subsection*{Placing one vertex}
 Let $v$ be the next vertex to be placed, with $\ell$ neighbors already placed on the left and $r$ on the right. If we place $v$ on the left, the edges at $v$ change their contributions to $F$ as follows.
@@ -21,7 +21,7 @@ Other edges are not affected. So placing $v$ on the left changes $F$ by
 \[
 r\cdot\Bigl(1-\frac12\Bigr)+\ell\cdot\Bigl(0-\frac12\Bigr)=\frac{r-\ell}{2},
 \]
-and, in the same way, placing $v$ on the right changes $F$ by $(\ell-r)/2$. These two changes are negatives of each other, so one of them is nonnegative. This gives a simple rule: \emph{put $v$ on the side opposite to the majority of its placed neighbors}, that is, on the right if $\ell>r$ and on the left if $r>\ell$; if $\ell=r$, either side will do. With this choice $F$ changes by $|\ell-r|/2\ge0$.
+and, in the same way, placing $v$ on the right changes $F$ by $(\ell-r)/2$. These two changes are negatives of each other, so one of them is nonnegative. This gives a simple rule: \emph{put $v$ on the side opposite to the majority of its placed neighbors}. That means the right if $\ell>r$ and the left if $r>\ell$. If $\ell=r$, either side will do. With this choice $F$ changes by $|\ell-r|/2\ge0$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}\label{ch13:prop:greedy}
@@ -33,7 +33,7 @@ Place the vertices of a graph with $m$ edges one at a time, in any order, puttin
 Before any vertex is placed, every edge is unsettled, so $F=m/2$. By the calculation above, each placement made according to the rule changes $F$ by $|\ell-r|/2\ge0$, so after the last placement $F\ge m/2$. At that point every edge is settled, so the size of the cut is $C=F\ge m/2$.
 \end{proof}
 
-This construction makes no random choices, and it is fast: placing $v$ needs only its $\deg(v)$ neighbors, and by the handshake theorem (Theorem~\ref{thm:handshake}) these numbers add up to $2m$, far less work than checking $2^n$ labelings. An expected value computed with the choices made so far held fixed, and only the remaining choices left to chance, is called a \emph{conditional expectation}, and here it is $F$. Keeping it from decreasing while the choices are made one at a time is the \emph{method of conditional expectations}.
+This construction makes no random choices, and it is fast. Placing $v$ needs only a look at its $\deg(v)$ neighbors, and by the handshake theorem (Theorem~\ref{thm:handshake}) these numbers add up to $2m$. That is far less work than checking $2^n$ labelings. An expected value is called a \emph{conditional expectation} when it is computed with the choices made so far held fixed and only the remaining choices left to chance. The score $F$ is a conditional expectation. Keeping such a score from decreasing while the choices are made one at a time is the \emph{method of conditional expectations}.
 
 \subsection*{A full trace on the triangle}
 Place the vertices of the triangle in the order $a$, $b$, $c$. Initially $C=0$, $U=3$, and $F=3/2$.
@@ -45,4 +45,4 @@ Place the vertices of the triangle in the order $a$, $b$, $c$. Initially $C=0$, 
 The final cut $L=\{a,c\}$, $R=\{b\}$ has size $2$, which by Section~\ref{ch13:sec:cut} is the largest possible for the triangle.
 
 \subsection*{The construction need not find a largest cut}
-Take the path with vertices $a,b,c,d$ and edges $ab$, $bc$, $cd$, place the vertices in the order $a,d,b,c$, and break ties by choosing the left side. Neither $a$ nor $d$ has a placed neighbor, so both go to the left. Then $b$ has $a$ on the left, so it goes to the right. Finally $c$ has one placed neighbor on each side, so the tie sends it to the left. The resulting cut $L=\{a,c,d\}$, $R=\{b\}$ has size $2$, since $cd$ does not cross, while all three edges cross the cut $L=\{a,c\}$, $R=\{b,d\}$. The construction promised at least half of the edges, and that is all it promised.
+Take the path with vertices $a,b,c,d$ and edges $ab$, $bc$, $cd$, place the vertices in the order $a,d,b,c$, and break ties by choosing the left side. Neither $a$ nor $d$ has a placed neighbor, so both go to the left. Then $b$ has $a$ on the left, so it goes to the right. Finally $c$ has one placed neighbor on each side, so the tie sends it to the left. The resulting cut $L=\{a,c,d\}$, $R=\{b\}$ has size $2$, since $cd$ does not cross. But all three edges cross the cut $L=\{a,c\}$, $R=\{b,d\}$. The construction promised at least half of the edges, and that is all it promised.

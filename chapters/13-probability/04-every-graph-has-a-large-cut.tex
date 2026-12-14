@@ -1,5 +1,5 @@
 \section{Every graph has a large cut}\label{ch13:sec:cut}
-Suppose a class is to be split between two rooms so that as many pairs of chatty students as possible end up in different rooms. In the language of Chapter~\ref{ch:graphs}, with the students as vertices and the chatty pairs as edges, we want to divide the vertices into two groups with many edges running between them.
+Suppose a class is to be split between two rooms so that as many pairs of chatty students as possible end up in different rooms. In the language of Chapter~\ref{ch:graphs}, the students are vertices and the chatty pairs are edges, and we want to divide the vertices into two groups with many edges running between them.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{definition}[Cut]\label{ch13:def:cut}
@@ -7,9 +7,9 @@ Let $V$ be the vertex set of a graph. A \emph{cut} of the graph is a pair of set
 \end{definition}
 \end{minipage}\par
 
-The letters $L$ and $R$ suggest ``left'' and ``right'', and one of them may be empty. In the example graph $G$ of Section~\ref{ch07:sec:graph}, with edges $ab$, $bc$, $ca$, and $cd$, the cut $L=\{a,d\}$, $R=\{b,c\}$ has size $3$, since only $bc$ does not cross, and the cut $L=\{a,b,c,d\}$, $R=\varnothing$ has size $0$. No cut of $G$ has size $4$, since then $ab$, $bc$, and $ca$ would all cross. That cannot happen: if $ab$ and $bc$ cross, then $a$ and $c$ both lie on the side opposite to $b$, hence on the same side, and $ca$ does not cross.
+The letters $L$ and $R$ suggest ``left'' and ``right'', and one of them may be empty. Take the example graph $G$ of Section~\ref{ch07:sec:graph}, with edges $ab$, $bc$, $ca$, and $cd$. The cut $L=\{a,d\}$, $R=\{b,c\}$ has size $3$, since only $bc$ does not cross. The cut $L=\{a,b,c,d\}$, $R=\varnothing$ has size $0$. No cut of $G$ has size $4$, since then $ab$, $bc$, and $ca$ would all cross. That cannot happen: if $ab$ and $bc$ cross, then $a$ and $c$ both lie on the side opposite to $b$, hence on the same side, and $ca$ does not cross.
 
-In a small graph we can find a largest cut by trying every possibility. But each vertex can go to either side, so a graph with $100$ vertices has $2^{100}=(2^{10})^{10}>(10^3)^{10}=10^{30}$ cuts. Trying them all would leave the class standing in the corridor for quite some time, and no fast method is known that finds a largest cut in every graph. The following theorem asks for less, and an averaging argument proves it in a few lines.
+In a small graph we can find a largest cut by trying every possibility. But each vertex can go to either side, so a graph with $100$ vertices has $2^{100}=(2^{10})^{10}>(10^3)^{10}=10^{30}$ cuts. Trying them all would leave the class standing in the corridor for quite some time. No fast method is known that finds a largest cut in every graph. The following theorem asks for less, and an averaging argument proves it in a few lines.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{theorem}\label{thm:cut}
@@ -36,6 +36,6 @@ By Proposition~\ref{ch13:prop:above-average}, some labeling satisfies $X\ge\E X=
 
 The expected size of the cut is $m/2$, but labeling every vertex $0$ gives a cut of size $0$: the argument guarantees only that \emph{some} labeling does at least as well as the average. Confusing this with a claim about every labeling is a common mistake. Watch for it whenever you, or an AI assistant, summarize such a proof.
 
-The proof used independence only to find $\Prob(A_e)=1/2$ for a single edge. It never asked how the crossing events of different edges are related, and they can be closely linked. In the \emph{triangle}, the graph with vertices $a$, $b$, $c$ and edges $ab$, $bc$, $ca$, the three edges never all cross, as we saw for $G$, although each crosses with probability $1/2$. If each edge had a separate fair coin of its own, all three would cross with probability $1/8$. Yet the expected number of crossing edges is still $3/2$, because linearity never asks.
+The proof used independence only to find $\Prob(A_e)=1/2$ for a single edge. It never asked how the crossing events of different edges are related, and they can be closely linked. Take the \emph{triangle}, the graph with vertices $a$, $b$, $c$ and edges $ab$, $bc$, $ca$. Each of its edges crosses with probability $1/2$, but the three edges never all cross, as we saw for $G$. If each edge had a separate fair coin of its own, all three would cross with probability $1/8$. Yet the expected number of crossing edges is still $3/2$, because linearity does not ask how the edges are related.
 
 Since cut sizes are integers, for odd $m$ the theorem gives a cut of size at least $(m+1)/2$. For the triangle this is $2$, the best possible.

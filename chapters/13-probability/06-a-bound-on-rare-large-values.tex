@@ -1,5 +1,5 @@
 \section{A bound on rare large values}\label{ch13:sec:markov}
-The expectation also limits how often a quantity that is never negative can be much larger than its average. The idea is that very large values cannot be common, because they alone would push the average above what it is. To state this precisely we need two pieces of language. A random variable $X$ is \emph{nonnegative} when $X(\omega)\ge0$ for every outcome $\omega$. For a real number $a$, we write $\Prob(X\ge a)$ for the probability of the event $\{\omega\in\Omega:X(\omega)\ge a\}$.
+The expectation also limits how often a quantity that is never negative can be much larger than its average. For example, suppose that no score on a test is negative and that the class average is $20$ (it was that kind of test). Then at most a quarter of the class can have scored $80$ or more. If more than a quarter had scored that much, those students alone would contribute more than $\tfrac14\cdot80=20$ to the average, and the others at least $0$, so the average would exceed $20$. To state the general fact precisely we need two pieces of language. A random variable $X$ is \emph{nonnegative} when $X(\omega)\ge0$ for every outcome $\omega$. For a real number $a$, we write $\Prob(X\ge a)$ for the probability of the event $\{\omega\in\Omega:X(\omega)\ge a\}$.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{proposition}[Markov's inequality]\label{ch13:prop:markov}
@@ -22,11 +22,11 @@ In the first sum $X(\omega)\ge a$ and $p(\omega)\ge0$, so $p(\omega)X(\omega)\ge
 In the second sum every term is nonnegative, because $p(\omega)\ge0$ and $X(\omega)\ge0$, so the second sum is at least $0$. Together, $\E X\ge a\,\Prob(X\ge a)$, and dividing by the positive number $a$ gives the claim.
 \end{proof}
 
-For example, suppose that the scores on a test are all nonnegative and that the class average is $20$ (it was that kind of test). If $X$ is the score of a student chosen uniformly at random, then $\E X=20$, and $\Prob(X\ge80)$ is the fraction of the class that scored $80$ or more. Markov's inequality says that this fraction is at most $20/80=1/4$: if more than a quarter of the class had scored at least $80$, those students alone would contribute more than $\tfrac14\cdot80=20$ to the average, and the others at least $0$, so the average would exceed $20$.
+For the test example, let $X$ be the score of a student chosen uniformly at random. Then $\E X=20$, and $\Prob(X\ge80)$ is the fraction of the class that scored $80$ or more. Markov's inequality says that this fraction is at most $20/80=1/4$, as we found.
 
-The bound need not be exact. For the number $X$ of coins showing $1$ in the two-coin experiment, $\E X=1$, so Markov's inequality with $a=2$ gives $\Prob(X\ge2)\le1/2$, while in fact $\Prob(X\ge2)=\Prob(\{11\})=1/4$. Exercise~\ref{ex:13.6} asks for a case in which the bound is exact.
+The bound need not be exact. For the number $X$ of coins showing $1$ in the two-coin experiment, $\E X=1$, so Markov's inequality with $a=2$ gives $\Prob(X\ge2)\le1/2$. The true value is smaller: $\Prob(X\ge2)=\Prob(\{11\})=1/4$. Exercise~\ref{ex:13.6} asks for a case in which the bound is exact.
 
-In terms of multiples of the average: if $\E X>0$ and $t>0$, taking $a=t\,\E X$ gives
+The inequality can also be stated in multiples of the average. If $\E X>0$ and $t>0$, taking $a=t\,\E X$ gives
 \[
 \Prob(X\ge t\,\E X)\le\frac{\E X}{t\,\E X}=\frac1t.
 \]
