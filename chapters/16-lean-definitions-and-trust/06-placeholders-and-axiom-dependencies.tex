@@ -1,7 +1,7 @@
 \section{Placeholders and axiom dependencies}\label{ch16:sec:axioms}
 A statement can hide an unwanted assumption, as we have just seen, and so can a proof. While a proof is being developed, a gap can be filled temporarily with the word \code{sorry}. The word is well chosen, since it is an apology and not an argument. Lean then accepts the declaration with the warning \code{declaration uses 'sorry'}, treating the missing step as if it had been assumed. The proof is not complete. In fact \code{sorry} closes any goal, even a false one: Lean accepts \code{theorem bad : (0 : Nat) = 1 := by sorry}, with the same warning.
 
-The warning appears only at the declaration that contains \code{sorry}. If the last line of \code{surj\_comp} is replaced by \code{sorry}, Lean warns at \code{surj\_comp}, but a later theorem whose proof applies \code{surj\_comp} gets no warning of its own, although it rests on the same gap. To find out whether a theorem depends on a gap anywhere, directly or through other theorems, use the command
+The warning appears only at the declaration that contains \code{sorry}. If the last line of \code{surj\_comp} is replaced by \code{sorry}, Lean warns at \code{surj\_comp}. But a later theorem whose proof applies \code{surj\_comp} gets no warning of its own, although it rests on the same gap. To find out whether a theorem depends on a gap anywhere, directly or through other theorems, use the command
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 #print axioms theoremName
@@ -9,11 +9,11 @@ The warning appears only at the declaration that contains \code{sorry}. If the l
 \end{minipage}\par
 with the theorem's name in place of \code{theoremName}. It lists every \emph{axiom}, that is, every statement accepted without proof, on which the theorem's proof ultimately relies. A \code{sorry} anywhere among its dependencies shows up as the axiom \code{sorryAx}.
 
-An unfamiliar name in that list is not automatically bad news, because not every axiom signals a problem. Lean's foundations include three standard axioms that ordinary mathematics uses all the time:
+An unfamiliar name in that list is not automatically bad news. Lean's foundations include three standard axioms that ordinary mathematics uses all the time:
 \begin{itemize}
 \item \code{propext}, short for \emph{propositional extensionality}: two propositions that are logically equivalent are equal, so that if $P\Leftrightarrow Q$, then $P$ may be replaced by $Q$ anywhere;
 \item \code{Quot.sound}: in a quotient, the set of equivalence classes of Section~\ref{ch06:sec:residues}, two related elements have the same class, as in $[1]_4=[5]_4$, since $4$ divides $5-1$;
-\item \code{Classical.choice}: once it has been proved that an object of some kind exists, Lean may pick one, even when no particular one can be described. From it, with the other two axioms, Lean derives the principle that every proposition is either true or false, which proof by contradiction uses in its last step (Section~\ref{ch04:sec:contrapositive}); so a proof by contradiction about an arbitrary proposition usually depends on \code{Classical.choice}.
+\item \code{Classical.choice}: once it has been proved that an object of some kind exists, Lean may pick one, even when no particular one can be described. From it, with the other two axioms, Lean derives the principle that every proposition is either true or false, which proof by contradiction uses in its last step (Section~\ref{ch04:sec:contrapositive}). So a proof by contradiction about an arbitrary proposition usually depends on \code{Classical.choice}.
 \end{itemize}
 Seeing these in the list is normal. What matters is to know what each listed axiom says~\cite{leanaxioms}, and to notice one that does not belong, such as \code{sorryAx}.
 
@@ -35,7 +35,7 @@ print the three lines
 \end{minipage}\par
 So these proofs use only the rules of Lean's logic and our own definitions. (Appendix~\ref{appB:sec:lean} explains where such commands go in the file.)
 
-An axiom list is no substitute for reading the statement. The two theorems of Section~\ref{ch16:sec:irrelevant} that we just examined depend on no axioms at all, yet the first assumes \code{False} and the second its own conclusion. To trust a theorem, you need to know both the assumptions in its statement and the axioms its proof depends on.
+An axiom list is no substitute for reading the statement. The two theorems of Section~\ref{ch16:sec:irrelevant} depend on no axioms at all, yet the first assumes \code{False} and the second assumes its own conclusion. To trust a theorem, you need to know both the assumptions in its statement and the axioms its proof depends on.
 
 When you check a file, read everything Lean reports, warnings included, and the output of any \code{\#print axioms} commands. Wait, too, until Lean has finished the whole file, since a line it has not yet reached shows no error. Proofs from sources you do not trust call for the stronger procedures in the official documentation~\cite{leanvalidate}, and Section~\ref{ch17:sec:research} describes the check used for Seymour's conjecture.
 
@@ -46,4 +46,4 @@ Warnings and axioms tell us whether a check is complete. A different question is
 \item A Lean proof about specific objects, such as \code{twice\_two} in Section~\ref{ch15:sec:symbols}, is checked step by step, but it covers only the case it states: \code{twice 2 = 4}, and nothing about \code{twice 3}.
 \item A Lean proof of a universal statement, such as \code{surj\_comp}, covers every case at once: all types $A$, $B$, $C$ and all surjective functions between them, infinitely many cases that no program could test.
 \end{itemize}
-In all three, the result concerns the statement as written: code or a definition that encodes the wrong quantity, through a slip in the wrap-around or by using the aperiodic correlation where the periodic one was meant, gives a correct answer to the wrong question.
+In all three, the result concerns the statement as written. Code or a definition may encode the wrong quantity, for example through a slip in the wrap-around or by using the aperiodic correlation where the periodic one was meant. It then gives a correct answer to the wrong question.
