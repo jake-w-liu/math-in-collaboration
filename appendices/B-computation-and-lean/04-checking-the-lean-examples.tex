@@ -1,5 +1,7 @@
 \section{Checking the Lean examples}\label{appB:sec:lean}
-The Lean examples of this book can all be checked on your own computer, and this section shows how. First install Lean, with the editor VS Code and its Lean extension, by following the official instructions~\cite{leaninstall} (Section~\ref{ch15:sec:checker}). The examples are written for Lean version~4.19.0. Lean changes from one version to the next, so if an example that you copied exactly is rejected, check the version before you doubt the example or yourself: \code{lean -{}-version} in a terminal shows it. The installation includes a small program called \emph{elan}, which manages the versions of Lean and lets each folder choose its own. To use version~4.19.0, choose a folder for your Lean work and create in it a plain text file named \code{lean-toolchain} whose only line is
+The Lean examples of this book can all be checked on your own computer, and this section shows how. First install Lean, with the editor VS Code and its Lean extension, by following the official instructions~\cite{leaninstall} (Section~\ref{ch15:sec:checker}). The examples are written for Lean version~4.19.0. Lean changes from one version to the next, so if an example that you copied exactly is rejected, check the version before you doubt the example or yourself. Typing \code{lean -{}-version} in a terminal shows it.
+
+The installation includes a small program called \emph{elan}, which manages the versions of Lean and lets each folder choose its own. To use version~4.19.0, choose a folder for your Lean work and create in it a plain text file named \code{lean-toolchain} whose only line is
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 leanprover/lean4:v4.19.0
@@ -19,7 +21,7 @@ namespace MathCourse
 end MathCourse
 \end{lstlisting}
 \end{minipage}\par
-Everything from \code{-{}-} to the end of a line is a comment, which Lean ignores. Between the two lines that contain \code{MathCourse}, copy the Lean \emph{declarations}, the displayed blocks of code that introduce a definition with \code{def} or a theorem with \code{theorem}, from Chapter~\ref{ch:lean1}, then Chapter~\ref{ch:lean2}, then the solutions for Chapters~15 and~16 in Appendix~\ref{app:solutions}, each in the order of the book. The order matters because Lean reads the file from top to bottom and accepts a name only after it has been defined. For example, the definition of \code{Inj} in Section~\ref{ch15:sec:injcomp} must come before \code{inj\_comp} and every later theorem that uses \code{Inj}.
+Everything from \code{-{}-} to the end of a line is a comment, which Lean ignores. Between the two lines that contain \code{MathCourse} go the Lean \emph{declarations}, the displayed blocks of code that introduce a definition with \code{def} or a theorem with \code{theorem}. Copy them from Chapter~\ref{ch:lean1}, then Chapter~\ref{ch:lean2}, then the solutions for Chapters~15 and~16 in Appendix~\ref{app:solutions}, each in the order of the book. The order matters because Lean reads the file from top to bottom and accepts a name only after it has been defined. For example, the definition of \code{Inj} in Section~\ref{ch15:sec:injcomp} must come before \code{inj\_comp} and every later theorem that uses \code{Inj}.
 
 Not every display in those chapters is a declaration, so leave out the others: some show what Lean prints, such as a proof state or an error message, and a few repeat lines of a longer proof. The \code{\#print axioms} commands of Section~\ref{ch16:sec:axioms} are discussed below, and the one-line \code{theorem bad} of that section does not belong in the file, since it uses \code{sorry} on purpose.
 
@@ -30,7 +32,7 @@ Open the file in VS Code. Lean checks it while you type, and when the cursor is 
 lean proofs.lean
 \end{lstlisting}
 \end{minipage}\par
-If the command prints nothing, that is the best possible answer: every declaration was accepted, with no error and no warning. An \emph{error} means that the declaration containing it was rejected; a \emph{warning}, that it was accepted but something in it deserves a second look. With all the declarations in the file, every one is accepted, but Lean prints two warnings, each followed by a note on how to switch such warnings off. The first looks like this:
+If the command prints nothing, that is the best possible answer: every declaration was accepted, with no error and no warning. An \emph{error} means that the declaration containing it was rejected. A \emph{warning} means that the declaration was accepted but something in it deserves a second look. With all the declarations in the file, every one is accepted, but Lean prints two warnings, each followed by a note on how to switch such warnings off. The first looks like this:
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 proofs.lean:98:5: warning: unused variable `hf`
@@ -54,7 +56,7 @@ after the line \code{end MathCourse}; since it stands outside the namespace, it 
 \end{minipage}\par
 and from then on \code{lean proofs.lean} prints this line as well. Some theorems, such as \code{not\_surj\_succ} and \code{succ\_surj\_int} of Section~\ref{ch16:sec:debugging}, list the standard axiom \code{propext} instead, through the library lemmas they use. As that section explains, this is no cause for concern.
 
-The command \code{\#check}, which Section~\ref{ch16:sec:debugging} uses to display the exact statement of a library lemma, goes in the file the same way, on a line of its own outside every proof: the line \code{\#check Nat.succ\_ne\_zero}, for example, makes Lean print the statement of that lemma.
+Section~\ref{ch16:sec:debugging} uses the command \code{\#check} to display the exact statement of a library lemma. This command goes in the file the same way, on a line of its own outside every proof. For example, the line \code{\#check Nat.succ\_ne\_zero} makes Lean print the statement of that lemma.
 
 \subsection*{What an unfinished proof looks like}
 To see for yourself what Section~\ref{ch16:sec:axioms} describes, temporarily replace the last line of the proof of \code{surj\_comp}, \code{rw [ha, hb]}, by the single word \code{sorry}, keeping the same indentation. Lean still accepts the file, but it prints the warning \code{declaration uses 'sorry'} at the name of the theorem, and the \code{\#print axioms} line above now reports
