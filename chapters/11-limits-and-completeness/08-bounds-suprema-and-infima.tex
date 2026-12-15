@@ -33,7 +33,7 @@ Let $A\subseteq\RR$. A \emph{supremum} of $A$ is an upper bound $s$ for $A$ such
 \end{definition}
 \end{minipage}\par
 
-In words, the supremum is the least upper bound, and the infimum is the greatest lower bound. We write $\sup A$ and $\inf A$ when they exist. The words are worth keeping alongside the symbols: ``least upper bound'' says exactly what the symbol means.
+In words, the supremum is the least upper bound, and the infimum is the greatest lower bound. We write $\sup A$ and $\inf A$ when they exist.
 
 For $[0,1]$, $\sup A=1$ and $\inf A=0$, and both belong to $A$. For $(0,1)$, $\sup A=1$ and $\inf A=0$, but neither belongs to $A$. For $A=\{1/n:n\ge1\}$, $\sup A=1$ and $\inf A=0$. Here the supremum is the maximum, while the infimum is not a member. The empty set has no supremum and no infimum. Every real number is an upper bound, so there is no least one, and every real number is a lower bound, so there is no greatest one. This is why the existence theorem below assumes a nonempty set.
 
@@ -153,7 +153,7 @@ The tail loses terms as $N$ grows, so $U_N$ cannot increase and $L_N$ cannot dec
 \]
 By the monotone convergence theorem, $U_N$ decreases to $\limsup x_n$ and $L_N$ increases to $\liminf x_n$.
 
-The names record the order of the two operations: the limit superior takes the infimum of the tail suprema, and the limit inferior takes the supremum of the tail infima. Both numbers exist for a bounded sequence. For an unbounded sequence the same formulas make sense with the conventions $\sup=\infty$ or $\inf=-\infty$, but we keep to bounded sequences here so that every supremum and infimum is a real number.
+The names record the order of the two operations: the limit superior takes the infimum of the tail suprema, and the limit inferior takes the supremum of the tail infima. For an unbounded sequence the same formulas make sense with the conventions $\sup=\infty$ or $\inf=-\infty$, but we keep to bounded sequences here so that every supremum and infimum is a real number.
 
 For $x_n=(-1)^n$, every tail has supremum $1$ and infimum $-1$, so $\limsup x_n=1$ and $\liminf x_n=-1$. For $x_n=1/(n+1)$, the tail starting at $N$ has supremum $1/(N+1)$ and infimum $0$, so both limits are $0$. The sequence converges in the second example, where the two numbers agree, and not in the first, where they differ. The next theorem says that this always happens.
 
